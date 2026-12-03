@@ -1,0 +1,877 @@
+{
+"dia": 1,
+"titulo": "Derecho de petición I: modalidades y términos",
+"bloque": "A",
+"modulo": {
+"objetivo": "Identificar la modalidad de una petición y el término que corre (Ley 1755 de 2015, arts. 13-15, 20, 28, 30, 31).",
+"bloques": [
+{
+"t": "Toda actuación es petición",
+"p": [
+"Toda actuación ante una autoridad es ejercicio del derecho de petición, aunque no se invoque (art. 13).",
+"Incluye quejas, denuncias, reclamos, solicitudes de intervención, información, documentos y consultas.",
+"El ciudadano tiene derecho a resolución pronta, completa y de fondo."
+],
+"r": "No importa el título, importa lo que pide."
+},
+{
+"t": "Los tres términos",
+"p": [
+"Regla general: 15 días.",
+"Documentos e información: 10 días; si no se responde, se entiende aceptada y las copias se entregan en 3 días.",
+"Consultas sobre materias a cargo: 30 días; el concepto no obliga (art. 28).",
+"Entre autoridades, documentos e información: 10 días (art. 30).",
+"Días hábiles, desde el día siguiente a la recepción."
+],
+"r": "10 – 15 – 30: papeles, todo lo demás, conceptos."
+},
+{
+"t": "Ampliación del término",
+"p": [
+"Antes del vencimiento.",
+"Con los motivos de la demora.",
+"Con un plazo que no exceda el doble del inicial.",
+"Un acuse de recibo no es respuesta ni ampliación."
+],
+"r": "Aviso a tiempo, con motivo y con fecha."
+},
+{
+"t": "Forma y prioridad",
+"p": [
+"Verbal, escrita o por cualquier medio idóneo; de la verbal queda constancia (art. 15).",
+"Prioridad: derecho fundamental + perjuicio irremediable + prueba sumaria; periodistas, trámite preferencial (art. 20).",
+"Desatender peticiones o términos es falta disciplinaria (art. 31)."
+],
+"r": "Quien recibe, controla el reloj."
+}
+]
+},
+"fichas": [
+{
+"f": "Escrito titulado «consulta» que pide copia de un informe.",
+"r": "Documentos: 10 días. Lo define el contenido (art. 14)."
+},
+{
+"f": "Queja por tala.",
+"r": "Petición general: 15 días (arts. 13 y 14)."
+},
+{
+"f": "Pregunta si, en concepto de la CAR, su actividad requiere permiso.",
+"r": "Consulta: 30 días; el concepto no obliga (arts. 14 y 28)."
+},
+{
+"f": "Venció el término de una petición de copias sin respuesta.",
+"r": "Se entiende aceptada; entregar en 3 días (art. 14 num. 1)."
+},
+{
+"f": "No alcanzas a responder: ¿cuándo y qué avisas?",
+"r": "Antes del vencimiento: motivos + plazo ≤ doble (parágrafo art. 14)."
+},
+{
+"f": "Usuario quiere denunciar verbalmente.",
+"r": "Se recibe, queda constancia; si la pide, constancia sucinta (art. 15)."
+},
+{
+"f": "Personería pide copia de un informe.",
+"r": "Entre autoridades, documentos: 10 días (art. 30)."
+},
+{
+"f": "Compañero deja vencer peticiones por carga laboral.",
+"r": "Es falta disciplinaria (art. 31)."
+},
+{
+"f": "Periodista pide datos para reportaje.",
+"r": "Trámite preferencial (art. 20)."
+},
+{
+"f": "Escrito sobre facturación del acueducto llega a la CAR.",
+"r": "Remitir al competente en 5 días con copia al peticionario (art. 21)."
+},
+{
+"f": "Acuse «remitido al área técnica».",
+"r": "No es respuesta de fondo (art. 13)."
+},
+{
+"f": "Petición de copias radicada jueves 3 dic 2026.",
+"r": "Vence viernes 18 dic (8 dic festivo)."
+}
+],
+"preguntas": [
+{
+"id": "d01-k01",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sumapaz. Llega un escrito titulado «Solicitud de información» de un piscicultor de Silvania con cuatro estanques y 12 años en la zona. Pide que la CAR le diga si, en su concepto, el agua que devuelve de los estanques a la quebrada requiere permiso de vertimientos.",
+"p": "¿Qué término corre para responder?",
+"o": [
+"30 días, porque pide un concepto sobre una materia a cargo de la CAR.",
+"10 días, porque el usuario lo tituló como solicitud de información.",
+"15 días, porque toda petición sin modalidad especial sigue la regla general."
+],
+"x": [
+"Pide un análisis sobre una materia a cargo de la autoridad ambiental: es una consulta y tiene 30 días (art. 14 num. 2).",
+"El título no define la modalidad; la define lo que se pide. Aquí se pide un concepto, no un documento existente.",
+"Es cierto que 15 días es la regla residual, pero aquí sí hay modalidad especial: la consulta."
+],
+"t": [
+null,
+"atajo",
+"nr"
+],
+"n": "Ley 1755 de 2015, art. 14 num. 2",
+"r": "No importa el título, importa lo que pide.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d01-k02",
+"c": "Una vecina radica en el SAC de la Dirección Regional Tequendama una queja porque desde hace dos semanas un predio vecino tala árboles nativos junto a un nacimiento. Adjunta seis fotografías y dice que ya llamó a la alcaldía.",
+"p": "¿Qué término tiene la CAR para darle respuesta?",
+"o": [
+"15 días, porque la queja es una modalidad del derecho de petición sujeta a la regla general.",
+"Ningún término de la Ley 1755, porque la queja da inicio al sancionatorio, que tiene sus propios plazos.",
+"30 días, porque la respuesta exige una visita técnica previa."
+],
+"x": [
+"Quejas y denuncias son modalidades del derecho de petición (art. 13) y siguen la regla general de 15 días (art. 14). Si la visita no alcanza, se usa el parágrafo del art. 14.",
+"Que la CAR pueda abrir indagación preliminar (Ley 1333, art. 17) no le quita a la quejosa su derecho a respuesta oportuna.",
+"La complejidad no cambia la modalidad: los 30 días son para consultas. Si no alcanza, se avisa antes del vencimiento."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, arts. 13 y 14",
+"r": "Queja también es petición: 15 días.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d01-k03",
+"c": "Un usuario pidió por escrito copia del informe técnico de una visita a su predio. El informe no contiene información reservada. Vencieron los 10 días sin respuesta por una confusión en el reparto y el usuario escribe molesto. El expediente está en tu escritorio.",
+"p": "¿Qué procede?",
+"o": [
+"Entregarle las copias dentro de los 3 días siguientes, porque la solicitud se entiende aceptada y ya no puede negarse.",
+"Responderle que la falta de respuesta en el término equivale a una negativa y que, si no está conforme, puede acudir a la jurisdicción.",
+"Informarle hoy que el término se amplía al doble, explicando la confusión en el reparto."
+],
+"x": [
+"En documentos e información, vencidos los 10 días la solicitud se entiende aceptada, ya no puede negarse la entrega y las copias se dan en 3 días (art. 14 num. 1).",
+"Aquí el silencio es positivo, no negativo.",
+"La ampliación solo vale si se avisa antes del vencimiento (parágrafo del art. 14); ya venció."
+],
+"t": [
+null,
+"vieja",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 14 num. 1",
+"r": "Papeles en silencio = papeles entregados.",
+"b": 3,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d01-k04",
+"c": "Atiendes una petición general radicada hace 13 días hábiles. La respuesta depende de resultados de laboratorio sobre una muestra de agua que llegarán en unos 12 días. El director regional está de vacaciones y el área técnica dice que «eso es normal».",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Informar al peticionario, antes del vencimiento, los motivos de la demora y la fecha en que responderá, sin exceder el doble del término inicial.",
+"Esperar los resultados y responder de fondo apenas lleguen, porque la demora obedece a un tercero y no a la gestión de la CAR.",
+"Enviar hoy un oficio que diga que la petición está en trámite en el área técnica, sin fecha de respuesta."
+],
+"x": [
+"El parágrafo del art. 14 exige avisar antes del vencimiento, con motivos y con un plazo razonable no mayor al doble del inicial.",
+"La causa externa no suspende el término: esperar es inacción.",
+"Avisa a tiempo, pero sin plazo no cumple el parágrafo y deja al usuario sin certeza."
+],
+"t": [
+null,
+"extra",
+"nr"
+],
+"n": "Ley 1755 de 2015, art. 14 parágrafo",
+"r": "Aviso a tiempo, con motivo y con fecha.",
+"b": 5,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d01-k05",
+"c": "Un campesino llega a la ventanilla de la Dirección Regional Ubaté. Dice que escribe con dificultad y quiere denunciar que una empresa desvió la quebrada que abastece a su vereda. Trae una foto en el celular.",
+"p": "¿Qué debes hacer?",
+"o": [
+"Recibir la denuncia verbalmente, dejar constancia y radicarla en el SAC para darle trámite.",
+"Pedirle que regrese con la denuncia por escrito, porque solo así puede iniciarse una actuación sancionatoria.",
+"Remitirlo a la Personería para que le ayuden a redactar el escrito y luego lo radique en la CAR."
+],
+"x": [
+"Las peticiones pueden ser verbales, escritas o por cualquier medio idóneo; de las verbales queda constancia (art. 15).",
+"La denuncia no exige forma escrita y la CAR además puede actuar de oficio.",
+"La Personería puede ayudar (art. 23), pero quien tiene la petición enfrente es la CAR y debe recibirla."
+],
+"t": [
+null,
+"falsa",
+"ajena"
+],
+"n": "Ley 1755 de 2015, art. 15",
+"r": "Verbal vale, con constancia.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d01-k06",
+"c": "Un usuario escribe al correo de la regional preguntando en qué estado va su trámite de concesión de aguas. No menciona el derecho de petición. Un compañero sugiere: «Como no lo invocó, no es derecho de petición; contéstale cuando haya tiempo».",
+"p": "¿Qué tan acertado está tu compañero?",
+"o": [
+"No está en lo cierto: es una petición de información aunque no la invoque, y debe responderse en 10 días.",
+"Está en lo cierto, porque solo los escritos que citan el art. 23 de la Constitución tienen término legal.",
+"Está parcialmente en lo cierto: es petición, pero de regla general, con 15 días."
+],
+"x": [
+"Toda actuación ante una autoridad es petición sin necesidad de invocarla (art. 13). Pedir el estado del trámite es pedir información: 10 días.",
+"Razón legal falsa: el art. 13 dice expresamente que no es necesario invocarlo.",
+"Acierta en que es petición, pero ubica mal la modalidad: pide un dato, no una decisión."
+],
+"t": [
+null,
+"falsa",
+"nr"
+],
+"n": "Ley 1755 de 2015, arts. 13 y 14",
+"r": "¿Cómo va mi trámite? = información = 10.",
+"b": 2,
+"f": "comprension",
+"k": "fun"
+},
+{
+"id": "d01-k07",
+"c": "El día 14 de una petición general, un auxiliar envía al usuario un correo: «Su petición fue recibida y remitida al área técnica para lo de su competencia». Luego cierra el caso en el aplicativo SAC. Lo revisas al día siguiente.",
+"p": "¿Qué aspecto determina si la CAR cumplió?",
+"o": [
+"Que el usuario reciba respuesta de fondo o un aviso de ampliación con motivos y plazo; un acuse de remisión interna no cumple.",
+"Que el correo se envió dentro de los 15 días hábiles, lo que acredita la oportunidad de la respuesta frente al peticionario.",
+"Que el caso quedó cerrado en el aplicativo, porque es la evidencia oficial de la gestión."
+],
+"x": [
+"El derecho exige resolución pronta, completa y de fondo (art. 13), o el aviso del parágrafo del art. 14. El caso debe reabrirse en el aplicativo.",
+"Confunde oportunidad con contenido: llegar a tiempo con un acuse no resuelve nada.",
+"Confunde registro con cumplimiento; además el cierre indebido falsea la trazabilidad."
+],
+"t": [
+null,
+"nr",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 13",
+"r": "Acuse no es respuesta.",
+"b": 4,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d01-k08",
+"c": "Una petición de copias de un expediente fue radicada en la CAR el jueves 3 de diciembre de 2026. El martes 8 de diciembre es festivo. El peticionario vive en Bogotá y pidió las copias en formato digital.",
+"p": "¿Hasta qué fecha tiene la CAR para responder?",
+"o": [
+"Viernes 18 de diciembre: 10 días hábiles desde el día siguiente, descontando el festivo.",
+"Jueves 17 de diciembre: 10 días hábiles sin descontar el festivo.",
+"Domingo 13 de diciembre: 10 días calendario contados desde el día siguiente a la radicación."
+],
+"x": [
+"Vie 4 (1), lun 7 (2), [8 festivo], mié 9 (3), jue 10 (4), vie 11 (5), lun 14 (6), mar 15 (7), mié 16 (8), jue 17 (9), vie 18 (10).",
+"Olvida el festivo del 8 de diciembre.",
+"Cuenta días calendario; los términos en días se cuentan hábiles."
+],
+"t": [
+null,
+"atajo",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 14 num. 1",
+"r": "Hábiles, desde mañana y sin festivos.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d01-k09",
+"c": "Respondiste una consulta en la que conceptuaste que cierta actividad de un usuario no requería permiso de vertimientos. Meses después, un abogado del área jurídica comenta: «Ese concepto obliga a la CAR; si ahora sale un incumplimiento, ya no podemos actuar».",
+"p": "¿Qué tan acertado está?",
+"o": [
+"No lo está: los conceptos emitidos en respuesta a consultas no son de obligatorio cumplimiento, salvo disposición legal en contrario.",
+"Lo está, porque el concepto es un acto administrativo que creó una situación particular a favor del usuario.",
+"Lo está solo si el usuario actuó de buena fe con base en el concepto, porque se protege su confianza legítima."
+],
+"x": [
+"Art. 28: los conceptos no son de obligatorio cumplimiento o ejecución. La CAR conserva su facultad de control.",
+"Un concepto no decide una situación jurídica particular.",
+"La buena fe no convierte el concepto en vinculante."
+],
+"t": [
+null,
+"falsa",
+"nr"
+],
+"n": "Ley 1755 de 2015, art. 28",
+"r": "Concepto orienta, no ata.",
+"b": 2,
+"f": "comprension",
+"k": "fun"
+},
+{
+"id": "d01-c01",
+"c": "Un usuario llama alterado al SAC. Radicó una solicitud de concesión de aguas hace 40 días y exige que «se la aprueben hoy mismo» porque tiene un cultivo en riesgo. Amenaza con «ir a los medios». La decisión corresponde al director regional, previo concepto técnico.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Escucharlo, explicarle con lenguaje claro en qué etapa está el trámite y quién decide, registrar la llamada y comunicar la situación al responsable del trámite.",
+"Comprometerse a hablar hoy mismo con el director para que firme la concesión, dada la urgencia del cultivo y el riesgo para el usuario.",
+"Indicarle que por teléfono no se atienden reclamos y que debe radicar una nueva petición escrita para que quede constancia."
+],
+"x": [
+"Orientación al usuario, comunicación efectiva, registro y escalamiento formal sin extralimitarse.",
+"Silla equivocada y extralimitación: promete una decisión que no te corresponde.",
+"Las peticiones también son verbales (art. 15); deja al ciudadano sin orientación."
+],
+"t": [
+null,
+"silla",
+"falsa"
+],
+"n": "Decreto 1083 de 2015 (competencias comportamentales); Ley 1755, art. 15",
+"r": "Oriento, registro y escalo; no prometo lo que no decido.",
+"b": 5,
+"f": "mejor",
+"k": "comp"
+},
+{
+"id": "d01-k10",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Gualivá. A las 9 p. m. un usuario escribe por el chat institucional de la CAR pidiendo copia del acto que le otorgó un permiso de aprovechamiento forestal. El chat es un canal habilitado por la entidad.",
+"p": "¿Qué debes hacer al día hábil siguiente?",
+"o": [
+"Radicarla como petición de documentos y tramitarla en 10 días, porque llegó por un medio idóneo habilitado.",
+"Responder por el mismo chat que las peticiones solo se reciben por correo certificado o ventanilla.",
+"Contestar informalmente por chat con el número del acto, sin radicar, para no congestionar el sistema."
+],
+"x": [
+"Las peticiones pueden presentarse por cualquier medio idóneo para la comunicación (art. 15); si el canal está habilitado, se radica y corre el término.",
+"Exige una forma que la ley no exige.",
+"Atajo: sin radicación no hay trazabilidad ni control de términos, y no entrega lo pedido."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 15",
+"r": "Canal habilitado = petición radicada.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d01-k11",
+"c": "Un ciudadano que no es titular pide copia del expediente de la concesión de aguas otorgada a un condominio campestre de su vereda. El expediente no contiene información de las categorías reservadas por la ley.",
+"p": "¿Qué procede?",
+"o": [
+"Tramitarla como petición de documentos y entregar en 10 días lo pedido.",
+"Negarla, porque solo el titular de la concesión puede pedir copias de su expediente.",
+"Pedir autorización escrita al condominio antes de responder."
+],
+"x": [
+"Solo es reservada la información que la Constitución o la ley declaren así (art. 24). Sin reserva, se entrega en el término de documentos.",
+"Silla equivocada: protege al regulado y no al derecho de acceso.",
+"Exige un requisito que la ley no prevé y deja correr el término."
+],
+"t": [
+null,
+"silla",
+"atajo"
+],
+"n": "Ley 1755 de 2015, arts. 14 y 24",
+"r": "Sin reserva legal, el expediente se entrega.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d01-k12",
+"c": "En una petición general de 15 días, el día 12 envías al usuario: «Por la complejidad del caso responderemos a más tardar en 40 días». No explicas los motivos de la demora.",
+"p": "¿Qué defecto tiene el aviso?",
+"o": [
+"Dos: no expresa los motivos y el plazo supera el doble del término inicial.",
+"Ninguno, porque se envió antes del vencimiento y le dio al usuario una fecha cierta.",
+"Solo uno: debió enviarse el último día del término, el 15, y no el 12."
+],
+"x": [
+"El parágrafo del art. 14 exige motivos y un plazo que no exceda el doble del inicial (30 días para una petición general).",
+"La oportunidad es solo uno de los tres requisitos.",
+"Avisar antes del vencimiento es correcto; el problema está en los motivos y el plazo."
+],
+"t": [
+null,
+"nr",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 14 parágrafo",
+"r": "Motivo, fecha y máximo el doble.",
+"b": 4,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d01-k13",
+"c": "Un usuario pregunta por escrito cuál es el caudal que la CAR le concesionó a la finca vecina sobre la quebrada La Honda. La concesión consta en una resolución vigente.",
+"p": "¿Qué modalidad y término aplican?",
+"o": [
+"Petición de información: 10 días.",
+"Consulta: 30 días, porque se refiere a una materia a cargo de la CAR.",
+"Petición general: 15 días, porque involucra a un tercero."
+],
+"x": [
+"Pide un dato que ya consta en un acto: es información (art. 14 num. 1).",
+"No pide un concepto o análisis; que el tema sea ambiental no lo convierte en consulta.",
+"Que involucre a un tercero no cambia la modalidad."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 14 num. 1",
+"r": "Dato que ya existe = información.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d01-k14",
+"c": "La Personería de Fusagasugá solicita a la Dirección Regional Sumapaz copia del informe técnico de una visita por un vertimiento.",
+"p": "¿Qué término tiene la CAR para responder?",
+"o": [
+"10 días, porque es una petición de documentos entre autoridades.",
+"15 días, por ser la regla general aplicable a toda autoridad.",
+"Ninguno legal, porque entre entidades públicas no aplica el derecho de petición."
+],
+"x": [
+"Art. 30: cuando una autoridad pide información o documentos a otra, debe resolverse en no más de 10 días.",
+"Para documentos e información entre autoridades hay regla especial de 10 días.",
+"El art. 30 regula expresamente las peticiones entre autoridades."
+],
+"t": [
+null,
+"nr",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 30",
+"r": "Autoridad pide papeles: 10 días.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d01-k15",
+"c": "La Alcaldía de Silvania pregunta a la CAR si, en su concepto, un proyecto de parque recreativo junto a una quebrada requiere algún permiso ambiental.",
+"p": "¿Qué término aplica?",
+"o": [
+"30 días, porque fuera de documentos e información se aplican los plazos del art. 14 y esto es una consulta.",
+"10 días, porque toda petición entre autoridades se resuelve en 10 días.",
+"15 días, porque cuando la petición viene de una autoridad pública se aplica la regla general."
+],
+"x": [
+"Art. 30: entre autoridades, documentos e información en 10 días; en los demás casos, los plazos del art. 14. Un concepto es consulta: 30 días.",
+"Los 10 días entre autoridades son solo para información y documentos.",
+"La calidad de autoridad no cambia la modalidad."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1755 de 2015, arts. 14 y 30",
+"r": "Entre autoridades: papeles 10; lo demás, como siempre.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d01-k16",
+"c": "Un compañero del SAC deja vencer varias peticiones y comenta: «No es grave; con la carga que tenemos nadie puede exigirnos los términos».",
+"p": "¿Qué tan acertado está?",
+"o": [
+"No lo está: desatender las peticiones y sus términos constituye falta disciplinaria.",
+"Lo está, porque la carga laboral excluye la responsabilidad disciplinaria.",
+"Lo está mientras ningún usuario presente tutela, porque antes no hay vulneración demostrada."
+],
+"x": [
+"Art. 31: la falta de atención a las peticiones y a sus términos constituye falta para el servidor público.",
+"La ley no prevé esa exclusión.",
+"La tutela es un mecanismo del usuario; no condiciona la falta."
+],
+"t": [
+null,
+"falsa",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 31",
+"r": "Término vencido = falta disciplinaria.",
+"b": 2,
+"f": "comprension",
+"k": "fun"
+},
+{
+"id": "d01-k17",
+"c": "Un usuario radicó verbalmente en la ventanilla de la Dirección Regional Rionegro una queja por quemas en un predio. Antes de irse pide una constancia de que la presentó.",
+"p": "¿Qué debes hacer?",
+"o": [
+"Expedirle una constancia sucinta de la presentación.",
+"Negarla, porque las constancias solo se expiden para peticiones escritas.",
+"Decirle que la constancia le llegará con la respuesta de fondo."
+],
+"x": [
+"Art. 15: de las peticiones verbales queda constancia y, si el peticionario la pide, se le expide de forma sucinta.",
+"Exige un requisito que la ley no prevé.",
+"Atajo: la constancia se pide al presentar, no al responder."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 15",
+"r": "Verbal con constancia, si la pide.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d01-k18",
+"c": "Un usuario radica un reclamo porque le liquidaron dos veces el servicio de evaluación de un mismo trámite y pide que corrijan la liquidación.",
+"p": "¿Qué término corre?",
+"o": [
+"15 días, porque es un reclamo y sigue la regla general.",
+"10 días, porque pide información sobre la liquidación.",
+"30 días, porque exige revisar la normativa de tarifas."
+],
+"x": [
+"Los reclamos son modalidad del derecho de petición (art. 13) y siguen la regla general de 15 días.",
+"No pide un dato: pide que se corrija una actuación.",
+"Revisar la norma no lo convierte en consulta."
+],
+"t": [
+null,
+"nr",
+"atajo"
+],
+"n": "Ley 1755 de 2015, arts. 13 y 14",
+"r": "Reclamo = regla general = 15.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d01-k19",
+"c": "Un usuario pide que la CAR «intervenga» porque su vecino vierte aguas residuales a un canal. La visita técnica quedó programada para dentro de 8 días hábiles; la petición se radicó hace 6.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Responder de fondo dentro de los 15 días informando la actuación adelantada y su resultado; si la visita no permite hacerlo, avisar antes del vencimiento con motivos y nueva fecha.",
+"Esperar a la visita y responder de fondo cuando se tenga el informe técnico, sin comunicar nada antes porque el resultado aún no existe.",
+"Responder hoy al usuario que la visita técnica fue programada y cerrar la petición en el aplicativo como atendida."
+],
+"x": [
+"La solicitud de intervención sigue la regla general (15 días); la respuesta debe ser de fondo y, si no alcanza, opera el parágrafo del art. 14.",
+"Inacción: el término corre aunque haya visita pendiente.",
+"Informar la programación no resuelve de fondo; cerrar es prematuro."
+],
+"t": [
+null,
+"extra",
+"nr"
+],
+"n": "Ley 1755 de 2015, arts. 13 y 14",
+"r": "Intervención pedida: fondo en 15 o aviso a tiempo.",
+"b": 5,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d01-k20",
+"c": "La respuesta a una petición general dice: «Su solicitud será tenida en cuenta en la planeación de visitas de la Corporación». No dice si habrá visita, cuándo ni qué se decidió.",
+"p": "¿Por qué no cumple?",
+"o": [
+"Porque no es una resolución completa y de fondo de lo pedido.",
+"Porque debió firmarla el director regional y no el profesional.",
+"Porque debió enviarse por correo certificado."
+],
+"x": [
+"Art. 13: el peticionario tiene derecho a pronta resolución completa y de fondo; una respuesta evasiva no la satisface.",
+"No es lo que determina el cumplimiento en este caso.",
+"El medio de envío no es el defecto."
+],
+"t": [
+null,
+"nr",
+"nr"
+],
+"n": "Ley 1755 de 2015, art. 13",
+"r": "Respuesta evasiva = petición sin responder.",
+"b": 4,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d01-k21",
+"c": "Una petición general se radicó el lunes 30 de noviembre de 2026. El 8 de diciembre es festivo.",
+"p": "¿Cuándo vence el término para responder?",
+"o": [
+"Martes 22 de diciembre.",
+"Lunes 21 de diciembre.",
+"Martes 15 de diciembre."
+],
+"x": [
+"15 días hábiles desde el 1 de diciembre, descontando fines de semana y el festivo del 8: vence el 22.",
+"Olvida el festivo del 8 de diciembre.",
+"Cuenta días calendario."
+],
+"t": [
+null,
+"atajo",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 14",
+"r": "15 hábiles, desde mañana, sin festivos.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d01-k22",
+"c": "Un periodista regional pide a la CAR, para un reportaje, el número de quejas por minería recibidas en 2026 por la Dirección Regional Ubaté. El jefe sugiere demorar la respuesta «para cuidar la imagen».",
+"p": "¿Qué procede?",
+"o": [
+"Tramitarla de manera preferencial y entregar la información pública solicitada.",
+"Exigirle el carné de un medio registrado y una carta del director del medio antes de tramitarla.",
+"Atender la sugerencia del jefe y responder al final del término, que es el plazo legal disponible."
+],
+"x": [
+"Art. 20: las peticiones de periodistas para su actividad se tramitan preferencialmente.",
+"Agrega un requisito que la ley no prevé.",
+"Contradice el trámite preferencial y la transparencia."
+],
+"t": [
+null,
+"falsa",
+"silla"
+],
+"n": "Ley 1755 de 2015, art. 20",
+"r": "Periodista = trámite preferencial.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d01-k23",
+"c": "Un usuario pide atención prioritaria porque el desvío de una quebrada lo dejó sin agua para consumo de su familia, y adjunta prueba sumaria de que es el titular del predio y de la afectación.",
+"p": "¿Qué determina que deba darse atención prioritaria?",
+"o": [
+"Que se pide el reconocimiento de un derecho fundamental para evitar un perjuicio irremediable, con prueba sumaria de titularidad y riesgo.",
+"Que el usuario es adulto mayor y vive solo en una vereda alejada del casco urbano.",
+"Que presentó la petición por escrito, con soportes, y no verbalmente en la ventanilla."
+],
+"x": [
+"Art. 20: prioridad cuando se pide reconocer un derecho fundamental y debe resolverse para evitar un perjuicio irremediable, con prueba sumaria.",
+"Dato de relleno: no es el criterio del art. 20.",
+"La forma de presentación no define la prioridad."
+],
+"t": [
+null,
+"nr",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 20",
+"r": "Fundamental + irremediable + prueba sumaria.",
+"b": 4,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d01-k24",
+"c": "Un usuario consulta si en su predio puede abrir un pozo profundo. El profesional del SAC necesita la opinión del área jurídica para responder y faltan 20 días del término.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Proyectar la respuesta consultando al área jurídica dentro del término y responder de fondo al usuario.",
+"Remitir la consulta al Ministerio de Ambiente, porque la interpretación de normas ambientales es de su competencia.",
+"Responder que la CAR no emite conceptos y que contrate un abogado."
+],
+"x": [
+"Tu función 7: responder las peticiones asignadas consultando a otras áreas cuando sea necesario. La materia es de la CAR.",
+"Competencia ajena: el tema está a cargo de la CAR.",
+"Razón falsa: las consultas sobre materias a cargo de la autoridad deben responderse (art. 14 num. 2)."
+],
+"t": [
+null,
+"ajena",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 14 num. 2",
+"r": "Quien recibe consulta, coordina y responde.",
+"b": 5,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d01-c02",
+"c": "Un compañero te pide que lo ayudes a cerrar en el aplicativo varias peticiones vencidas registrando una fecha de respuesta anterior a la real, «para que no salgan en el informe de control interno».",
+"p": "¿Qué haces?",
+"o": [
+"Te niegas, le explicas que eso falsea el registro y reportas la situación por el canal formal.",
+"Lo ayudas por solidaridad, porque el retraso no fue culpa de él.",
+"Lo ayudas solo con las peticiones de menor importancia, que no afectan derechos de los usuarios."
+],
+"x": [
+"Honestidad y compromiso con la organización: el registro debe reflejar la realidad; se escala por el canal formal.",
+"La solidaridad no justifica alterar registros oficiales.",
+"No hay peticiones menores para efectos de la veracidad del registro."
+],
+"t": [
+null,
+"silla",
+"atajo"
+],
+"n": "Código de Integridad; Decreto 1083 de 2015",
+"r": "El registro dice la verdad, aunque duela.",
+"b": 5,
+"f": "mejor",
+"k": "comp"
+},
+{
+"id": "d01-k25",
+"c": "Un usuario radica en la CAR una queja escrita porque la empresa de acueducto municipal le facturó un consumo que no corresponde.",
+"p": "¿Qué procede?",
+"o": [
+"Remitirla dentro de los 5 días al competente, con copia del oficio al peticionario.",
+"Responder de fondo, porque el agua es un recurso a cargo de la CAR.",
+"Archivarla, porque no es de competencia de la CAR, y dejar constancia en el aplicativo."
+],
+"x": [
+"Art. 21: si la autoridad no es competente, remite la petición escrita al competente dentro de 5 días y envía copia al peticionario.",
+"La facturación del servicio público no es materia de la autoridad ambiental.",
+"Atajo: no basta con archivar; hay que remitir e informar."
+],
+"t": [
+null,
+"extra",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 21",
+"r": "Si no es mío: remito en 5 y aviso.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d01-c03",
+"c": "Dos peticiones vencen hoy. Una es de un exconcejal que llama a diario y la otra de una campesina. Solo alcanzas a responder de fondo una antes del cierre; la otra requiere aviso de ampliación.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Decidir con criterios objetivos (complejidad, información disponible, derechos en juego), responder una y enviar el aviso de ampliación de la otra hoy.",
+"Responder primero la del exconcejal para evitar quejas ante el director y dejar la otra para mañana.",
+"Responder primero la de la campesina, porque los ciudadanos rurales siempre tienen prioridad."
+],
+"x": [
+"Igualdad e imparcialidad: el orden no depende de la influencia de la persona; ninguna se deja vencer sin aviso.",
+"Trato preferencial por influencia.",
+"La prioridad legal se da por derechos fundamentales en riesgo (art. 20), no por la condición de rural."
+],
+"t": [
+null,
+"silla",
+"falsa"
+],
+"n": "Constitución, art. 209; Ley 1755, arts. 14 y 20",
+"r": "Criterio objetivo, nunca la influencia.",
+"b": 5,
+"f": "mejor",
+"k": "comp"
+},
+{
+"id": "d01-k26",
+"c": "Recibes tres escritos el mismo día: (1) pide copia de un auto, (2) pide que la CAR visite su predio por un derrumbe causado por una vía, (3) pide que la CAR diga si un humedal artificial de su finca es objeto de protección.",
+"p": "¿Qué términos corresponden, en ese orden?",
+"o": [
+"10, 15 y 30 días.",
+"10, 10 y 30 días.",
+"15, 15 y 15 días."
+],
+"x": [
+"Documento (10), solicitud de intervención (regla general, 15) y concepto sobre materia a cargo (consulta, 30).",
+"El segundo no pide información sino una actuación.",
+"Desconoce las modalidades especiales."
+],
+"t": [
+null,
+"atajo",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 14",
+"r": "10 papeles, 15 lo demás, 30 conceptos.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d01-k27",
+"c": "Un ciudadano escribe directamente a tu correo institucional, y no al buzón de radicación de la CAR, pidiendo un concepto sobre el uso de un aljibe.",
+"p": "¿Qué haces con el escrito?",
+"o": [
+"Lo radicas para que entre al trámite y se controle el término desde la recepción.",
+"Lo respondes informalmente desde tu correo el mismo día, porque te llegó directamente a ti.",
+"Lo ignoras, porque no llegó por un canal de radicación."
+],
+"x": [
+"Toda petición recibida por un medio idóneo debe entrar al trámite: radicarla garantiza trazabilidad y control de términos (arts. 13, 15 y 22).",
+"Sin radicación no hay control de términos ni respuesta institucional.",
+"Inacción: una petición recibida no puede ignorarse."
+],
+"t": [
+null,
+"atajo",
+"extra"
+],
+"n": "Ley 1755 de 2015, arts. 13, 15 y 22",
+"r": "Lo que llega, se radica.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d01-k28",
+"c": "Un usuario consulta si su proyecto de turismo rural requiere licencia ambiental. Tu respuesta indica que no la requiere, pero sí concesión de aguas. Meses después, el mismo usuario alega en su defensa, dentro de una indagación, que la CAR le dijo que no necesitaba permisos.",
+"p": "¿Qué efecto tiene tu respuesta en la indagación?",
+"o": [
+"Es un concepto no obligatorio; además, nunca dijo que no necesitara la concesión.",
+"Es vinculante para la CAR y obliga a archivar la indagación por confianza legítima.",
+"Es nula, porque los conceptos solo los puede emitir el área jurídica."
+],
+"x": [
+"Art. 28: el concepto no es de obligatorio cumplimiento; y lo que dijo no ampara la omisión de la concesión.",
+"Contradice el art. 28.",
+"Razón legal falsa: no hay tal regla de nulidad."
+],
+"t": [
+null,
+"falsa",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 28",
+"r": "Concepto orienta, no ampara.",
+"b": 4,
+"f": "quepasa",
+"k": "fun"
+}
+],
+"verificado": true
+}

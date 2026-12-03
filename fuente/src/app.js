@@ -1,0 +1,948 @@
+/* Estudio CAR · CNSC — motor de la app (vanilla JS, sin dependencias) */
+(function(){
+'use strict';
+const DATA = window.__DATA__;
+const APPV = DATA.meta.version;
+
+/* ---------- utilidades ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const dstr = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today = () => dstr(new Date());
+const parseD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate()+n); return dstr(d); };
+const diffDays = (a, b) => Math.round((parseD(b) - parseD(a)) / 86400000);
+const now = () => Date.now();
+const clamp = (x,a,b) => Math.max(a, Math.min(b, x));
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pct = (a,b) => b ? Math.round(100*a/b) : 0;
+const fmtMin = s => { const m = Math.round(s/60); return m < 60 ? m+' min' : Math.floor(m/60)+' h '+(m%60)+' min'; };
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fmtFecha = s => { const d = parseD(s); return d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear(); };
+
+/* mini markdown: párrafos, **negrita**, *cursiva*, listas "- ", tablas "|", ### títulos, > recuerda, ! trampa */
+function md(src){
+  if(!src) return '';
+  const lines = String(src).split('\n'); let out = '', i = 0;
+  const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/`(.+?)`/g,'<span class="kbd">$1</span>');
+  while(i < lines.length){
+    let l = lines[i];
+    if(!l.trim()){ i++; continue; }
+    if(l.startsWith('### ')){ out += '<h3>'+inl(l.slice(4))+'</h3>'; i++; continue; }
+    if(l.startsWith('## ')){ out += '<h2>'+inl(l.slice(3))+'</h2>'; i++; continue; }
+    if(/^\d+\. /.test(l)){ out += '<ol>'; while(i<lines.length && /^\d+\. /.test(lines[i])){ out += '<li>'+inl(lines[i].replace(/^\d+\. /,''))+'</li>'; i++; } out += '</ol>'; continue; }
+    if(l.startsWith('> ')){ out += '<div class="recuerda">'+inl(l.slice(2))+'</div>'; i++; continue; }
+    if(l.startsWith('! ')){ out += '<div class="trampa">'+inl(l.slice(2))+'</div>'; i++; continue; }
+    if(l.startsWith('- ')){ out += '<ul>'; while(i<lines.length && lines[i].startsWith('- ')){ out += '<li>'+inl(lines[i].slice(2))+'</li>'; i++; } out += '</ul>'; continue; }
+    if(l.startsWith('|')){
+      const rows = []; while(i<lines.length && lines[i].startsWith('|')){ rows.push(lines[i]); i++; }
+      const cells = r => r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      let t = '<div class="tbl"><table><thead><tr>'+cells(rows[0]).map(c=>'<th>'+inl(c)+'</th>').join('')+'</tr></thead><tbody>';
+      rows.slice(rows[1] && /^\|?\s*-/.test(rows[1]) ? 2 : 1).forEach(r => { t += '<tr>'+cells(r).map(c=>'<td>'+inl(c)+'</td>').join('')+'</tr>'; });
+      out += t+'</tbody></table></div>'; continue;
+    }
+    let p = []; while(i<lines.length && lines[i].trim() && !/^(### |## |> |! |- |\||\d+\. )/.test(lines[i])){ p.push(lines[i]); i++; }
+    out += '<p>'+inl(p.join(' '))+'</p>';
+  }
+  return out;
+}
+
+/* ---------- almacenamiento: IndexedDB con respaldo ---------- */
+const Store = (() => {
+  let db = null; const mem = {};
+  function open(){
+    return new Promise(res => {
+      try{
+        const r = indexedDB.open('estudio-car-cnsc', 1);
+        r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('kv'); d.createObjectStore('blobs'); };
+        r.onsuccess = () => { db = r.result; res(true); };
+        r.onerror = () => res(false);
+      }catch(e){ res(false); }
+    });
+  }
+  function tx(store, mode, fn){
+    return new Promise((res, rej) => {
+      if(!db){ return res(fn(null)); }
+      try{ const t = db.transaction(store, mode); const s = t.objectStore(store); const r = fn(s); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }catch(e){ rej(e); }
+    });
+  }
+  async function get(k, store='kv'){
+    if(!db){ try{ const v = localStorage.getItem('ecar:'+k); return v ? JSON.parse(v) : mem[k]; }catch(e){ return mem[k]; } }
+    return new Promise(res => { try{ const r = db.transaction(store).objectStore(store).get(k); r.onsuccess = () => res(r.result); r.onerror = () => res(undefined); }catch(e){ res(undefined); } });
+  }
+  async function set(k, v, store='kv'){
+    if(!db){ mem[k] = v; try{ localStorage.setItem('ecar:'+k, JSON.stringify(v)); }catch(e){} return; }
+    return tx(store, 'readwrite', s => s.put(v, k));
+  }
+  async function del(k, store='kv'){ if(!db){ delete mem[k]; try{ localStorage.removeItem('ecar:'+k); }catch(e){} return; } return tx(store, 'readwrite', s => s.delete(k)); }
+  return { open, get, set, del, ok: () => !!db };
+})();
+
+/* ---------- estado ---------- */
+const DEF_SETTINGS = { theme:'auto', fs:16, focus:'250015', goalMin:90, examDate:'', startDate:'', banco360:false, rate:1, voice:'', ai:{prov:'gemini', key:'', model:'gemini-flash-latest', base:'https://openrouter.ai/api/v1', omodel:''}, simN:40, simMin:60, sound:true, name:'' };
+const S = { settings:{...DEF_SETTINGS}, qs:{}, cards:{}, lessons:{}, sims:[], days:{}, xp:0, imports:[], badges:{}, last:{}, audios:[] };
+const KEYS = ['settings','qs','cards','lessons','sims','days','xp','imports','badges','last','audios'];
+const dirty = new Set(); let saveT = null;
+function save(k){ dirty.add(k); clearTimeout(saveT); saveT = setTimeout(flush, 400); }
+async function flush(){ const ks = [...dirty]; dirty.clear(); for(const k of ks){ try{ await Store.set(k, S[k]); }catch(e){ console.warn('save', k, e); } } }
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => { if(document.hidden) flush(); });
+
+/* ---------- catálogo de preguntas activas ---------- */
+let QS = [], QMAP = {}, CARDS = [], CMAP = {};
+const MODS = DATA.mods, MMAP = Object.fromEntries(MODS.map(m => [m.id, m]));
+const GRUPOS = (DATA.grupos || []).map(([id, t, mods]) => ({ id, t, mods }));
+const ENS = DATA.ensayos || [], ENSMAP = Object.fromEntries(ENS.map(e => [e.id, e]));
+const ensOf = mid => ENS.filter(e => e.mods.includes(mid));
+const LIB = DATA.lib, LMAP = Object.fromEntries(LIB.map(l => [l.id, l]));
+function rebuildCatalog(){
+  QS = DATA.qs.filter(q => q.src !== 'banco-360' || S.settings.banco360);
+  CARDS = DATA.cards.slice();
+  S.imports.forEach(b => { if(b.on){ QS = QS.concat(b.qs || []); CARDS = CARDS.concat(b.cards || []); } });
+  QMAP = Object.fromEntries(QS.map(q => [q.id, q]));
+  CMAP = Object.fromEntries(CARDS.map(c => [c.id, c]));
+}
+const inFocus = q => { const f = S.settings.focus; if(f === 'ambas') return true; return !q.opec || !q.opec.length || q.opec.includes(f) || q.opec.includes('T'); };
+const modInFocus = m => { const f = S.settings.focus; return f === 'ambas' || m.opec.includes(f) || m.opec.includes('T'); };
+
+/* ---------- registro diario, XP, racha ---------- */
+function day(d=today()){ if(!S.days[d]) S.days[d] = { sec:0, xp:0, q:0, ok:0, cards:0, les:0, done:false }; return S.days[d]; }
+function addXP(n, why){
+  if(!n) return; S.xp += n; day().xp += n; save('xp'); save('days');
+  const el = document.createElement('div'); el.className = 'xp'; el.textContent = '+'+n+' XP'; document.body.appendChild(el); setTimeout(() => el.remove(), 1200);
+  checkBadges();
+}
+const LEVELS = ['Aspirante','Inscrito','Visitador de campo','Analista','Evaluador','Profesional','Especializado','Elegible','Primer lugar'];
+function level(){ const lv = Math.floor(Math.sqrt(S.xp/120)); const name = LEVELS[Math.min(lv, LEVELS.length-1)]; const cur = 120*lv*lv, nxt = 120*(lv+1)*(lv+1); return { lv: lv+1, name, prog: (S.xp-cur)/(nxt-cur), falta: nxt - S.xp }; }
+function streak(){
+  let s = 0, d = today(); const act = x => S.days[x] && (S.days[x].q > 0 || S.days[x].cards > 0 || S.days[x].les > 0);
+  if(!act(d)) d = addDays(d, -1);
+  while(act(d)){ s++; d = addDays(d, -1); }
+  return s;
+}
+/* tiempo de estudio activo */
+let lastAct = now();
+['pointerdown','keydown','scroll','touchstart'].forEach(ev => window.addEventListener(ev, () => { lastAct = now(); }, {passive:true}));
+setInterval(() => { if(!document.hidden && (now() - lastAct < 120000 || Audio_.playing)){ day().sec += 15; save('days'); const d = day(); if(!d.done && d.sec >= S.settings.goalMin*60){ d.done = true; toast('Meta de hoy cumplida. Bien hecho.'); addXP(40,'meta'); } } }, 15000);
+
+/* ---------- logros ---------- */
+const BADGES = [
+  { id:'primer', t:'Primer paso', d:'Responder la primera pregunta', ok: () => answeredCount() >= 1 },
+  { id:'cien', t:'Cien casos', d:'Responder 100 preguntas', ok: () => answeredCount() >= 100 },
+  { id:'quinientos', t:'Quinientos casos', d:'Responder 500 preguntas', ok: () => answeredCount() >= 500 },
+  { id:'racha7', t:'Semana firme', d:'7 días seguidos estudiando', ok: () => streak() >= 7 },
+  { id:'racha21', t:'Turno completo', d:'21 días seguidos estudiando', ok: () => streak() >= 21 },
+  { id:'sim80', t:'Zona de elegible', d:'Simulacro con 80 % o más', ok: () => S.sims.some(s => s.n >= 20 && s.ok/s.n >= .8) },
+  { id:'sim90', t:'Primer lugar a la vista', d:'Simulacro de 40 o más con 90 % o más', ok: () => S.sims.some(s => s.n >= 40 && s.ok/s.n >= .9) },
+  { id:'flagrancia', t:'Acta en sitio', d:'Dominar el módulo de medidas preventivas y flagrancia', ok: () => modMastery('M07').m >= .8 },
+  { id:'agua', t:'Guardián del caudal', d:'Dominar concesiones y vertimientos', ok: () => modMastery('M02').m >= .8 && modMastery('M03').m >= .8 },
+  { id:'teoria', t:'Lector de norma', d:'Estudiar todas las microlecciones', ok: () => Object.keys(S.lessons).length >= totalLessons() },
+  { id:'fichas', t:'Memoria de campo', d:'Repasar 300 fichas', ok: () => Object.values(S.days).reduce((a,d)=>a+(d.cards||0),0) >= 300 },
+  { id:'calibrado', t:'Bien calibrado', d:'90 % de acierto en respuestas marcadas «seguro» (mín. 50)', ok: () => { const c = confStats().seguro; return c.n >= 50 && c.ok/c.n >= .9; } }
+];
+function checkBadges(){ BADGES.forEach(b => { if(!S.badges[b.id] && b.ok()){ S.badges[b.id] = today(); save('badges'); setTimeout(() => toast('Logro: '+b.t), 900); } }); }
+
+/* ---------- maestría y scheduling de preguntas ---------- */
+const BOX = [0,1,3,7,14,30];
+function qs_(id){ return S.qs[id] || null; }
+function answeredCount(){ return Object.values(S.qs).reduce((a,s)=>a+(s.n||0),0); }
+function recordAnswer(q, sel, conf, ok, mode){
+  const s = S.qs[q.id] || (S.qs[q.id] = { n:0, ok:0, box:0, due:today(), streak:0, fail:false, hist:[] });
+  s.n++; if(ok) s.ok++;
+  s.hist.push([now(), ok?1:0, conf||'']); if(s.hist.length > 12) s.hist.shift();
+  s.last = { ok, conf, sel, ts: now() };
+  if(ok && conf !== 'adivine'){ s.streak++; s.box = conf === 'seguro' ? Math.min(5, s.box+1) : s.box; }
+  else { s.streak = 0; s.box = 0; s.fail = true; }
+  if(s.fail && s.streak >= 2) s.fail = false;
+  s.due = addDays(today(), ok ? (conf === 'dudoso' ? 1 : BOX[s.box]) : 0);
+  save('qs');
+  const d = day(); d.q++; if(ok) d.ok++; save('days');
+}
+function qScore(q){
+  const v = !q.lastWeight ? 1 : 1; const s = S.qs[q.id];
+  if(!s || !s.last) return 0;
+  if(!s.last.ok) return 0;
+  return s.last.conf === 'seguro' ? 1 : s.last.conf === 'dudoso' ? .6 : .3;
+}
+const _mmCache = {}; let _mmStamp = 0;
+function modMastery(mid){
+  const qs = QS.filter(q => q.m === mid && inFocus(q));
+  if(!qs.length) return { m:0, seen:0, tot:0, acc:0 };
+  let seen = 0, sc = 0, n = 0, ok = 0;
+  qs.forEach(q => { const s = S.qs[q.id]; if(s && s.last){ seen++; sc += qScore(q); n += s.n; ok += s.ok; } });
+  const cover = seen / qs.length;
+  const m = seen ? (sc/seen) * (0.4 + 0.6*cover) : 0;
+  return { m, seen, tot: qs.length, acc: n ? ok/n : 0 };
+}
+function isPriority(q){ const s = S.qs[q.id]; return s && s.last && (!s.last.ok || s.last.conf === 'adivine' || s.fail); }
+function isDue(q){ const s = S.qs[q.id]; return s && s.due && s.due <= today(); }
+function adaptivePick(n, pool){
+  pool = (pool || QS).filter(inFocus);
+  const mm = {}; MODS.forEach(m => mm[m.id] = modMastery(m.id).m);
+  const scored = pool.map(q => {
+    const s = S.qs[q.id]; const mast = mm[q.m] ?? .5;
+    let sc;
+    if(!s || !s.last) sc = 40 + (1-mast)*30;
+    else if(!s.last.ok || s.last.conf === 'adivine') sc = 100 + Math.min(30, diffDays(s.due||today(), today()));
+    else if(s.due <= today()) sc = 60 + (s.last.conf === 'dudoso' ? 10 : 0);
+    else sc = 5;
+    const pref = mast < .45 ? 1 : mast < .75 ? 2 : 3;
+    if((q.d||2) === pref) sc += 10;
+    if(q.v === false) sc -= 8;
+    return { q, sc: sc + Math.random()*12 };
+  }).sort((a,b) => b.sc - a.sc);
+  // intercalar módulos
+  const out = [], perMod = {};
+  for(const x of scored){ if(out.length >= n) break; const c = perMod[x.q.m] || 0; if(c >= Math.ceil(n/3)) continue; perMod[x.q.m] = c+1; out.push(x.q.id); }
+  for(const x of scored){ if(out.length >= n) break; if(!out.includes(x.q.id)) out.push(x.q.id); }
+  return shuffle(out);
+}
+
+/* ---------- fichas: SM-2 ---------- */
+function cardState(id){ return S.cards[id] || null; }
+function gradeCard(id, g){
+  const c = S.cards[id] || (S.cards[id] = { ef:2.5, int:0, reps:0, due:today(), lapses:0 });
+  if(g < 3){ c.reps = 0; c.int = 0; c.lapses++; c.due = today(); }
+  else{
+    c.reps++; c.int = c.reps === 1 ? 1 : c.reps === 2 ? (g === 5 ? 4 : 3) : Math.round(c.int * c.ef * (g === 3 ? .8 : g === 5 ? 1.25 : 1));
+    c.ef = Math.max(1.3, c.ef + (0.1 - (5-g)*(0.08 + (5-g)*0.02)));
+    c.due = addDays(today(), c.int);
+  }
+  save('cards'); const d = day(); d.cards++; save('days'); addXP(g >= 4 ? 3 : 1, 'ficha');
+}
+const cardsDue = (filter) => CARDS.filter(c => (!filter || filter(c)) && modInFocus(MMAP[c.m] || {opec:['T']})).filter(c => { const s = S.cards[c.id]; return !s || s.due <= today(); });
+
+/* ---------- estadísticas ---------- */
+function confStats(){
+  const r = { seguro:{n:0,ok:0}, dudoso:{n:0,ok:0}, adivine:{n:0,ok:0} };
+  Object.values(S.qs).forEach(s => (s.hist||[]).forEach(h => { if(r[h[2]]){ r[h[2]].n++; r[h[2]].ok += h[1]; } }));
+  return r;
+}
+function totalLessons(){ return MODS.reduce((a,m)=>a+m.micro.length,0); }
+
+/* ---------- UI base ---------- */
+function toast(t){ const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2600); }
+function modal(html){ closeModal(); const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal'; m.innerHTML = '<div class="sheet">'+html+'</div>'; m.addEventListener('click', e => { if(e.target === m) closeModal(); }); document.body.appendChild(m); }
+function closeModal(){ const m = $('#modal'); if(m) m.remove(); }
+const ICON = {
+  inicio:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  ruta:'<path d="M4 19c4 0 4-6 8-6s4 6 8 6M4 5c4 0 4 6 8 6s4-6 8-6"/>',
+  practica:'<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>',
+  fichas:'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/>',
+  leer:'<path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/>',
+  mas:'<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>'
+};
+const svgI = (p, w=24) => '<svg viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const SHAPES = [
+  { c:'#FFC93C', s:'<svg class="shape" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="#111536"/></svg>' },
+  { c:'#4B9BF0', s:'<svg class="shape" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#111536"/></svg>' },
+  { c:'#2FB86E', s:'<svg class="shape" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" fill="#111536"/></svg>' },
+  { c:'#F2545B', s:'<svg class="shape" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z" fill="#111536"/></svg>' }
+];
+function applyTheme(){
+  const t = S.settings.theme; const dark = t === 'oscuro' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.style.setProperty('--fs', (S.settings.fs||16)+'px');
+  const mc = $('meta[name=theme-color]'); if(mc) mc.content = dark ? '#0C1230' : '#2F7FD1';
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+
+let route = 'inicio', routeArg = '';
+function go(r){ location.hash = r; }
+function parseHash(){ const h = decodeURIComponent(location.hash.replace(/^#/, '')) || 'inicio'; const i = h.indexOf('-'); route = i > 0 ? h.slice(0, i) : h; routeArg = i > 0 ? h.slice(i+1) : ''; }
+function stopAllAudio(){ try{ stopSpeak(); }catch(e){} document.querySelectorAll('audio').forEach(a => { try{ a.pause(); }catch(e){} }); }
+window.addEventListener('hashchange', () => { const prev = route; parseHash(); if(prev !== route && ['audio','mod','ens','guion'].includes(prev)) stopAllAudio(); render(); window.scrollTo(0,0); });
+
+const TITLES = { inicio:'Estudio CAR · CNSC', ruta:'Ruta de aprendizaje', mod:'Módulo', lec:'Microlección', practica:'Practicar', quiz:'Pregunta', res:'Resultados', fichas:'Fichas', mas:'Más herramientas', biblio:'Biblioteca normativa', ley:'Norma', terminos:'Tabla de términos', stats:'Estadísticas', cal:'Calendario', audio:'Escuchar',leer:'Leer y aprender',ens:'Lectura',guion:'Guion de la audioclase', ia:'Tutor IA', datos:'Importar y exportar', ajustes:'Ajustes', info:'OPEC y ejes', mapa:'Mapa conceptual', logros:'Logros', banco:'Banco de preguntas' };
+const TABOF = { inicio:'inicio', ruta:'ruta', mod:'ruta', lec:'ruta', mapa:'ruta', practica:'practica', quiz:'practica', res:'practica', fichas:'practica', banco:'practica', leer:'leer', ens:'leer', guion:'leer', audio:'leer' };
+
+function render(){
+  const tab = TABOF[route] || 'mas';
+  const back = !['inicio','ruta','practica','leer','mas'].includes(route);
+  $('#top').innerHTML = '<div class="wrap">'+(back ? '<button class="iconbtn" data-act="back" aria-label="Volver">'+svgI('<path d="M15 18l-6-6 6-6"/>')+'</button>' : '')+
+    '<div class="ttl">'+esc(TITLES[route]||'')+'</div><span class="pill" title="Racha">'+svgI('<path d="M12 2c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 4 4 0-3 0-5 0-7z"/>',16)+streak()+'</span><span class="pill">Nv '+level().lv+'</span><span class="net'+(navigator.onLine?'':' off')+'" title="'+(navigator.onLine?'Con conexión':'Sin conexión')+'"></span></div>';
+  $('#tabs').innerHTML = ['inicio','ruta','leer','practica','mas'].map(t => '<button class="'+(t===tab?'on':'')+'" data-go="'+t+'">'+svgI(ICON[t])+({inicio:'Inicio',ruta:'Estudiar',leer:'Leer',practica:'Practicar',mas:'Más'})[t]+'</button>').join('');
+  const V = VIEWS[route] || VIEWS.inicio;
+  $('#main').innerHTML = '<div class="wrap">'+V(routeArg)+'</div>';
+  if(AFTER[route]) AFTER[route](routeArg);
+  if(!['quiz'].includes(route)){ S.last.route = route+(routeArg?'-'+routeArg:''); save('last'); }
+}
+const AFTER = {};
+
+/* ---------- vistas ---------- */
+const VIEWS = {};
+const focusName = () => S.settings.focus === 'ambas' ? 'ambas OPEC' : 'OPEC '+S.settings.focus;
+
+VIEWS.inicio = () => {
+  const lv = level(), d = day(), st = streak();
+  const due = Object.values(S.qs).filter(s => s.due && s.due <= today()).length;
+  const pr = QS.filter(q => inFocus(q) && isPriority(q)).length;
+  const cd = cardsDue().length;
+  const exam = S.settings.examDate;
+  const dleft = exam ? diffDays(today(), exam) : null;
+  const plan = planFor(today());
+  const lastR = S.last.route && S.last.route !== 'inicio' ? S.last.route : '';
+  const lastLabel = lastR.startsWith('lec-') ? 'Seguir en la microlección' : lastR.startsWith('mod-') ? 'Volver al módulo' : 'Continuar donde ibas';
+  const goalP = clamp(d.sec/(S.settings.goalMin*60), 0, 1);
+  return `
+  <div class="card sky hero">
+    <div><h1>${S.settings.name ? 'Hola, '+esc(S.settings.name)+'.' : 'A estudiar con casos.'}</h1>
+      <div class="small"><b>${esc(focusName())}</b> · ${esc(lv.name)} · ${S.xp} XP</div>
+      <div class="bar y" style="margin-top:8px"><i style="width:${Math.round(lv.prog*100)}%"></i></div>
+      <div class="tiny">Faltan ${lv.falta} XP para el nivel ${lv.lv+1}</div></div>
+    <svg class="drop" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6C50 6 18 44 18 64a32 32 0 0 0 64 0C82 44 50 6 50 6z" fill="#2F7FD1" stroke="#111536" stroke-width="5"/><path d="M34 64a16 16 0 0 0 16 16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M14 92h72" stroke="#111536" stroke-width="5" stroke-linecap="round"/></svg>
+  </div>
+  <div class="grid3">
+    <div class="stat"><b>${st}</b><span>días de racha</span></div>
+    <div class="stat"><b>${Math.round(d.sec/60)}<small>/${S.settings.goalMin}</small></b><span>min hoy</span></div>
+    <div class="stat"><b>${dleft==null?'—':dleft}</b><span>${dleft==null?'fija la fecha':'días al examen'}</span></div>
+  </div>
+  <div class="bar g" style="margin:10px 0 4px"><i style="width:${Math.round(goalP*100)}%"></i></div>
+  ${lastR ? `<button class="btn pri full" style="margin-top:12px" data-go="${esc(lastR)}">${svgI('<path d="M5 12h14M13 6l6 6-6 6"/>')} ${lastLabel}</button>` : ''}
+  <div class="card"><h2>Tu sesión de hoy, en 3 pasos</h2>
+    <ol class="steps">
+      ${(() => { const e = ENS.find(x => !S.lessons[x.id] && x.mods.some(mid => MMAP[mid] && modInFocus(MMAP[mid]))) || ENS.find(x => !S.lessons[x.id]); return e ? `<li data-go="ens-${e.id}"><b>Lee:</b> ${esc(e.t)} <span class="tiny muted">· ${e.min} min</span></li>` : `<li class="done" data-go="leer"><b>Lecturas al día.</b> Repasa la que quieras.</li>`; })()}
+      <li data-go="fichas" class="${cd?'':'done'}"><b>Repasa fichas</b> <span class="tiny muted">· ${cd} tocan hoy</span></li>
+      <li data-act="startAdaptive"><b>Resuelve 15 casos</b> <span class="tiny muted">· prioriza tus errores</span></li>
+    </ol></div>
+  <div class="card">
+    <div class="between"><h2>Plan de hoy</h2><button class="btn sm ghost" data-go="cal">Calendario</button></div>
+    ${plan ? planHtml(plan) : '<p class="muted">Fija la fecha del examen en Calendario y la app reparte los módulos por días.</p>'}
+  </div>
+  <div class="grid2">
+    <button class="btn yel" data-act="startAdaptive">${svgI('<path d="M4 12h4l3-8 4 16 3-8h2"/>')}Sesión adaptativa</button>
+    <button class="btn" data-go="fichas">Fichas que tocan <span class="chip">${cd}</span></button>
+    <button class="btn" data-act="startErrors" ${pr?'':'disabled'}>Repasar errores <span class="chip">${pr}</span></button>
+    <button class="btn" data-go="practica">Simulacro</button>
+  </div>
+  <div class="card tight">
+    <div class="between"><b>Repaso espaciado pendiente</b><span class="chip">${due} preguntas</span></div>
+    <p class="small muted">La sesión adaptativa prioriza lo fallado, lo adivinado y lo que toca repasar hoy, y alterna módulos.</p>
+  </div>
+  <div class="card tight">
+    <div class="between"><h3 style="margin:0">Dominio por módulo</h3><button class="btn sm ghost" data-go="stats">Ver todo</button></div>
+    ${MODS.filter(modInFocus).slice(0,6).map(m => { const x = modMastery(m.id); return `<div style="margin:8px 0"><div class="between small"><span>${esc(m.n)}. ${esc(m.t)}</span><b>${Math.round(x.m*100)}%</b></div><div class="bar ${x.m>=.8?'g':x.m>=.65?'y':x.seen?'r':''}"><i style="width:${Math.round(x.m*100)}%"></i></div></div>`; }).join('')}
+  </div>`;
+};
+
+VIEWS.ruta = () => {
+  const f = S.settings.focus;
+  return `<div class="card yel tight small">Organizado por competencias y funciones de la OPEC. <span class="chip of">Oficial</span> = sale de la OPEC o del manual de funciones; <span class="chip inf">Inferido</span> = lo deduzco de las funciones para cubrir lo que el examen puede preguntar.</div>
+  <div class="seg" style="margin:10px 0">${['250015','250013','ambas'].map(x => `<button class="${f===x?'on':''}" data-act="focus" data-v="${x}">${x==='ambas'?'Ambas':x}</button>`).join('')}</div>
+  ${GRUPOS.map(g => `<h2 class="grp">${esc(g.t)}</h2>` + g.mods.map(id => MMAP[id]).filter(Boolean).map(m => { const x = modMastery(m.id); const les = m.micro.filter(l => S.lessons[l.id]).length; const dim = !modInFocus(m);
+    return `<div class="card mod" data-go="mod-${m.id}" style="${dim?'opacity:.55':''}">
+      <div class="ic" style="background:${m.color}">${esc(m.n)}</div>
+      <div><div class="baloo" style="font-size:1.05rem">${esc(m.t)}</div>
+      <div class="row tiny" style="margin:3px 0 6px"><span class="chip ${m.tipo==='inferido'?'inf':'of'}">${m.tipo==='inferido'?'Inferido':m.tipo==='mixto'?'Oficial + inferido':'Oficial'}</span>${m.opec.map(o=>`<span class="chip">${o==='T'?'Transversal':o}</span>`).join('')}<span class="muted">${les}/${m.micro.length} lecciones</span></div>
+      <div class="bar ${x.m>=.8?'g':x.m>=.65?'y':x.seen?'r':''}"><i style="width:${Math.round(x.m*100)}%"></i></div></div></div>`; }).join('')).join('')}`;
+};
+
+VIEWS.mod = id => {
+  const m = MMAP[id]; if(!m) return '<p>Módulo no encontrado.</p>';
+  const x = modMastery(id); const qn = QS.filter(q => q.m === id).length; const cn = CARDS.filter(c => c.m === id).length;
+  const fun = Object.entries(m.fun||{}).map(([o, arr]) => { const op = DATA.meta.opecs.find(z => z.id === o); return arr.map(n => { const fx = op && op.funciones.find(f => f.n === n); return fx ? `<li><b>${o} · F${n}.</b> ${esc(fx.t)}</li>` : ''; }).join(''); }).join('');
+  return `<div class="card" style="background:${m.color};color:#111536">
+    <div class="row tiny" style="margin-bottom:6px"><span class="chip ${m.tipo==='inferido'?'inf':'of'}">${m.tipo==='inferido'?'Eje inferido':m.tipo==='mixto'?'Oficial + inferido':'Eje oficial'}</span>${m.opec.map(o=>`<span class="chip">${o==='T'?'Transversal':o}</span>`).join('')}</div>
+    <h1>${esc(m.n)}. ${esc(m.t)}</h1><p style="margin:0">${esc(m.s)}</p></div>
+  <div class="grid3">
+    <div class="stat"><b>${Math.round(x.m*100)}%</b><span>dominio</span></div>
+    <div class="stat"><b>${x.seen}/${x.tot}</b><span>casos vistos</span></div>
+    <div class="stat"><b>${cn}</b><span>fichas</span></div></div>
+  <div class="card"><h2>Ruta de estudio</h2><p class="tiny muted">Sigue los pasos en orden. Cada paso que completas queda marcado.</p>
+    <ol class="steps">
+      ${ensOf(id).map(e => `<li class="${S.lessons[e.id]?'done':''}" data-go="ens-${e.id}"><b>Leer:</b> ${esc(e.t)} <span class="tiny muted">· ${e.min} min</span></li>`).join('')}
+      <li class="${m.micro.every(l => S.lessons[l.id])?'done':''}" data-go="lec-${(m.micro.find(l => !S.lessons[l.id])||m.micro[0]).id}"><b>Estudiar las microlecciones</b> <span class="tiny muted">· ${m.micro.filter(l => S.lessons[l.id]).length} de ${m.micro.length}</span></li>
+      <li data-go="mapa-${id}"><b>Repasar el mapa conceptual</b></li>
+      <li data-act="cardsMod" data-m="${id}"><b>Fichas del tema</b> <span class="tiny muted">· ${cn}</span></li>
+      <li data-act="startMod" data-m="${id}"><b>Practicar casos</b> <span class="tiny muted">· ${qn} preguntas</span></li>
+      ${qn>=8 ? `<li data-act="startModSim" data-m="${id}"><b>Mini simulacro cronometrado</b> <span class="tiny muted">· 15 preguntas</span></li>` : ''}
+    </ol>
+    ${m.audio ? `<div class="grid2" style="margin-top:8px"><button class="btn" data-act="playMod" data-m="${id}">▶ Escuchar audioclase</button><button class="btn" data-go="guion-${id}">Leer el guion</button></div>` : ''}
+  </div>
+  <div class="card"><h2>Microlecciones</h2><ul class="list">${m.micro.map((l,i) => `<li><button class="li-btn" data-go="lec-${l.id}"><span class="dot ${S.lessons[l.id]?'done':''}"></span><span><b>${i+1}. ${esc(l.t)}</b>${l.v===false?' <span class="chip pend">verificar</span>':''}</span></button></li>`).join('')}</ul></div>
+  ${fun ? `<div class="card"><h3>Funciones de la OPEC que entrena</h3><ul class="small" style="padding-left:1.1em">${fun}</ul></div>` : ''}
+  ${podHtml([id])}
+  ${m.comp && m.comp.length ? `<div class="card tight small"><b>Competencias:</b> ${m.comp.map(esc).join(' · ')}</div>` : ''}`;
+};
+
+VIEWS.lec = id => {
+  let m, idx; MODS.some(mm => { const i = mm.micro.findIndex(l => l.id === id); if(i >= 0){ m = mm; idx = i; return true; } });
+  if(!m) return '<p>Lección no encontrada.</p>';
+  const l = m.micro[idx], prev = m.micro[idx-1], next = m.micro[idx+1];
+  S.last.mod = m.id; S.last.lesson = id;
+  const fu = (l.fuentes||[]).map(f => LMAP[f]).filter(Boolean);
+  return `<div class="tiny muted">${esc(m.n)}. ${esc(m.t)} · ${idx+1} de ${m.micro.length}</div>
+  <div class="card lesson"><h2>${esc(l.t)}</h2>
+    <div class="row tiny" style="margin-bottom:6px">${l.v===false?'<span class="chip pend">Contiene datos por verificar</span>':'<span class="chip ver">Verificado en fuente oficial</span>'}${l.tipo==='inferido'?'<span class="chip inf">Inferido</span>':''}</div>
+    ${md(l.md)}
+    ${l.rec ? `<div class="recuerda">${esc(l.rec)}</div>` : ''}
+    ${l.trampa ? `<div class="trampa">${esc(l.trampa)}</div>` : ''}
+    ${fu.length ? `<div class="src"><b>Fuentes:</b> ${fu.map(f => `<a href="#ley-${f.id}">${esc(f.norma)}</a>`).join(' · ')}</div>` : ''}
+  </div>
+  <div class="grid2">
+    <button class="btn" data-act="speakLesson" data-id="${l.id}">Escuchar</button>
+    <button class="btn ${S.lessons[l.id]?'':'ok'}" data-act="lessonDone" data-id="${l.id}">${S.lessons[l.id]?'Estudiada ✓':'Marcar estudiada'}</button>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    ${prev ? `<button class="btn ghost" data-go="lec-${prev.id}">← Anterior</button>` : `<button class="btn ghost" data-go="mod-${m.id}">← Módulo</button>`}
+    ${next ? `<button class="btn pri" data-go="lec-${next.id}">Siguiente →</button>` : `<button class="btn yel" data-act="startMod" data-m="${m.id}">Practicar casos</button>`}
+  </div>`;
+};
+
+VIEWS.mapa = id => {
+  const m = MMAP[id]; if(!m || !m.mapa) return '<p>Sin mapa.</p>';
+  const node = (n, d) => `<li class="${n.k?'k':''}">${n.c && n.c.length ? `<details ${d<2?'open':''}><summary><span>${esc(n.t)}</span></summary><ul>${n.c.map(x=>node(x,d+1)).join('')}</ul></details>` : `<span>${esc(n.t)}</span>`}</li>`;
+  return `<div class="tiny muted">${esc(m.n)}. ${esc(m.t)}</div><div class="card mm"><ul>${node(m.mapa,0)}</ul></div>
+  <p class="small muted">Toca un nodo para plegar o desplegar. Los nodos amarillos son reglas que suelen decidir la respuesta.</p>
+  <button class="btn full" data-go="mod-${id}">Volver al módulo</button>`;
+};
+
+VIEWS.practica = () => {
+  const sims = S.sims.slice(-5).reverse();
+  return `<div class="card sky"><h2>Simulacro cronometrado</h2>
+    <p class="small">Solo casos, ejes mezclados, sin retroalimentación hasta el final. Marca la confianza de cada respuesta.</p>
+    <div class="grid2"><div><label class="f">Preguntas</label><select id="simN">${[20,30,40,60,80,100].map(n=>`<option ${n==S.settings.simN?'selected':''}>${n}</option>`).join('')}</select></div>
+    <div><label class="f">Minutos</label><select id="simMin">${[20,30,45,60,90,120,180].map(n=>`<option ${n==S.settings.simMin?'selected':''}>${n}</option>`).join('')}</select></div></div>
+    <label class="f">Formato de preguntas</label><select id="simFmt"><option value="mm" ${S.settings.simFmt!=='all'?'selected':''}>Estilo examen (caso + 4 opciones que completan el enunciado)</option><option value="all" ${S.settings.simFmt==='all'?'selected':''}>Todas las preguntas</option></select>
+    <label class="f">Ejes</label><div class="row small" id="simMods">${MODS.filter(modInFocus).map(m => `<label class="chip"><input type="checkbox" value="${m.id}" checked style="width:auto"> ${esc(m.n)}</label>`).join('')}</div>
+    <button class="btn pri full" style="margin-top:12px" data-act="startSim">Empezar simulacro</button></div>
+  <div class="grid2">
+    <button class="btn yel" data-act="startMM">Ronda estilo examen (20)</button>
+    <button class="btn" data-go="fichas">Fichas que tocan hoy <span class="chip">${cardsDue().length}</span></button>
+    <button class="btn" data-act="startAdaptive">Sesión adaptativa (15)</button>
+    <button class="btn" data-act="startErrors">Repasar mis errores</button>
+    <button class="btn" data-act="startDue">Lo que toca hoy</button>
+    <button class="btn" data-go="banco">Ver banco completo</button></div>
+  <div class="card"><h3>Últimos simulacros</h3>${sims.length ? sims.map(s => `<div class="between small" style="padding:6px 0"><span>${esc(s.date)} · ${s.n} preguntas · ${fmtMin(s.sec)}</span><b style="color:${s.ok/s.n>=.8?'var(--ok)':s.ok/s.n>=.65?'var(--warn)':'var(--bad)'}">${pct(s.ok,s.n)}%</b></div>`).join('') : '<p class="muted small">Aún no hay simulacros.</p>'}</div>`;
+};
+
+VIEWS.banco = () => {
+  const mods = MODS.map(m => { const qs = QS.filter(q => q.m === m.id); return `<details class="card tight"><summary><b>${esc(m.n)}. ${esc(m.t)}</b> <span class="chip">${qs.length}</span></summary>${qs.map(q => { const s = S.qs[q.id]; return `<div style="padding:8px 0;border-top:2px dashed rgba(0,0,0,.1)" class="small"><div class="row tiny">${s&&s.last?(s.last.ok?'<span class="chip of">acertada</span>':'<span class="chip pend">fallada</span>'):'<span class="chip">nueva</span>'}<span class="diff">${'●'.repeat(q.d||2)}${'○'.repeat(3-(q.d||2))}</span><span class="muted">${esc(q.n||'')}</span>${q.v===false?'<span class="chip pend">sin verificar</span>':''}</div>${esc((q.p||'').slice(0,140))}<br><button class="btn sm" style="margin-top:6px" data-act="startOne" data-id="${q.id}">Responder</button></div>`; }).join('')}</details>`; }).join('');
+  const imp = S.imports.filter(b => b.on).map(b => `<div class="card tight small"><b>${esc(b.name)}</b> · ${b.qs.length} preguntas importadas</div>`).join('');
+  return `<p class="small muted">${QS.length} preguntas activas. Las del banco externo de 360 se activan en Ajustes.</p>${mods}${imp}`;
+};
+
+/* ---------- motor de preguntas ---------- */
+let SES = null;
+function startSession(ids, mode, opts={}){
+  ids = ids.filter(id => QMAP[id]);
+  if(!ids.length){ toast('No hay preguntas para esa selección.'); return; }
+  SES = { mode, ids, i:0, ans:{}, perm:{}, start: now(), limit: opts.limit||0, flags:{}, title: opts.title||'', done:false };
+  ids.forEach(id => { const q = QMAP[id]; SES.perm[id] = shuffle(q.o.map((_, k) => k)); });
+  go('quiz');
+  if(route === 'quiz') render();
+}
+VIEWS.quiz = () => {
+  if(!SES) return '<p>No hay sesión activa.</p><button class="btn" data-go="practica">Ir a practicar</button>';
+  const id = SES.ids[SES.i], q = QMAP[id], a = SES.ans[id] || {};
+  const sim = SES.mode === 'sim';
+  const revealed = !sim && a.revealed;
+  const perm = SES.perm[id];
+  const m = MMAP[q.m] || { n:'?', t:'Importada' };
+  const opts = perm.map((k, j) => {
+    const o = q.o[k]; const shp = SHAPES[j % 4];
+    let cls = 'opt'; if(a.sel === k) cls += ' sel';
+    if(revealed){ if(o.ok) cls += ' right'; else if(a.sel === k) cls += ' wrong'; }
+    return `<button class="${cls}" data-act="pick" data-k="${k}" ${revealed?'disabled':''}><span class="sh" style="background:${shp.c}">${shp.s}</span><span>${esc(o.t)}</span>${revealed && (o.ok || a.sel === k || a.showAll) && o.fb ? `<span class="fb">${o.ok?'<b>Correcta.</b> ':'<b>Por qué no.</b> '}${esc(o.fb)}</span>` : ''}</button>`;
+  }).join('');
+  const conf = a.sel != null && !revealed && !(sim && a.conf) ? `<div class="small"><b>¿Qué tan seguro estás?</b></div><div class="conf">${[['seguro','Seguro'],['dudoso','Dudoso'],['adivine','Adiviné']].map(([v,t]) => `<button data-act="conf" data-v="${v}" style="${a.conf===v?'background:var(--yellow);color:#111536':''}">${t}</button>`).join('')}</div>` : '';
+  const fund = revealed ? fundHtml(q) : '';
+  const head = `<div class="between small"><span><b>${SES.i+1}</b> / ${SES.ids.length} · ${esc(m.n)}. ${esc(m.t)}</span>${SES.limit ? `<span class="timer" id="timer"></span>` : ''}</div>
+    <div class="bar" style="margin:6px 0 4px"><i style="width:${Math.round(100*(SES.i)/SES.ids.length)}%"></i></div>`;
+  const nav = sim ? `<details class="card tight"><summary class="small"><b>Navegador</b> · ${Object.keys(SES.ans).filter(k=>SES.ans[k].sel!=null).length} respondidas</summary><div class="navq" style="margin-top:8px">${SES.ids.map((x,i)=>`<button class="${SES.ans[x]&&SES.ans[x].sel!=null?'a':''} ${SES.flags[x]?'f':''} ${i===SES.i?'cur':''}" data-act="jump" data-i="${i}">${i+1}</button>`).join('')}</div></details>` : '';
+  const btns = sim
+    ? `<div class="grid2"><button class="btn ghost" data-act="prevQ" ${SES.i?'':'disabled'}>← Anterior</button>${SES.i < SES.ids.length-1 ? `<button class="btn pri" data-act="nextQ">Siguiente →</button>` : `<button class="btn red" data-act="finish">Entregar</button>`}</div><div class="grid2" style="margin-top:8px"><button class="btn sm" data-act="flag">${SES.flags[id]?'Quitar marca':'Marcar para revisar'}</button><button class="btn sm red" data-act="finish">Entregar ya</button></div>`
+    : revealed ? `<div class="grid2"><button class="btn" data-act="showAll">Ver todas las razones</button><button class="btn" data-act="askAI">Preguntar al tutor</button></div><button class="btn pri full" style="margin-top:10px" data-act="${SES.i < SES.ids.length-1 ? 'nextQ' : 'finish'}">${SES.i < SES.ids.length-1 ? 'Siguiente caso →' : 'Ver resultados'}</button>`
+    : `<button class="btn pri full" data-act="check" ${a.sel!=null && a.conf ? '' : 'disabled'}>Comprobar</button><button class="btn ghost full" style="margin-top:8px" data-act="finish">Terminar sesión</button>`;
+  return head + nav + `<div class="card">${q.est === 'mm' ? `<div class="qtext stem">${esc(q.c)} ${esc(q.p)}…</div>` : `${q.c ? `<div class="caso">${esc(q.c)}</div>` : ''}<div class="qtext">${esc(q.p)}</div>`}${opts}${conf}${fund}</div>` + btns;
+};
+function fundHtml(q){
+  const lib = q.lib && LMAP[q.lib];
+  const url = q.url || (lib && lib.url);
+  return `<div class="fund"><dl>
+    <dt>Fundamento</dt><dd><b>${esc(q.n||'—')}</b>${q.art ? ' · '+esc(q.art) : ''}</dd>
+    <dt>Fuente oficial</dt><dd>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(lib ? lib.ent : 'Abrir fuente')}</a>` : esc(lib ? lib.ent : (q.fuente || 'Conocimiento técnico (no normativo)'))}${lib ? ` · <a href="#ley-${lib.id}">en la biblioteca</a>` : ''}</dd>
+    <dt>Dificultad · Bloom · Familia</dt><dd><span class="diff">${'●'.repeat(q.d||2)}${'○'.repeat(3-(q.d||2))}</span> · nivel ${q.b||3} · ${esc(FAM[q.f]||q.f||'—')}</dd>
+    <dt>Estado</dt><dd>${q.v===false ? '<span class="chip pend">Banco externo sin verificar: contrasta con la norma</span>' : '<span class="chip ver">Verificada</span>'} <span class="tiny muted">${esc(SRCN[q.src]||q.src||'')}</span></dd>
+  </dl>${q.r ? `<div class="recuerda" style="margin-bottom:0">${esc(q.r)}</div>` : ''}</div>`;
+}
+const FAM = { quien:'¿Quién es competente?', quesigue:'¿Qué sigue?', cuando:'¿Cuándo? (plazos)', quepasa:'¿Qué pasa si…?', mejor:'¿Qué es lo mejor?', contrastado:'Caso contrastado', comprension:'Comprensión situada', calculo:'Cálculo aplicado' };
+const SRCN = { 'claude-2026-12':'Banco nuevo (dic. 2026)', 'simulador-car':'Simulador CAR (días 1-4)', 'banco-360':'Banco externo 360', 'import':'Importada' };
+
+AFTER.quiz = () => {
+  clearInterval(window.__tm);
+  if(SES && SES.limit){
+    const tick = () => { const el = $('#timer'); if(!el){ clearInterval(window.__tm); return; } const rest = SES.limit - Math.floor((now()-SES.start)/1000); if(rest <= 0){ clearInterval(window.__tm); toast('Se acabó el tiempo.'); finishSession(); return; } el.textContent = Math.floor(rest/60)+':'+pad(rest%60); el.classList.toggle('low', rest < 300); };
+    tick(); window.__tm = setInterval(tick, 1000);
+  }
+};
+function finishSession(){
+  if(!SES) return;
+  clearInterval(window.__tm);
+  const sim = SES.mode === 'sim';
+  if(sim){
+    // registrar todas las respuestas al final
+    let ok = 0, n = 0, xp = 0;
+    SES.ids.forEach(id => { const a = SES.ans[id]; const q = QMAP[id]; if(!a || a.sel == null){ return; } n++; const good = !!q.o[a.sel].ok; a.ok = good; if(good){ ok++; xp += 4*(q.d||2); } recordAnswer(q, a.sel, a.conf || 'dudoso', good, 'sim'); });
+    const res = { date: today(), n: SES.ids.length, ok, sec: Math.floor((now()-SES.start)/1000), por:{} };
+    SES.ids.forEach(id => { const q = QMAP[id]; const a = SES.ans[id]; const p = res.por[q.m] || (res.por[q.m] = [0,0]); p[1]++; if(a && a.ok) p[0]++; });
+    S.sims.push(res); save('sims'); addXP(xp + 50 + (res.ok/res.n >= .8 ? 60 : 0), 'simulacro');
+  }
+  SES.done = true; SES.end = now();
+  go('res'); if(route === 'res') render();
+}
+VIEWS.res = () => {
+  if(!SES) return '<p>Sin resultados.</p>';
+  const n = SES.ids.length; let ok = 0, ans = 0; const byM = {};
+  SES.ids.forEach(id => { const a = SES.ans[id]; const q = QMAP[id]; const b = byM[q.m] || (byM[q.m] = [0,0]); b[1]++; if(a && a.sel != null){ ans++; if(q.o[a.sel].ok){ ok++; b[0]++; } } });
+  const p = pct(ok, n);
+  const msg = p >= 90 ? 'Nivel de primer lugar. Sostenlo con simulacros largos.' : p >= 80 ? 'Zona de elegible. Ataca los ejes en rojo.' : p >= 65 ? 'Por encima del mínimo de 65, pero lejos de la meta: refuerza lo fallado.' : 'Por debajo del mínimo aprobatorio de 65: vuelve a la teoría de los módulos en rojo.';
+  const wrong = SES.ids.filter(id => { const a = SES.ans[id]; return !a || a.sel == null || !QMAP[id].o[a.sel].ok; });
+  return `<div class="card sky"><div class="between"><div><h1>${p}%</h1><div>${ok} de ${n} correctas · ${fmtMin((SES.end-SES.start)/1000)}</div></div><div class="big">${p>=80?'★':p>=65?'◆':'▲'}</div></div><p class="small" style="margin:6px 0 0">${msg}</p></div>
+  <div class="card"><h3>Por módulo</h3>${Object.entries(byM).map(([mid, b]) => `<div class="between small" style="margin:6px 0"><span>${esc((MMAP[mid]||{}).t||mid)}</span><b>${b[0]}/${b[1]}</b></div><div class="bar ${b[0]/b[1]>=.8?'g':b[0]/b[1]>=.65?'y':'r'}"><i style="width:${pct(b[0],b[1])}%"></i></div>`).join('')}</div>
+  <div class="card"><h3>Revisión de lo fallado (${wrong.length})</h3>${wrong.map(id => { const q = QMAP[id]; const a = SES.ans[id] || {}; const good = q.o.find(o => o.ok); return `<details style="border-top:2px dashed rgba(0,0,0,.12);padding:8px 0"><summary class="small"><b>${esc(q.est==='mm' ? (q.c||'').slice(0,90)+'…' : q.p)}</b></summary>${q.c?`<div class="caso small">${esc(q.c)}${q.est==='mm'?' '+esc(q.p)+'…':''}</div>`:''}<div class="small"><b>Tu respuesta:</b> ${a.sel!=null?esc(q.o[a.sel].t):'sin responder'}${a.sel!=null&&q.o[a.sel].fb?'<br><i>'+esc(q.o[a.sel].fb)+'</i>':''}</div><div class="small" style="margin-top:6px"><b>Correcta:</b> ${esc(good.t)}<br><i>${esc(good.fb||'')}</i></div>${fundHtml(q)}</details>`; }).join('') || '<p class="muted">Nada que revisar.</p>'}</div>
+  <div class="grid2"><button class="btn yel" data-act="retryWrong" ${wrong.length?'':'disabled'}>Repetir falladas</button><button class="btn pri" data-go="practica">Nueva práctica</button></div>`;
+};
+
+/* ---------- fichas ---------- */
+let FL = null;
+VIEWS.fichas = () => {
+  const due = cardsDue();
+  const tot = CARDS.filter(c => modInFocus(MMAP[c.m]||{opec:['T']})).length;
+  const learned = CARDS.filter(c => S.cards[c.id] && S.cards[c.id].reps > 0).length;
+  if(FL && FL.list.length && FL.i < FL.list.length) return flashHtml();
+  return `<div class="card sky"><h2>Repetición espaciada</h2><p class="small">Cada ficha es un mini caso: lee la situación, responde en voz alta o mentalmente y luego voltea. Califica con honestidad; el algoritmo (SM-2) decide cuándo vuelve.</p>
+    <div class="grid3"><div class="stat"><b>${due.length}</b><span>tocan hoy</span></div><div class="stat"><b>${learned}</b><span>en memoria</span></div><div class="stat"><b>${tot}</b><span>total</span></div></div>
+    <button class="btn pri full" style="margin-top:12px" data-act="flashStart" ${due.length?'':'disabled'}>Repasar las que tocan (${Math.min(due.length, 40)})</button></div>
+  <div class="card"><h3>Por módulo</h3>${MODS.map(m => { const cs = CARDS.filter(c => c.m === m.id); if(!cs.length) return ''; const d = cs.filter(c => { const s = S.cards[c.id]; return !s || s.due <= today(); }).length; return `<div class="between" style="padding:6px 0"><span class="small"><b>${esc(m.n)}.</b> ${esc(m.t)}</span><button class="btn sm" data-act="cardsMod" data-m="${m.id}">${d}/${cs.length}</button></div>`; }).join('')}</div>`;
+};
+function flashHtml(){
+  const c = CMAP[FL.list[FL.i]]; const m = MMAP[c.m] || { t:'' };
+  return `<div class="between small"><span>${FL.i+1} / ${FL.list.length} · ${esc(m.t)}</span><button class="btn sm ghost" data-act="flashStop">Salir</button></div>
+  <div class="flash ${FL.flip?'flip':''}" data-act="flip"><div class="in">
+    <div class="face"><div class="k">Situación</div><div style="font-size:1.12rem;font-weight:700;margin-top:6px">${esc(c.f)}</div><div class="tiny muted" style="margin-top:auto">Toca para voltear</div></div>
+    <div class="face back"><div class="k">Decisión y norma</div><div style="font-weight:700;margin-top:6px">${esc(c.r)}</div>${c.ref?`<div class="tiny muted" style="margin-top:8px">${esc(c.ref)}</div>`:''}</div>
+  </div></div>
+  ${FL.flip ? `<div class="grades">${[[0,'Otra vez','<1 min','red'],[3,'Difícil','','yel'],[4,'Bien','','ok'],[5,'Fácil','','pri']].map(([g,t,s,cl]) => `<button class="btn ${cl}" data-act="grade" data-g="${g}">${t}<small>${s || nextIntLabel(c.id, g)}</small></button>`).join('')}</div>` : `<button class="btn pri full" data-act="flip">Mostrar respuesta</button>`}`;
+}
+function nextIntLabel(id, g){ const c = S.cards[id] || { ef:2.5, int:0, reps:0 }; const reps = c.reps+1; const i = reps === 1 ? 1 : reps === 2 ? (g===5?4:3) : Math.round(c.int*c.ef*(g===3?.8:g===5?1.25:1)); return i+' d'; }
+
+/* ---------- más ---------- */
+VIEWS.mas = () => {
+  const items = [['info','OPEC, ejes y prueba','Qué se evalúa, oficial vs inferido'],['biblio','Biblioteca normativa','Normas con artículos clave y enlaces'],['terminos','Tabla de términos','Todos los plazos en un solo lugar'],['cal','Calendario','Plan por días hasta el examen'],['stats','Estadísticas','Acierto por eje, dificultad y confianza'],['audio','Audioclases','Guiones con voz del teléfono y tus audios'],['ia','Tutor IA','Dudas puntuales cuando haya señal'],['logros','Logros','Insignias y niveles'],['datos','Importar y exportar','Bancos JSON y copia de seguridad'],['ajustes','Ajustes','Tema oscuro, letra, OPEC, meta']];
+  return items.map(([r,t,d]) => `<div class="card tight" data-go="${r}" style="cursor:pointer"><div class="between"><div><b class="baloo" style="font-size:1.1rem">${t}</b><div class="small muted">${d}</div></div>${svgI('<path d="M9 6l6 6-6 6"/>')}</div></div>`).join('') + `<p class="tiny muted" style="text-align:center">Versión ${esc(APPV)} · datos guardados en este teléfono (${Store.ok()?'IndexedDB':'almacenamiento local'})</p>`;
+};
+VIEWS.info = () => {
+  const M = DATA.meta;
+  return M.opecs.map(o => `<div class="card"><div class="row tiny"><span class="chip of">Oficial</span><span class="chip">OPEC ${o.id}</span><span class="chip">${o.vacantes} vacantes</span></div>
+    <h2>${esc(o.nombre)}</h2><p class="small">${esc(o.proposito)}</p>
+    <p class="small"><b>Sedes:</b> ${o.sedes.map(esc).join(' · ')}</p>
+    <details><summary><b>Funciones esenciales (${o.funciones.length})</b></summary><ol class="small">${o.funciones.map(f => `<li>${esc(f.t)}</li>`).join('')}</ol></details>
+    <details><summary><b>Conocimientos básicos</b></summary><ul class="small">${o.conocimientos.map(k => `<li>${esc(k)}</li>`).join('')}</ul></details>
+    <p class="tiny muted">${esc(o.fuente)}</p></div>`).join('') +
+  `<div class="card"><h2>Cómo se califica</h2>${md(M.prueba)}</div>
+   <div class="card"><h2>Ejes oficiales e inferidos</h2>${md(M.ejesNota)}<div class="tbl"><table class="lesson"><thead><tr><th>Módulo</th><th>Tipo</th><th>Base</th></tr></thead><tbody>${MODS.map(m => `<tr><td>${esc(m.n)}. ${esc(m.t)}</td><td>${m.tipo}</td><td class="small">${esc(m.base||'')}</td></tr>`).join('')}</tbody></table></div></div>`;
+};
+VIEWS.biblio = () => {
+  return `<input id="libq" placeholder="Buscar norma, artículo o tema" style="margin:8px 0"><div id="libl">${libList('')}</div>`;
+};
+function libList(qq){
+  qq = qq.toLowerCase();
+  return LIB.filter(l => !qq || (l.norma+' '+l.titulo+' '+(l.arts||[]).map(a=>a.a+' '+a.r).join(' ')).toLowerCase().includes(qq))
+    .map(l => `<div class="card tight" data-go="ley-${l.id}" style="cursor:pointer"><b>${esc(l.norma)}</b> ${l.v===false?'<span class="chip pend">verificar</span>':''}<div class="small muted">${esc(l.titulo)}</div></div>`).join('') || '<p class="muted">Sin resultados.</p>';
+}
+AFTER.biblio = () => { const i = $('#libq'); if(i) i.addEventListener('input', () => { $('#libl').innerHTML = libList(i.value); }); };
+VIEWS.ley = id => {
+  const l = LMAP[id]; if(!l) return '<p>No encontrada.</p>';
+  const qs = QS.filter(q => q.lib === id).length;
+  return `<div class="card"><h2>${esc(l.norma)}</h2><p class="small">${esc(l.titulo)}</p>
+    <p class="small"><b>Entidad o compilación:</b> ${esc(l.ent)}${l.url?` · <a href="${esc(l.url)}" target="_blank" rel="noopener">abrir fuente oficial</a>`:''}</p>
+    ${l.vig?`<div class="recuerda">${esc(l.vig)}</div>`:''}${l.nota?`<p class="small muted">${esc(l.nota)}</p>`:''}</div>
+  <div class="card lesson"><h3>Artículos clave</h3><div class="tbl"><table><thead><tr><th>Artículo</th><th>Qué dice (en mis palabras)</th></tr></thead><tbody>${(l.arts||[]).map(a => `<tr><td><b>${esc(a.a)}</b></td><td>${esc(a.r)}</td></tr>`).join('')}</tbody></table></div></div>
+  ${qs ? `<button class="btn yel full" data-act="startLib" data-id="${id}">Practicar ${qs} casos con esta norma</button>` : ''}`;
+};
+VIEWS.terminos = () => `<div class="card lesson">${md(DATA.terminos)}</div>`;
+
+/* estadísticas */
+VIEWS.stats = () => {
+  const all = Object.values(S.qs); const n = all.reduce((a,s)=>a+s.n,0), ok = all.reduce((a,s)=>a+s.ok,0);
+  const cs = confStats();
+  const byD = [1,2,3].map(d => { let a=0,b=0; QS.filter(q=>(q.d||2)===d).forEach(q=>{ const s=S.qs[q.id]; if(s){ a+=s.ok; b+=s.n; } }); return [d,a,b]; });
+  const byB = {}; QS.forEach(q => { const s = S.qs[q.id]; if(!s) return; const k = q.b||3; const x = byB[k] || (byB[k]=[0,0]); x[0]+=s.ok; x[1]+=s.n; });
+  const tipo = { oficial:[0,0], inferido:[0,0] }; QS.forEach(q => { const s = S.qs[q.id]; if(!s) return; const m = MMAP[q.m]; const t = m && m.tipo === 'inferido' ? 'inferido' : 'oficial'; tipo[t][0]+=s.ok; tipo[t][1]+=s.n; });
+  const days = []; for(let i=13;i>=0;i--){ const d = addDays(today(), -i); days.push([d, S.days[d] ? S.days[d].sec : 0]); }
+  const maxS = Math.max(1, ...days.map(x=>x[1]));
+  const sims = S.sims.slice(-12);
+  const weak = MODS.filter(modInFocus).map(m => [m, modMastery(m.id)]).filter(([,x]) => x.seen && x.acc < .8).sort((a,b) => a[1].acc - b[1].acc);
+  const totSec = Object.values(S.days).reduce((a,d)=>a+d.sec,0);
+  return `<div class="grid3"><div class="stat"><b>${pct(ok,n)}%</b><span>acierto global</span></div><div class="stat"><b>${n}</b><span>respuestas</span></div><div class="stat"><b>${fmtMin(totSec)}</b><span>de estudio</span></div></div>
+  <div class="card"><h3>Acierto por módulo</h3><p class="tiny muted">Verde ≥ 80 % · ámbar 65-79 % · rojo &lt; 65 %</p>${MODS.map(m => { const x = modMastery(m.id); return `<div style="margin:7px 0"><div class="between small"><span>${esc(m.n)}. ${esc(m.t)}</span><b>${x.seen?Math.round(x.acc*100)+'%':'—'}</b></div><div class="bar ${x.acc>=.8?'g':x.acc>=.65?'y':x.seen?'r':''}"><i style="width:${Math.round(x.acc*100)}%"></i></div></div>`; }).join('')}</div>
+  ${weak.length ? `<div class="card yel"><h3>Estudia más</h3>${weak.map(([m,x]) => `<div class="between small" style="padding:4px 0"><span>${esc(m.t)} · ${Math.round(x.acc*100)}%</span><button class="btn sm" data-act="startMod" data-m="${m.id}">Practicar</button></div>`).join('')}</div>` : ''}
+  <div class="card"><h3>Calibración de la confianza</h3><p class="small muted">Si aciertas poco cuando dices «seguro», tienes conceptos mal aprendidos: esos van primero.</p>${Object.entries(cs).map(([k,v]) => `<div class="between small" style="margin:5px 0"><span>${({seguro:'Seguro',dudoso:'Dudoso',adivine:'Adiviné'})[k]} (${v.n})</span><b>${v.n?pct(v.ok,v.n)+'%':'—'}</b></div><div class="bar ${k==='seguro'?'g':k==='dudoso'?'y':'r'}"><i style="width:${pct(v.ok,v.n)}%"></i></div>`).join('')}</div>
+  <div class="card"><h3>Por dificultad, Bloom y tipo de eje</h3><div class="grid3">${byD.map(([d,a,b]) => `<div class="stat"><b>${b?pct(a,b)+'%':'—'}</b><span>${'●'.repeat(d)} dif. ${d}</span></div>`).join('')}</div>
+    <div class="row small" style="margin-top:10px">${Object.entries(byB).sort().map(([k,v]) => `<span class="chip">Bloom ${k}: ${pct(v[0],v[1])}%</span>`).join('')}</div>
+    <div class="row small" style="margin-top:8px"><span class="chip of">Oficiales: ${tipo.oficial[1]?pct(tipo.oficial[0],tipo.oficial[1])+'%':'—'}</span><span class="chip inf">Inferidos: ${tipo.inferido[1]?pct(tipo.inferido[0],tipo.inferido[1])+'%':'—'}</span></div></div>
+  <div class="card"><h3>Minutos de estudio (14 días)</h3><svg viewBox="0 0 280 110" width="100%" role="img" aria-label="Minutos por día">${days.map(([d,s],i) => { const h = Math.round(80*s/maxS); return `<rect x="${i*20+3}" y="${92-h}" width="14" height="${h}" rx="3" fill="var(--water)" stroke="var(--line)" stroke-width="1.5"/><text x="${i*20+10}" y="106" font-size="8" text-anchor="middle" fill="currentColor">${parseD(d).getDate()}</text>`; }).join('')}<line x1="0" x2="280" y1="${92-Math.round(80*S.settings.goalMin*60/maxS)}" y2="${92-Math.round(80*S.settings.goalMin*60/maxS)}" stroke="var(--red)" stroke-dasharray="4 3" stroke-width="1.5" ${S.settings.goalMin*60>maxS?'opacity="0"':''}/></svg></div>
+  <div class="card"><h3>Simulacros</h3>${sims.length ? `<svg viewBox="0 0 280 120" width="100%" role="img" aria-label="Evolución de simulacros"><line x1="0" x2="280" y1="${110-0.65*100}" y2="${110-0.65*100}" stroke="var(--red)" stroke-dasharray="4 3"/><line x1="0" x2="280" y1="${110-0.8*100}" y2="${110-0.8*100}" stroke="var(--ok)" stroke-dasharray="4 3"/><polyline fill="none" stroke="var(--water)" stroke-width="3" points="${sims.map((s,i)=>`${10+i*(260/Math.max(1,sims.length-1))},${110-100*s.ok/s.n}`).join(' ')}"/>${sims.map((s,i)=>`<circle cx="${10+i*(260/Math.max(1,sims.length-1))}" cy="${110-100*s.ok/s.n}" r="4" fill="var(--yellow)" stroke="var(--line)" stroke-width="1.5"/>`).join('')}</svg><p class="tiny muted">Línea roja: mínimo aprobatorio (65). Verde: meta (80).</p>` : '<p class="muted small">Sin simulacros todavía.</p>'}</div>
+  <button class="btn full" data-act="copyReport">Copiar retroalimentación para pegar en el chat</button>`;
+};
+
+/* logros */
+VIEWS.logros = () => { const lv = level(); return `<div class="card sky"><h2>Nivel ${lv.lv}: ${esc(lv.name)}</h2><div class="bar y"><i style="width:${Math.round(lv.prog*100)}%"></i></div><p class="small">${S.xp} XP · faltan ${lv.falta} para subir.</p><p class="tiny">XP: caso correcto = 4 × dificultad (más en simulacro), error = 1 por el esfuerzo, lección = 15, ficha = 1-3, meta diaria = 40.</p></div>` + BADGES.map(b => `<div class="card tight" style="${S.badges[b.id]?'':'opacity:.55'}"><div class="between"><div><b>${esc(b.t)}</b><div class="small muted">${esc(b.d)}</div></div><span class="chip ${S.badges[b.id]?'of':''}">${S.badges[b.id]?fmtFecha(S.badges[b.id]):'pendiente'}</span></div></div>`).join(''); };
+
+/* ---------- calendario y plan ---------- */
+function planDays(){
+  const st = S.settings.startDate || today();
+  const ex = S.settings.examDate; const end = ex ? addDays(ex, -1) : addDays(st, 59);
+  const n = Math.max(1, diffDays(st, end) + 1);
+  const ordered = DATA.orden[S.settings.focus] || DATA.orden['250015'];
+  const mods = ordered.filter(id => MMAP[id]);
+  const plan = {}; const weights = mods.map(id => MMAP[id].peso || 1); const W = weights.reduce((a,b)=>a+b,0);
+  const studyDays = []; for(let i=0;i<n;i++){ const d = addDays(st, i); const left = n - i; if(left <= 2) plan[d] = { tipo:'final', t: left === 1 ? 'Víspera: solo fichas de prioritarios y descanso' : 'Simulacro completo + repaso de errores' }; else if((i+1) % 7 === 0) plan[d] = { tipo:'sim', t:'Simulacro cronometrado + clasificar errores' }; else studyDays.push(d); }
+  let k = 0; mods.forEach((id, j) => { const cnt = Math.max(1, Math.round(studyDays.length * weights[j] / W)); for(let c=0; c<cnt && k<studyDays.length; c++, k++) plan[studyDays[k]] = { tipo:'mod', m:id, t:MMAP[id].t, part:c+1, of:cnt }; });
+  while(k < studyDays.length){ plan[studyDays[k]] = { tipo:'mix', t:'Sesión adaptativa intercalada + fichas' }; k++; }
+  return plan;
+}
+let _plan = null, _planKey = '';
+function planFor(d){ const key = [S.settings.startDate, S.settings.examDate, S.settings.focus].join('|'); if(key !== _planKey){ _plan = planDays(); _planKey = key; } return _plan[d]; }
+function planHtml(p){
+  if(p.tipo === 'mod'){ const m = MMAP[p.m]; const ls = m.micro; const per = Math.ceil(ls.length / p.of); const sl = ls.slice((p.part-1)*per, p.part*per); return `<p><b>${esc(m.n)}. ${esc(m.t)}</b> <span class="chip">parte ${p.part} de ${p.of}</span></p><ol class="small">${sl.map(l => `<li><a href="#lec-${l.id}">${esc(l.t)}</a>${S.lessons[l.id]?' ✓':''}</li>`).join('')}<li>Casos del módulo (15-20) con confianza</li><li>Fichas que tocan hoy</li><li>Audioclase en traslados</li></ol><div class="grid2"><button class="btn sm pri" data-go="lec-${(sl[0]||ls[0]).id}">Teoría</button><button class="btn sm yel" data-act="startMod" data-m="${m.id}">Casos</button></div>`; }
+  if(p.tipo === 'sim') return `<p><b>${esc(p.t)}</b></p><p class="small">40 preguntas en 60 minutos. Después, en Estadísticas, revisa la calibración y repite las falladas.</p><button class="btn sm pri" data-go="practica">Ir al simulacro</button>`;
+  return `<p><b>${esc(p.t)}</b></p><button class="btn sm yel" data-act="startAdaptive">Empezar</button>`;
+}
+let calMonth = null;
+VIEWS.cal = () => {
+  const base = calMonth || today().slice(0,7);
+  const [y, mo] = base.split('-').map(Number); const first = new Date(y, mo-1, 1); const startW = (first.getDay()+6)%7; const dim = new Date(y, mo, 0).getDate();
+  let cells = ''; for(let i=0;i<startW;i++) cells += '<div class="d o"></div>';
+  for(let d=1; d<=dim; d++){ const ds = y+'-'+pad(mo)+'-'+pad(d); const D = S.days[ds]; const p = planFor(ds); const isEx = ds === S.settings.examDate; const past = ds < today();
+    const cls = ['d', ds===today()?'today':'', isEx?'exam':D&&D.done?'done':(past && p && (!D || D.sec < 300))?'miss':''].join(' ');
+    cells += `<button class="${cls}" data-act="calDay" data-d="${ds}">${d}${p&&!isEx?`<i style="background:${p.tipo==='mod'?MMAP[p.m].color:p.tipo==='sim'?'var(--red)':'var(--yellow)'}"></i>`:''}</button>`; }
+  return `<div class="card"><div class="between"><button class="btn sm" data-act="calNav" data-n="-1">←</button><h2 style="margin:0">${MESES[mo-1]} ${y}</h2><button class="btn sm" data-act="calNav" data-n="1">→</button></div>
+    <div class="cal" style="margin-top:10px">${['L','M','M','J','V','S','D'].map(x=>`<div class="h">${x}</div>`).join('')}${cells}</div>
+    <p class="tiny muted">Verde: meta cumplida · rojo: día planeado sin estudio · punto: módulo del día · borde amarillo: hoy.</p></div>
+  <div class="card"><h3>Configurar el plan</h3>
+    <label class="f">Fecha del examen (cuando salga la citación)</label><input type="date" id="exD" value="${esc(S.settings.examDate)}">
+    <label class="f">Inicio del plan</label><input type="date" id="stD" value="${esc(S.settings.startDate||today())}">
+    <label class="f">Meta diaria (minutos)</label><input type="number" id="goal" min="15" max="600" value="${S.settings.goalMin}">
+    <button class="btn pri full" style="margin-top:12px" data-act="savePlan">Guardar y recalcular</button>
+    <p class="tiny muted">Sin fecha de examen, el plan se arma a 60 días. Cada 7.º día es simulacro; los dos últimos, simulacro final y víspera liviana.</p></div>`;
+};
+
+/* ---------- audio (TTS + archivos) ---------- */
+const Audio_ = { playing:false, queue:[], idx:0, title:'', paras:[], cur:null };
+function voices(){ try{ return speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)); }catch(e){ return []; } }
+function speakText(title, text){
+  if(!('speechSynthesis' in window)){ toast('Este navegador no tiene voz sintética.'); return; }
+  stopSpeak();
+  const paras = text.split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const chunks = []; paras.forEach((p, pi) => { (p.match(/[^.!?;:]+[.!?;:]*/g) || [p]).forEach(s => { s = s.trim(); if(s) chunks.push({ s, pi }); }); });
+  Object.assign(Audio_, { playing:true, queue:chunks, idx:0, title, paras });
+  if(route !== 'audio') go('audio'); else render();
+  setTimeout(speakNext, 250);
+}
+function speakNext(){
+  if(!Audio_.playing) return;
+  if(Audio_.idx >= Audio_.queue.length){ Audio_.playing = false; highlight(-1); updAudioUI(); return; }
+  const c = Audio_.queue[Audio_.idx];
+  const u = new SpeechSynthesisUtterance(c.s); u.lang = 'es-CO'; u.rate = S.settings.rate || 1;
+  const v = voices().find(x => x.name === S.settings.voice) || voices().find(x => /es[-_]CO/i.test(x.lang)) || voices()[0]; if(v) u.voice = v;
+  u.onend = () => { if(!Audio_.playing) return; Audio_.idx++; speakNext(); };
+  u.onerror = () => { Audio_.idx++; if(Audio_.playing) speakNext(); };
+  highlight(c.pi); updAudioUI();
+  speechSynthesis.speak(u);
+}
+function stopSpeak(){ Audio_.playing = false; try{ speechSynthesis.cancel(); }catch(e){} highlight(-1); updAudioUI(); }
+function highlight(pi){ document.querySelectorAll('.para').forEach((el, i) => el.classList.toggle('on', i === pi)); const el = document.querySelectorAll('.para')[pi]; if(el) el.scrollIntoView({ block:'center', behavior:'smooth' }); }
+function updAudioUI(){ const b = $('#audState'); if(b) b.textContent = Audio_.playing ? 'Reproduciendo' : 'En pausa'; const pb = $('#audBar'); if(pb) pb.style.width = (Audio_.queue.length ? Math.round(100*Audio_.idx/Audio_.queue.length) : 0)+'%'; }
+VIEWS.leer = () => {
+  const leidos = ENS.filter(e => S.lessons[e.id]).length;
+  return `<div class="card sky tight"><b>Lecturas de estudio</b><p class="small" style="margin:4px 0 0">Ensayos cortos por tema, con casos resueltos paso a paso. Léelos antes de practicar. Llevas ${leidos} de ${ENS.length}.</p></div>
+  <div class="grid2"><button class="btn" data-go="audio">Escuchar audioclases y pódcast</button><button class="btn" data-go="biblio">Biblioteca normativa</button></div>
+  ${GRUPOS.map(g => { const es = ENS.filter(e => e.g === g.id); if(!es.length) return ''; return `<h2 class="grp">${esc(g.t)}</h2>` + es.map(e => `<div class="card tight read" data-go="ens-${e.id}"><div class="between"><b>${esc(e.t)}</b>${S.lessons[e.id]?'<span class="chip of">leído ✓</span>':`<span class="chip">${e.min} min</span>`}</div><div class="tiny muted">${e.mods.map(x => MMAP[x] ? esc(MMAP[x].n+'. '+MMAP[x].t) : '').join(' · ')}</div></div>`).join(''); }).join('')}
+  <h2 class="grp">Guiones de las audioclases</h2>
+  <div class="card tight">${MODS.filter(m => m.audio).map(m => `<div class="between" style="padding:6px 0"><span class="small"><b>${esc(m.n)}.</b> ${esc(m.audio.t)}</span><button class="btn sm ghost" data-go="guion-${m.id}">Leer</button></div>`).join('')}</div>`;
+};
+VIEWS.ens = id => {
+  const e = ENSMAP[id]; if(!e) return '<p>Lectura no encontrada.</p>';
+  const i = ENS.indexOf(e), next = ENS[i+1];
+  return `<div class="tiny muted">${e.min} min de lectura</div>
+  <div class="card lesson essay"><h1>${esc(e.t)}</h1>${md(e.md)}</div>
+  <div class="grid2"><button class="btn" data-act="speakEns" data-id="${e.id}">Escuchar esta lectura</button>
+    <button class="btn ${S.lessons[e.id]?'':'ok'}" data-act="lessonDone" data-id="${e.id}">${S.lessons[e.id]?'Leído ✓':'Marcar como leído'}</button></div>
+  <div class="card tight"><b>Ahora practica</b><div class="grid2" style="margin-top:8px">${e.mods.map(x => MMAP[x] ? `<button class="btn sm yel" data-act="startMod" data-m="${x}">Casos: ${esc(MMAP[x].t)}</button>` : '').join('')}</div></div>
+  ${next ? `<button class="btn pri full" data-go="ens-${next.id}">Siguiente lectura: ${esc(next.t)} →</button>` : ''}`;
+};
+VIEWS.guion = id => {
+  const m = MMAP[id]; if(!m || !m.audio) return '<p>Guion no encontrado.</p>';
+  return `<div class="card lesson essay"><h1>${esc(m.audio.t)}</h1><p class="tiny muted">Guion completo de la audioclase del módulo ${esc(m.n)}. Puedes leerlo sin reproducir el audio.</p>${m.audio.txt.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+  <div class="grid2"><button class="btn" data-act="playMod" data-m="${m.id}">▶ Escucharla</button><button class="btn pri" data-go="mod-${m.id}">Ir al módulo</button></div>`;
+};
+
+VIEWS.audio = () => {
+  const vs = voices();
+  const now_ = Audio_.title ? `<div class="card sky audio-now"><div class="between"><b>${esc(Audio_.title)}</b><span class="chip" id="audState">${Audio_.playing?'Reproduciendo':'En pausa'}</span></div><div class="bar" style="margin:8px 0"><i id="audBar" style="width:${Audio_.queue.length?Math.round(100*Audio_.idx/Audio_.queue.length):0}%"></i></div>
+    <div class="grid3"><button class="btn sm" data-act="audBack">« 15 s</button><button class="btn sm pri" data-act="audToggle">${Audio_.playing?'Pausa':'Seguir'}</button><button class="btn sm" data-act="audStop">Detener</button></div></div>
+    <div class="card small">${Audio_.paras.map(p => `<p class="para">${esc(p)}</p>`).join('')}</div>` : '';
+  return now_ + `<div class="card"><h3>Voz y velocidad</h3>
+    <label class="f">Voz en español</label><select id="voice">${vs.length ? vs.map(v => `<option ${v.name===S.settings.voice?'selected':''}>${esc(v.name)}</option>`).join('') : '<option>Voz del sistema</option>'}</select>
+    <label class="f">Velocidad: <span id="rateV">${S.settings.rate}</span>×</label><input type="range" id="rate" min="0.7" max="1.6" step="0.1" value="${S.settings.rate}">
+    <p class="tiny muted">La voz funciona sin internet si el teléfono tiene instalado el paquete de voz en español (Ajustes de Android → Texto a voz).</p></div>
+  <div class="card"><h3>Audioclases por módulo</h3>${MODS.map(m => m.audio ? `<div class="between" style="padding:6px 0"><span class="small"><b>${esc(m.n)}.</b> ${esc(m.audio.t)}</span><span class="row"><button class="btn sm" data-act="playMod" data-m="${m.id}">▶ Escuchar</button><button class="btn sm ghost" data-go="guion-${m.id}">Leer</button></span></div>` : '').join('')}
+    <button class="btn yel full" style="margin-top:8px" data-act="playAll">Modo radio: todas en cola</button></div>
+  ${podHtml()}
+  <div class="card"><h3>Mis audios</h3><p class="small muted">Carga audios propios (por ejemplo, los resúmenes de NotebookLM). Quedan guardados en el teléfono.</p>
+    <input type="file" id="audFile" accept="audio/*" multiple>
+    <div id="myAud">${S.audios.map(a => `<div class="between" style="padding:6px 0"><span class="small">${esc(a.name)}</span><span class="row"><button class="btn sm" data-act="playBlob" data-id="${a.id}">▶</button><button class="btn sm ghost" data-act="delBlob" data-id="${a.id}">✕</button></span></div>`).join('')}</div>
+    <audio id="player" controls style="width:100%;margin-top:8px" class="${S.audios.length?'':'hide'}"></audio></div>`;
+};
+AFTER.audio = () => {
+  const r = $('#rate'); if(r) r.addEventListener('input', () => { S.settings.rate = +r.value; $('#rateV').textContent = r.value; save('settings'); });
+  const v = $('#voice'); if(v) v.addEventListener('change', () => { S.settings.voice = v.value; save('settings'); });
+  const f = $('#audFile'); if(f) f.addEventListener('change', async () => { for(const file of f.files){ const id = 'a'+now()+Math.random().toString(36).slice(2,6); await Store.set('aud:'+id, file, 'blobs'); S.audios.push({ id, name:file.name }); } save('audios'); render(); toast('Audio guardado.'); });
+};
+/* ---------- pódcast (archivos en /audio, guardables sin conexión) ---------- */
+const PODS = DATA.podcasts || [];
+const PODOK = location.protocol === 'https:' || location.hostname === 'localhost';
+const podSaved = {};
+function fmtDur(s){ const m = Math.round(s/60); return m + ' min'; }
+function podItem(p){
+  const mods = p.mods.map(id => MMAP[id] ? `<a class="chip" href="#mod-${id}">${esc(MMAP[id].n)}. ${esc(MMAP[id].t)}</a>` : '').join(' ');
+  return `<div class="pod" style="padding:8px 0;border-bottom:2px dashed var(--soft)"><b class="small">${esc(p.t)}</b> <span class="tiny muted">${fmtDur(p.dur)} · ${p.mb} MB</span>
+    <div class="tiny" style="margin:4px 0">${esc(p.d)}</div><div class="row tiny">${mods}</div>
+    ${PODOK ? `<audio controls preload="none" style="width:100%;margin-top:6px" src="audio/${p.f}" data-pod="${p.id}"></audio>
+    <div class="row" style="margin-top:4px"><button class="btn sm ${podSaved[p.id]?'ghost':''}" data-act="podSave" data-id="${p.id}">${podSaved[p.id]?'✓ Guardado en el teléfono':'Guardar sin conexión'}</button>${podSaved[p.id]?`<button class="btn sm ghost" data-act="podDel" data-id="${p.id}">Quitar</button>`:''}</div>` : ''}</div>`;
+}
+function podHtml(ids){
+  const list = ids ? PODS.filter(p => p.mods.some(m => ids.includes(m))) : PODS;
+  if(!list.length) return '';
+  return `<div class="card"><h3>${ids ? 'Pódcast relacionados' : 'Pódcast de repaso'}</h3>
+    <p class="tiny muted">Material de audio externo que agregaste al proyecto; no fue revisado frase por frase contra las normas. Úsalo para repasar en traslados y <b>contrasta cada plazo con la Biblioteca normativa</b>: si algo no coincide, manda la norma.</p>
+    ${PODOK ? (ids ? '' : `<button class="btn sm yel" data-act="podSaveAll">Guardar todos sin conexión (${PODS.reduce((a,p)=>a+p.mb,0).toFixed(0)} MB)</button>`) : `<p class="small"><b>Esta copia es el archivo único:</b> los pódcast vienen en la versión instalada desde la página web. También puedes cargarlos abajo en «Mis audios».</p>`}
+    ${list.map(podItem).join('')}</div>`;
+}
+async function podCheck(){ if(!PODOK || !('caches' in window)) return; try{ const c = await caches.open('audio-car-v1'); for(const p of PODS){ podSaved[p.id] = !!(await c.match(new URL('audio/'+p.f, location.href).href)); } }catch(e){} }
+async function podSave(ids){
+  try{
+    const c = await caches.open('audio-car-v1');
+    for(const id of ids){ const p = PODS.find(x => x.id === id); toast('Descargando «'+p.t+'»…'); const url = new URL('audio/'+p.f, location.href).href; const r = await fetch(url, { cache:'reload' }); if(!r.ok) throw new Error(r.status); await c.put(url, r); podSaved[id] = true; }
+    toast('Listo: disponible sin señal.'); render();
+  }catch(e){ toast('No se pudo descargar. Revisa la señal e inténtalo de nuevo.'); }
+}
+if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { if(route === 'audio' && !Audio_.playing) render(); };
+
+/* ---------- tutor IA ---------- */
+let CHAT = [];
+VIEWS.ia = () => {
+  const ai = S.settings.ai; const on = navigator.onLine;
+  return `<div class="card yel tight small"><b>Uso responsable:</b> la IA puede equivocarse con artículos y plazos. Contrasta siempre con la Biblioteca y la fuente oficial. No envíes datos personales.</div>
+  ${!ai.key ? `<div class="card"><h3>Conectar una IA gratuita</h3><p class="small">Opción recomendada: <b>Google Gemini</b> (nivel gratuito). Crea una clave en Google AI Studio (aistudio.google.com → «Get API key»), pégala aquí y listo. La clave queda solo en este teléfono.</p>
+    <label class="f">Proveedor</label><select id="aiProv"><option value="gemini" ${ai.prov==='gemini'?'selected':''}>Google Gemini</option><option value="openai" ${ai.prov==='openai'?'selected':''}>Compatible con OpenAI (OpenRouter, Groq u otro)</option></select>
+    <label class="f">Clave API</label><input id="aiKey" type="password" placeholder="Pega la clave">
+    <label class="f">Modelo</label><input id="aiModel" value="${esc(ai.prov==='gemini'?ai.model:ai.omodel)}" placeholder="gemini-flash-latest">
+    <label class="f">URL base (solo compatible con OpenAI)</label><input id="aiBase" value="${esc(ai.base)}">
+    <button class="btn pri full" style="margin-top:12px" data-act="aiSave">Guardar</button></div>` : ''}
+  <div class="card"><div class="between"><h3 style="margin:0">Conversación</h3><span class="chip ${on?'of':'pend'}">${on?'con señal':'sin señal'}</span></div>
+    <div class="chat" id="chat" style="margin-top:10px">${CHAT.map(m => `<div class="msg ${m.r==='user'?'u':'a'}">${esc(m.t)}</div>`).join('') || '<p class="small muted">Pregunta algo puntual: «¿Qué diferencia hay entre caducidad de la acción y duración máxima del procedimiento sancionatorio?»</p>'}</div>
+    <textarea id="aiQ" placeholder="Escribe tu duda" style="margin-top:10px"></textarea>
+    <div class="grid2" style="margin-top:8px"><button class="btn pri" data-act="aiSend" ${on&&ai.key?'':'disabled'}>Enviar</button><button class="btn ghost" data-act="aiClear">Limpiar</button></div>
+    ${ai.key ? '<button class="btn sm ghost" style="margin-top:8px" data-act="aiForget">Olvidar la clave</button>' : ''}</div>`;
+};
+const SYS = 'Eres tutor experto en concursos de mérito de la CNSC (Colombia), gestión ambiental colombiana y recurso hídrico. El aspirante prepara las OPEC 250015 (Profesional Especializado 2028-13, recurso hídrico, Direcciones Regionales de la CAR Cundinamarca) y 250013 (SAC técnica). Responde en español, breve, con la regla, la norma y el artículo exactos. Si no estás seguro de un artículo o plazo, dilo explícitamente y sugiere verificarlo en la fuente oficial (SUIN-Juriscol, Gestor Normativo de Función Pública, Minambiente). No inventes referencias. Razona desde la silla de la autoridad ambiental. Normas clave vigentes: Ley 1333 de 2009 modificada por la Ley 2387 de 2024; Decreto 1076 de 2015; Ley 1755 de 2015; Ley 1437 de 2011; Ley 99 de 1993; Decreto 815 de 2018.';
+async function askAI(text){
+  const ai = S.settings.ai;
+  if(!navigator.onLine) throw new Error('Sin conexión.');
+  if(!ai.key) throw new Error('Falta la clave API.');
+  if(ai.prov === 'gemini'){
+    const call = async model => {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent', { method:'POST', headers:{ 'Content-Type':'application/json', 'x-goog-api-key': ai.key }, body: JSON.stringify({ systemInstruction:{ parts:[{ text:SYS }] }, contents: CHAT.slice(-10).map(m => ({ role: m.r === 'user' ? 'user' : 'model', parts:[{ text:m.t }] })), generationConfig:{ temperature:.3, maxOutputTokens:1200 } }) });
+      const j = await r.json(); if(!r.ok) { const e = new Error((j.error && j.error.message) || ('Error '+r.status)); e.status = r.status; throw e; }
+      return ((j.candidates||[])[0]?.content?.parts||[]).map(p => p.text||'').join('').trim() || '(sin respuesta)';
+    };
+    try{ return await call(ai.model || 'gemini-flash-latest'); }
+    catch(e){
+      if(e.status === 404 || e.status === 400){
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers:{ 'x-goog-api-key': ai.key } }); const j = await r.json();
+        const m = (j.models||[]).filter(x => (x.supportedGenerationMethods||[]).includes('generateContent') && /flash/.test(x.name) && !/image|tts|audio|live/.test(x.name)).map(x => x.name.replace('models/',''));
+        if(m.length){ S.settings.ai.model = m[0]; save('settings'); return await call(m[0]); }
+      }
+      throw e;
+    }
+  } else {
+    const r = await fetch(ai.base.replace(/\/$/,'')+'/chat/completions', { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+ai.key }, body: JSON.stringify({ model: ai.omodel, temperature:.3, messages:[{ role:'system', content:SYS }].concat(CHAT.slice(-10).map(m => ({ role: m.r, content: m.t }))) }) });
+    const j = await r.json(); if(!r.ok) throw new Error((j.error && (j.error.message||j.error)) || ('Error '+r.status));
+    return (j.choices && j.choices[0] && j.choices[0].message.content || '').trim();
+  }
+}
+
+/* ---------- importar / exportar ---------- */
+VIEWS.datos = () => `<div class="card"><h3>Importar banco de preguntas (JSON)</h3>
+  <p class="small">Acepta tres formatos: el de esta app (<span class="kbd">formato: "car-estudio-v1"</span>), el del simulador por días (<span class="kbd">dNN.json</span> con c, p, o, x, n) y el del banco maestro (caso, pregunta, opciones, correcta, norma, explicacion). Las preguntas importadas se suman a la práctica, a los simulacros y al aprendizaje adaptativo.</p>
+  <input type="file" id="impFile" accept=".json,application/json" multiple>
+  <label class="f">O pega el JSON</label><textarea id="impTxt" placeholder='{"formato":"car-estudio-v1","nombre":"Mi banco","preguntas":[...]}'></textarea>
+  <button class="btn pri full" style="margin-top:8px" data-act="impPaste">Importar texto pegado</button>
+  <details style="margin-top:10px"><summary class="small"><b>Ver el esquema</b></summary><pre class="code">${esc(SCHEMA)}</pre><button class="btn sm" data-act="copySchema">Copiar esquema</button></details></div>
+  <div class="card"><h3>Bancos importados</h3>${S.imports.length ? S.imports.map(b => `<div class="between" style="padding:6px 0"><span class="small"><b>${esc(b.name)}</b> · ${b.qs.length} preguntas · ${b.cards.length} fichas</span><span class="row"><button class="btn sm" data-act="impToggle" data-id="${b.id}">${b.on?'Activo':'Inactivo'}</button><button class="btn sm ghost" data-act="impDel" data-id="${b.id}">✕</button></span></div>`).join('') : '<p class="muted small">Ninguno.</p>'}</div>
+  <div class="card"><h3>Copia de seguridad del progreso</h3><p class="small">Guarda tu avance en un archivo para pasarlo a otro teléfono o restaurarlo.</p>
+  <div class="grid2"><button class="btn" data-act="expDown">Descargar copia</button><button class="btn" data-act="expCopy">Copiar copia</button></div>
+  <label class="f">Restaurar desde archivo</label><input type="file" id="bkFile" accept=".json,application/json"></div>`;
+const SCHEMA = JSON.stringify({ formato:'car-estudio-v1', nombre:'Nombre del banco', preguntas:[{ id:'opcional-unico', m:'M03', opec:['250015'], c:'Situación del caso (3-6 líneas)', p:'¿Qué procede?', o:[{ t:'Opción correcta', ok:true, fb:'Por qué es correcta' },{ t:'Distractor', fb:'Por qué falla' },{ t:'Distractor', fb:'Por qué falla' }], n:'Decreto 1076 de 2015', art:'art. 2.2.3.3.5.5', url:'https://…fuente oficial', d:2, b:3, f:'cuando', r:'Para recordarlo' }], fichas:[{ m:'M03', f:'Situación corta', r:'Decisión + norma', ref:'Norma' }] }, null, 2);
+function normQ(x, bank, i){
+  const id = bank+':'+(x.id || i);
+  if(Array.isArray(x.o) && typeof x.o[0] === 'string' && Array.isArray(x.x)){ // formato dNN
+    return { id, m: x.m || 'IMP', opec: x.opec || ['T'], c: x.c||'', p: x.p||'', o: x.o.map((t,k) => ({ t, ok: k===0, fb: x.x[k]||'' })), n: x.n||'', d: x.b>=4?3:x.b<=2?1:2, b: x.b||3, f: x.f||'', r: x.r||'', v: true, src:'import' };
+  }
+  if(x.caso !== undefined && Array.isArray(x.opciones)){ // banco maestro
+    return { id, m: x.m || 'IMP', opec: ['T'], c: x.caso||'', p: x.pregunta||'', o: x.opciones.map((t,k) => ({ t, ok: k===x.correcta, fb: k===x.correcta ? (x.explicacion||'') : 'Distractor. Ver la explicación de la opción correcta.' })), n: x.norma||'', d:2, b:3, f:'', r:'', v:false, src:'import' };
+  }
+  if(Array.isArray(x.o)){ return Object.assign({ v:true, src:'import', d:2, b:3 }, x, { id, o: x.o.map(o => ({ t:o.t, ok:!!o.ok, fb:o.fb||'' })) }); }
+  return null;
+}
+function importJSON(obj, name){
+  let qs = [], cards = [];
+  const bank = 'imp'+Date.now().toString(36);
+  const arr = Array.isArray(obj) ? obj : (obj.preguntas || obj.qs || []);
+  const errs = [];
+  arr.forEach((x, i) => { const q = normQ(x, bank, i); if(!q || !q.p || !q.o || q.o.length < 2 || q.o.filter(o=>o.ok).length !== 1) errs.push(i+1); else qs.push(q); });
+  (obj.fichas || []).forEach((c, i) => { if(c.f && c.r) cards.push({ id: bank+':c'+i, m: c.m || 'IMP', f: c.f, r: c.r, ref: c.ref||'' }); });
+  if(!qs.length && !cards.length) throw new Error('No se encontraron preguntas válidas.');
+  const nm = name || obj.nombre || obj.titulo || ('Banco '+today());
+  S.imports.push({ id: bank, name: nm, on:true, qs, cards }); save('imports'); rebuildCatalog();
+  return { n: qs.length, c: cards.length, errs };
+}
+function backup(){ const o = { app:'estudio-car-cnsc', v: APPV, fecha: new Date().toISOString() }; KEYS.forEach(k => o[k] = S[k]); return JSON.stringify(o); }
+function download(name, text){ try{ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type:'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }catch(e){ toast('No se pudo descargar; usa «Copiar».'); } }
+async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('Copiado.'); }catch(e){ modal('<h3>Copia manual</h3><textarea style="min-height:50vh">'+esc(t)+'</textarea>'); } }
+AFTER.datos = () => {
+  const f = $('#impFile'); if(f) f.addEventListener('change', async () => { for(const file of f.files){ try{ const r = importJSON(JSON.parse(await file.text()), file.name.replace(/\.json$/i,'')); toast(`Importadas ${r.n} preguntas y ${r.c} fichas`+(r.errs.length?` · ${r.errs.length} inválidas`:'')); }catch(e){ toast('Error: '+e.message); } } render(); });
+  const b = $('#bkFile'); if(b) b.addEventListener('change', async () => { try{ const o = JSON.parse(await b.files[0].text()); if(o.app !== 'estudio-car-cnsc') throw new Error('No es una copia de esta app.'); KEYS.forEach(k => { if(o[k] !== undefined){ S[k] = o[k]; save(k); } }); rebuildCatalog(); applyTheme(); toast('Progreso restaurado.'); render(); }catch(e){ toast('Error: '+e.message); } });
+};
+
+/* ---------- ajustes ---------- */
+VIEWS.ajustes = () => { const s = S.settings; return `<div class="card"><label class="f">Tu nombre (opcional)</label><input id="sName" value="${esc(s.name)}">
+  <label class="f">Tema</label><div class="seg">${['auto','claro','oscuro'].map(t => `<button class="${s.theme===t?'on':''}" data-act="theme" data-v="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+  <label class="f">Tamaño de letra: <span id="fsV">${s.fs}</span> px</label><input type="range" id="sFs" min="14" max="21" value="${s.fs}">
+  <label class="f">OPEC prioritaria</label><div class="seg">${['250015','250013','ambas'].map(x => `<button class="${s.focus===x?'on':''}" data-act="focus" data-v="${x}">${x==='ambas'?'Ambas':x}</button>`).join('')}</div>
+  <label class="f" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="s360" style="width:auto" ${s.banco360?'checked':''}> Incluir el banco externo de 360 preguntas (sin verificar en esta app)</label>
+  <p class="tiny muted">Ese banco viene del proyecto (ficha DREG044). Tiene una sola explicación por pregunta y algunas cifras que no pude contrastar; se marca «sin verificar».</p></div>
+  <div class="card"><h3>Datos</h3><button class="btn red full" data-act="reset">Borrar todo el progreso</button></div>`; };
+AFTER.ajustes = () => {
+  const n = $('#sName'); n.addEventListener('change', () => { S.settings.name = n.value.trim(); save('settings'); });
+  const f = $('#sFs'); f.addEventListener('input', () => { S.settings.fs = +f.value; $('#fsV').textContent = f.value; applyTheme(); save('settings'); });
+  const b = $('#s360'); b.addEventListener('change', () => { S.settings.banco360 = b.checked; save('settings'); rebuildCatalog(); toast(b.checked ? 'Banco externo activado.' : 'Banco externo desactivado.'); });
+};
+
+/* ---------- reporte para el chat ---------- */
+function report(){
+  const lines = ['Retroalimentación Estudio CAR · '+fmtFecha(today()), 'OPEC prioritaria: '+S.settings.focus];
+  const all = Object.values(S.qs); const n = all.reduce((a,s)=>a+s.n,0), ok = all.reduce((a,s)=>a+s.ok,0);
+  lines.push(`Global: ${pct(ok,n)}% en ${n} respuestas · racha ${streak()} días · ${S.xp} XP`);
+  lines.push('Acierto por módulo:'); MODS.forEach(m => { const x = modMastery(m.id); if(x.seen) lines.push(`- ${m.n}. ${m.t}: ${Math.round(x.acc*100)}% (${x.seen}/${x.tot} vistos)`); });
+  const cs = confStats(); lines.push(`Confianza: seguro ${pct(cs.seguro.ok,cs.seguro.n)}% (${cs.seguro.n}), dudoso ${pct(cs.dudoso.ok,cs.dudoso.n)}% (${cs.dudoso.n}), adiviné ${pct(cs.adivine.ok,cs.adivine.n)}% (${cs.adivine.n})`);
+  const pr = QS.filter(q => isPriority(q)).slice(0, 25);
+  if(pr.length){ lines.push('Prioritarios (último intento fallado o adivinado):'); pr.forEach(q => { const s = S.qs[q.id]; lines.push(`- [${q.id}] ${q.p} → respondí: «${q.o[s.last.sel]?.t||'—'}» (${s.last.conf}); norma: ${q.n}`); }); }
+  if(S.sims.length){ const s = S.sims[S.sims.length-1]; lines.push(`Último simulacro: ${pct(s.ok,s.n)}% (${s.ok}/${s.n}) el ${s.date}`); }
+  lines.push('Pedido: explícame las falladas con la norma, dame casos nuevos de los prioritarios y dime qué estudiar mañana.');
+  return lines.join('\n');
+}
+
+/* ---------- acciones ---------- */
+const ACT = {
+  back: () => history.length > 1 ? history.back() : go('inicio'),
+  focus: d => { S.settings.focus = d.v; save('settings'); _planKey = ''; render(); },
+  theme: d => { S.settings.theme = d.v; save('settings'); applyTheme(); render(); },
+  startAdaptive: () => startSession(adaptivePick(15), 'prac', { title:'Adaptativa' }),
+  startErrors: () => { const ids = QS.filter(q => inFocus(q) && isPriority(q)).map(q => q.id); startSession(shuffle(ids).slice(0, 30), 'prac'); },
+  startDue: () => { const ids = QS.filter(q => inFocus(q) && isDue(q)).map(q => q.id); if(!ids.length) return toast('Nada pendiente para hoy: haz una adaptativa.'); startSession(shuffle(ids).slice(0, 30), 'prac'); },
+  startMod: d => startSession(adaptivePick(20, QS.filter(q => q.m === d.m)), 'prac'),
+  startModSim: d => { const ids = shuffle(QS.filter(q => q.m === d.m).map(q=>q.id)).slice(0, 15); startSession(ids, 'sim', { limit: ids.length*90 }); },
+  startLib: d => startSession(shuffle(QS.filter(q => q.lib === d.id).map(q=>q.id)).slice(0,20), 'prac'),
+  startOne: d => startSession([d.id], 'prac'),
+  startMM: () => { const ids = shuffle(QS.filter(q => q.est === 'mm' && inFocus(q)).map(q => q.id)).slice(0, 20); startSession(ids, 'prac'); },
+  startSim: () => {
+    const n = +$('#simN').value, min = +$('#simMin').value, fmt = $('#simFmt').value; S.settings.simN = n; S.settings.simMin = min; S.settings.simFmt = fmt; save('settings');
+    const mods = [...document.querySelectorAll('#simMods input:checked')].map(i => i.value);
+    let pool = QS.filter(q => mods.includes(q.m) && inFocus(q));
+    if(fmt === 'mm'){ const mm = pool.filter(q => q.est === 'mm'); if(mm.length >= Math.min(n, 20)) pool = mm; else toast('Hay pocas preguntas estilo examen en esos ejes: se completan con las demás.'); }
+    // muestreo estratificado por módulo, ponderado por peso
+    const W = mods.reduce((a,m)=>a+(MMAP[m].peso||1),0); let ids = [];
+    mods.forEach(m => { const k = Math.max(1, Math.round(n*(MMAP[m].peso||1)/W)); ids = ids.concat(shuffle(pool.filter(q=>q.m===m).map(q=>q.id)).slice(0,k)); });
+    ids = shuffle(ids).slice(0, n); if(ids.length < n){ const rest = shuffle(pool.map(q=>q.id).filter(x=>!ids.includes(x))); ids = ids.concat(rest.slice(0, n-ids.length)); }
+    startSession(ids, 'sim', { limit: min*60 });
+  },
+  retryWrong: () => { const ids = SES.ids.filter(id => { const a = SES.ans[id]; return !a || a.sel == null || !QMAP[id].o[a.sel].ok; }); startSession(ids, 'prac'); },
+  pick: d => { const id = SES.ids[SES.i]; const a = SES.ans[id] || (SES.ans[id] = {}); if(a.revealed) return; a.sel = +d.k; if(SES.mode === 'sim' && !a.conf){} render(); },
+  conf: d => { const id = SES.ids[SES.i]; const a = SES.ans[id]; a.conf = d.v; if(SES.mode === 'sim'){ render(); } else ACT.check(); },
+  check: () => {
+    const id = SES.ids[SES.i], q = QMAP[id], a = SES.ans[id]; if(a.sel == null || !a.conf) return;
+    a.revealed = true; const ok = !!q.o[a.sel].ok; a.ok = ok; recordAnswer(q, a.sel, a.conf, ok, 'prac');
+    addXP(ok ? 4*(q.d||2) : 1, 'pregunta'); render();
+    if(S.settings.sound) try{ navigator.vibrate && navigator.vibrate(ok ? 30 : [60,40,60]); }catch(e){}
+  },
+  showAll: () => { const id = SES.ids[SES.i]; SES.ans[id].showAll = true; render(); },
+  nextQ: () => { if(SES.i < SES.ids.length-1){ SES.i++; render(); window.scrollTo(0,0); } },
+  prevQ: () => { if(SES.i > 0){ SES.i--; render(); } },
+  jump: d => { SES.i = +d.i; render(); },
+  flag: () => { const id = SES.ids[SES.i]; SES.flags[id] = !SES.flags[id]; render(); },
+  finish: () => { if(SES.mode === 'sim'){ const left = SES.ids.filter(id => !SES.ans[id] || SES.ans[id].sel == null).length; if(left && !confirmSheet(`Quedan ${left} sin responder. ¿Entregar?`, 'finishNow')) return; } finishSession(); },
+  finishNow: () => { closeModal(); finishSession(); },
+  askAI: () => { const id = SES.ids[SES.i], q = QMAP[id], a = SES.ans[id]; CHAT.push({ r:'user', t:`Caso: ${q.c}\nPregunta: ${q.p}\nOpciones: ${q.o.map(o=>'- '+o.t).join('\n')}\nYo respondí: ${q.o[a.sel].t}\nLa app dice que la correcta es: ${q.o.find(o=>o.ok).t} (${q.n} ${q.art||''}).\nExplícame la regla y por qué fallan los distractores.` }); go('ia'); },
+  lessonDone: d => { if(!S.lessons[d.id]){ S.lessons[d.id] = today(); save('lessons'); day().les++; save('days'); addXP(15,'lección'); } render(); },
+  speakEns: d => { const e = ENSMAP[d.id]; speakText(e.t, e.md.replace(/^#+\s*/gm,'').replace(/[|*>`]/g,' ').replace(/^- /gm,'').replace(/^-{3,}.*$/gm,'')); },
+  speakLesson: d => { let l; MODS.some(m => (l = m.micro.find(x => x.id === d.id))); const txt = [l.t, (l.md||'').replace(/[|*#>!`]/g,' ').replace(/^- /gm,''), l.rec?'Para recordarlo: '+l.rec:'', l.trampa?'Trampa típica: '+l.trampa:''].join('\n'); speakText(l.t, txt); },
+  podSave: d => podSave([d.id]),
+  podSaveAll: () => podSave(PODS.filter(p => !podSaved[p.id]).map(p => p.id)),
+  podDel: async d => { const p = PODS.find(x => x.id === d.id); const c = await caches.open('audio-car-v1'); await c.delete(new URL('audio/'+p.f, location.href).href); podSaved[d.id] = false; render(); },
+  playMod: d => { const m = MMAP[d.m]; if(m.audio) speakText(m.audio.t, m.audio.txt); },
+  playAll: () => { const txt = MODS.filter(m => m.audio && modInFocus(m)).map(m => m.audio.t+'.\n'+m.audio.txt).join('\n'); speakText('Modo radio', txt); },
+  audToggle: () => { if(Audio_.playing){ Audio_.playing = false; speechSynthesis.cancel(); updAudioUI(); render(); } else { Audio_.playing = true; speakNext(); render(); } },
+  audStop: () => { stopSpeak(); Audio_.title = ''; render(); },
+  audBack: () => { Audio_.idx = Math.max(0, Audio_.idx - 3); speechSynthesis.cancel(); setTimeout(() => { if(Audio_.playing) speakNext(); }, 120); },
+  playBlob: async d => { const b = await Store.get('aud:'+d.id, 'blobs'); const p = $('#player'); if(b && p){ p.classList.remove('hide'); p.src = URL.createObjectURL(b); p.play().catch(()=>{}); } },
+  delBlob: async d => { await Store.del('aud:'+d.id, 'blobs'); S.audios = S.audios.filter(a => a.id !== d.id); save('audios'); render(); },
+  cardsMod: d => { const list = shuffle(CARDS.filter(c => c.m === d.m).map(c => c.id)); FL = { list, i:0, flip:false }; go('fichas'); render(); },
+  flashStart: () => { FL = { list: shuffle(cardsDue().map(c => c.id)).slice(0, 40), i:0, flip:false }; render(); },
+  flashStop: () => { FL = null; render(); },
+  flip: () => { if(!FL) return; FL.flip = !FL.flip; render(); },
+  grade: d => { gradeCard(FL.list[FL.i], +d.g); if(+d.g < 3) FL.list.push(FL.list[FL.i]); FL.i++; FL.flip = false; if(FL.i >= FL.list.length){ FL = null; toast('Repaso terminado.'); } render(); },
+  calNav: d => { const b = calMonth || today().slice(0,7); const [y, m] = b.split('-').map(Number); const dt = new Date(y, m-1+(+d.n), 1); calMonth = dt.getFullYear()+'-'+pad(dt.getMonth()+1); render(); },
+  calDay: d => { const p = planFor(d.d); const D = S.days[d.d]; modal(`<h2>${fmtFecha(d.d)}</h2>${d.d===S.settings.examDate?'<p><b>Día del examen.</b></p>':''}${p?planHtml(p):'<p class="muted">Sin plan para este día.</p>'}${D?`<p class="small">Estudiaste ${fmtMin(D.sec)} · ${D.q} preguntas (${pct(D.ok,D.q)}%) · ${D.cards} fichas · ${D.les} lecciones · ${D.xp} XP</p>`:''}<div class="grid2"><button class="btn" data-act="markDay" data-d="${d.d}">${D&&D.done?'Desmarcar':'Marcar cumplido'}</button><button class="btn ghost" data-act="closeM">Cerrar</button></div>`); },
+  markDay: d => { const D = day(d.d); D.done = !D.done; save('days'); closeModal(); render(); },
+  closeM: () => closeModal(),
+  savePlan: () => { S.settings.examDate = $('#exD').value; S.settings.startDate = $('#stD').value || today(); S.settings.goalMin = clamp(+$('#goal').value||90, 15, 600); save('settings'); _planKey = ''; toast('Plan recalculado.'); render(); },
+  aiSave: () => { const p = $('#aiProv').value; S.settings.ai.prov = p; S.settings.ai.key = $('#aiKey').value.trim(); if(p === 'gemini') S.settings.ai.model = $('#aiModel').value.trim() || 'gemini-flash-latest'; else { S.settings.ai.omodel = $('#aiModel').value.trim(); S.settings.ai.base = $('#aiBase').value.trim(); } save('settings'); render(); },
+  aiForget: () => { S.settings.ai.key = ''; save('settings'); render(); },
+  aiClear: () => { CHAT = []; render(); },
+  aiSend: async () => { const t = $('#aiQ').value.trim(); if(!t) return; CHAT.push({ r:'user', t }); render(); const ch = $('#chat'); ch.insertAdjacentHTML('beforeend', '<div class="msg a" id="thinking">Pensando…</div>'); try{ const ans = await askAI(t); CHAT.push({ r:'assistant', t: ans }); }catch(e){ CHAT.push({ r:'assistant', t:'No pude responder: '+e.message }); } render(); },
+  impPaste: () => { try{ const r = importJSON(JSON.parse($('#impTxt').value)); toast(`Importadas ${r.n} preguntas`+(r.errs.length?` · ${r.errs.length} inválidas`:'')); render(); }catch(e){ toast('Error: '+e.message); } },
+  impToggle: d => { const b = S.imports.find(x => x.id === d.id); b.on = !b.on; save('imports'); rebuildCatalog(); render(); },
+  impDel: d => { S.imports = S.imports.filter(x => x.id !== d.id); save('imports'); rebuildCatalog(); render(); },
+  copySchema: () => copy(SCHEMA),
+  expDown: () => download('estudio-car-progreso-'+today()+'.json', backup()),
+  expCopy: () => copy(backup()),
+  copyReport: () => copy(report()),
+  reset: () => confirmSheet('Se borrará todo tu progreso de este teléfono. ¿Seguro?', 'resetNow'),
+  resetNow: async () => { closeModal(); for(const k of KEYS){ await Store.del(k); } location.reload(); },
+  install: async () => { if(window.__bip){ window.__bip.prompt(); window.__bip = null; } }
+};
+function confirmSheet(msg, act){ modal(`<h3>${esc(msg)}</h3><div class="grid2"><button class="btn red" data-act="${act}">Sí</button><button class="btn" data-act="closeM">No</button></div>`); return false; }
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); const g = e.target.closest('[data-go]');
+  if(a){ const f = ACT[a.dataset.act]; if(f){ e.preventDefault(); f(a.dataset, e); } return; }
+  if(g){ e.preventDefault(); go(g.dataset.go); }
+});
+window.addEventListener('online', render); window.addEventListener('offline', render);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip = e; });
+
+/* ---------- arranque ---------- */
+(async function boot(){
+  await Store.open();
+  for(const k of KEYS){ const v = await Store.get(k); if(v !== undefined && v !== null) S[k] = (k === 'settings') ? Object.assign({}, DEF_SETTINGS, v, { ai: Object.assign({}, DEF_SETTINGS.ai, v.ai||{}) }) : v; }
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  rebuildCatalog(); applyTheme(); parseHash(); render();
+  if(PODS.length && PODOK) podCheck().then(() => { if(route === 'audio' || route === 'mod') render(); });
+  if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+})();
+})();

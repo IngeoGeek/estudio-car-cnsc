@@ -1,0 +1,853 @@
+{
+"dia": 4,
+"titulo": "Quejas y denuncias ambientales: de la PQRS a la indagación preliminar",
+"bloque": "C",
+"modulo": {
+"objetivo": "Tramitar una queja o denuncia ambiental desde el SAC y distinguir qué sigue en la CAR: indagación preliminar, inicio del procedimiento o remisión a otra autoridad (Ley 1333 de 2009, arts. 1, 17-22; Ley 1755 de 2015, arts. 13-15 y 21).",
+"bloques": [
+{
+"t": "La queja también es petición",
+"p": [
+"Quejas y denuncias son modalidades del derecho de petición (Ley 1755, art. 13): se responden en 15 días (art. 14).",
+"La respuesta informa el trámite dado y lo que sigue; no anticipa la decisión sancionatoria.",
+"Si la respuesta depende de una visita que no alcanza, se avisa antes del vencimiento, con motivos y plazo (art. 14, parágrafo).",
+"Verbal también vale (art. 15). Si no es de la CAR, se remite al competente en 5 días con copia al peticionario (art. 21)."
+],
+"r": "Queja = petición: 15 días y respuesta sobre el trámite."
+},
+{
+"t": "Indagación preliminar (Ley 1333, art. 17)",
+"p": [
+"Sirve para establecer si hay mérito para iniciar el procedimiento: verificar la conducta, si es infracción o si hay eximente.",
+"Se ordena **cuando hay lugar a ello**: no es obligatoria si hechos e infractor ya están claros.",
+"Máximo **6 meses**; termina con **archivo definitivo** o **auto de apertura**.",
+"No se extiende a hechos distintos de la queja, salvo los **conexos**."
+],
+"r": "Indaga para saber si hay mérito: 6 meses, archivo o apertura."
+},
+{
+"t": "Inicio e intervención (arts. 18 y 20)",
+"p": [
+"El procedimiento inicia de oficio, a petición de parte o por haberse impuesto una medida preventiva.",
+"Se inicia mediante acto administrativo motivado.",
+"Flagrancia o confesión: se procede a recibir descargos.",
+"Iniciado el procedimiento, cualquier persona natural o jurídica puede intervenir para aportar pruebas o auxiliar al funcionario (art. 20, modificado por la Ley 2387 de 2024)."
+],
+"r": "Oficio, parte o medida: auto motivado."
+},
+{
+"t": "Verificación y remisión (arts. 21 y 22)",
+"p": [
+"Para verificar los hechos, la CAR puede hacer visitas técnicas, toma de muestras, exámenes de laboratorio, mediciones, caracterizaciones y las demás actuaciones necesarias y pertinentes (art. 22).",
+"Si los hechos pueden ser delito, falta disciplinaria u otra infracción administrativa, la CAR los pone en conocimiento de la autoridad correspondiente con copia de los documentos (art. 21).",
+"Ese otro proceso **no suspende** el sancionatorio ambiental (art. 21, parágrafo).",
+"La CAR es titular de la potestad sancionatoria ambiental (art. 1, modificado por la Ley 2387 de 2024)."
+],
+"r": "Verifico con técnica; aviso a los otros, pero no me detengo."
+}
+]
+},
+"fichas": [
+{
+"f": "Llega una queja escrita por relleno de un humedal en Fusagasugá.",
+"r": "Radicar como petición y remitir al área competente; responder en 15 días (Ley 1755, arts. 13-14)."
+},
+{
+"f": "La visita no alcanza antes de vencer los 15 días de la queja.",
+"r": "Avisar antes del vencimiento, con motivos y nuevo plazo (Ley 1755, art. 14 parágrafo)."
+},
+{
+"f": "Queja por un hueco en una vía urbana de Villeta.",
+"r": "No es de la CAR: remitir a la alcaldía en 5 días con copia (Ley 1755, art. 21)."
+},
+{
+"f": "Indagación preliminar con cinco meses y medio y sin responsable.",
+"r": "Debe cerrar en máximo 6 meses: archivo definitivo o auto de apertura (Ley 1333, art. 17)."
+},
+{
+"f": "La visita halla un hecho no conexo, de otro propietario.",
+"r": "No se incluye en la indagación; se tramita aparte (Ley 1333, art. 17)."
+},
+{
+"f": "Hechos claros e infractor identificado tras la visita.",
+"r": "No hace falta indagación: se puede iniciar con auto motivado (Ley 1333, arts. 17-18)."
+},
+{
+"f": "El presunto infractor confiesa en el acta de visita.",
+"r": "Iniciado el procedimiento, se reciben descargos (Ley 1333, art. 18)."
+},
+{
+"f": "Un vecino quiere aportar fotos al sancionatorio ya iniciado.",
+"r": "Cualquier persona natural o jurídica puede intervenir para aportar pruebas (Ley 1333, art. 20)."
+},
+{
+"f": "Los hechos pueden ser delito y la Fiscalía abre investigación.",
+"r": "Se informa a la Fiscalía; el sancionatorio no se suspende (Ley 1333, art. 21)."
+},
+{
+"f": "El área técnica duda si puede tomar muestras de un vertimiento denunciado.",
+"r": "Sí: visitas, muestras, laboratorio, mediciones y caracterizaciones (Ley 1333, art. 22)."
+},
+{
+"f": "25 vecinos radican quejas idénticas por polvo de una cantera.",
+"r": "Respuesta única publicada, con copias a quien la pida (Ley 1755, art. 22)."
+},
+{
+"f": "Queja contra un servidor de la CAR por pedir dinero.",
+"r": "Registrar como denuncia y remitir al control disciplinario por el canal formal; no se archiva ni se resuelve en el SAC."
+}
+],
+"preguntas": [
+{
+"id": "d04-k01",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sumapaz. Un docente jubilado de Fusagasugá radica una queja: desde hace tres días una retroexcavadora drena un humedal en la finca vecina. Adjunta fotos y la placa de la máquina.",
+"p": "¿Qué procede primero desde el SAC?",
+"o": [
+"Radicarla como petición, registrarla y remitirla de inmediato al área competente para verificar los hechos.",
+"Expedir el auto de apertura del sancionatorio contra el dueño de la finca, porque las fotos ya prueban la infracción.",
+"Orientar al quejoso para que acuda primero a la alcaldía, que es la que debe verificar los hechos en el territorio."
+],
+"x": [
+"La queja es una modalidad de petición (Ley 1755, art. 13). El SAC la registra y la remite; indagar o abrir procedimiento corresponde al área competente (Ley 1333, arts. 17-18).",
+"Extralimitación: el SAC no expide autos de apertura, y la apertura exige un acto motivado del funcionario competente (art. 18).",
+"Competencia ajena: la CAR es titular de la potestad sancionatoria ambiental en su jurisdicción (Ley 1333, art. 1)."
+],
+"t": [
+null,
+"extra",
+"ajena"
+],
+"n": "Ley 1755 de 2015, art. 13; Ley 1333 de 2009, arts. 1, 17 y 18",
+"r": "El SAC recibe, registra y remite; el área competente indaga.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d04-k02",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Tequendama. El 1 de diciembre se radicó una queja por aguas de lavado de un beneficiadero de café que caen a una quebrada en La Mesa. El área técnica programó la visita para dentro de cuatro semanas porque solo hay un vehículo.",
+"p": "¿Qué término tiene la CAR para responder a la quejosa?",
+"o": [
+"15 días; si depende de la visita, se avisa antes del vencimiento, con motivos y nuevo plazo.",
+"El que tome la visita técnica, porque no puede responderse de fondo una queja sin concepto técnico previo.",
+"Seis meses, porque ese es el término máximo de la indagación preliminar que se abrirá a raíz de la queja."
+],
+"x": [
+"La queja es petición y sigue la regla de 15 días (Ley 1755, arts. 13-14). Si no alcanza, se informa antes del vencimiento con motivos y plazo que no exceda el doble (art. 14, parágrafo).",
+"Inacción: el término no se suspende por la agenda interna de visitas.",
+"Confunde la respuesta al ciudadano con la indagación preliminar (Ley 1333, art. 17), que es otra actuación."
+],
+"t": [
+null,
+"extra",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 14 y parágrafo",
+"r": "La visita puede tardar; la respuesta no se queda muda.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d04-k03",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Gualivá. Una madre de familia de Villeta radica una queja escrita: una volqueta de la alcaldía dejó un hueco sin señalizar en una vía urbana, frente a un colegio. Dice que ya hubo dos caídas de motociclistas.",
+"p": "¿Qué procede?",
+"o": [
+"Remitirla a la alcaldía en 5 días, con copia a la peticionaria, porque el asunto no es de la CAR.",
+"Remitirla al área técnica para indagación preliminar, porque toda obra pública genera algún impacto ambiental.",
+"Archivarla e informar por teléfono a la ciudadana que no es asunto de la CAR, para no recargar el sistema."
+],
+"x": [
+"Mantenimiento y señalización de una vía urbana no son competencia ambiental de la CAR: se remite al competente en 5 días, con copia (Ley 1755, art. 21).",
+"Razón falsa: un posible impacto genérico no convierte el asunto vial en infracción ambiental.",
+"Atajo: la petición escrita sin competencia se remite, no se archiva."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 21",
+"r": "Lo ajeno no se archiva: se remite en 5 con copia.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d04-k04",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Gualivá. La misma madre de familia de Villeta radica otra queja: ahora la volqueta de la alcaldía está arrojando al cauce del río los escombros que saca de la vía. Adjunta un video de un minuto.",
+"p": "¿Qué procede?",
+"o": [
+"Tramitarla en la CAR y remitirla al área competente: los escombros en el cauce son asunto ambiental suyo.",
+"Remitirla a la alcaldía en 5 días, porque los hechos los ejecuta el propio municipio y a él le toca corregirlos.",
+"Remitirla a la Procuraduría, porque cuando el posible infractor es una entidad pública la CAR pierde la competencia."
+],
+"x": [
+"Cambia el hecho: ya no es la vía, es el cauce. La CAR ejerce la potestad sancionatoria ambiental (Ley 1333, art. 1); si además hay posible falta de servidores, se informa a quien corresponda (art. 21) sin dejar la actuación ambiental.",
+"Competencia ajena: quién ejecuta los hechos no cambia la autoridad ambiental competente.",
+"Razón falsa: la eventual falta disciplinaria se informa (art. 21), pero no desplaza la competencia ambiental."
+],
+"t": [
+null,
+"ajena",
+"falsa"
+],
+"n": "Ley 1333 de 2009, arts. 1 y 21",
+"r": "No importa quién lo hace, importa qué afecta.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d04-k05",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Rionegro. En la indagación preliminar por una queja de quema de llantas en un predio de Pacho, la visita encuentra además, a 3 km y en un predio de otro propietario, una tala sin permiso sin relación con la quema. El técnico viajó en moto.",
+"p": "¿Qué es lo correcto frente a la tala?",
+"o": [
+"Tramitarla aparte, porque la indagación no se extiende a hechos distintos de la queja que no sean conexos.",
+"Incluirla en la misma indagación, porque el principio de eficacia permite acumular todo lo encontrado en una visita.",
+"Dejarla sin trámite, porque la CAR solo puede actuar sobre lo que el quejoso denunció expresamente."
+],
+"x": [
+"Ley 1333, art. 17: la indagación no puede extenderse a hechos distintos del que fue objeto de queja y los que le sean conexos. La tala se tramita por separado, de oficio (art. 18).",
+"Razón falsa: la eficacia no autoriza a ampliar el objeto de la indagación a hechos no conexos.",
+"Inacción: la CAR puede iniciar actuaciones de oficio (art. 18); el hallazgo no se ignora."
+],
+"t": [
+null,
+"falsa",
+"extra"
+],
+"n": "Ley 1333 de 2009, arts. 17 y 18",
+"r": "Hecho no conexo, expediente aparte.",
+"b": 4,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d04-k06",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Rionegro. En la misma indagación de Pacho, la visita encuentra ahora que el mismo propietario lleva por una zanja hasta el caño el líquido que escurre de las llantas quemadas. Hay olor fuerte en la zona.",
+"p": "¿Puede comprenderse este hallazgo en la indagación en curso?",
+"o": [
+"Sí, porque es un hecho conexo con la quema que motivó la queja.",
+"No, porque la indagación nunca puede ir más allá del texto literal de la queja que la originó.",
+"No; debe archivarse la indagación y abrirse de una vez sancionatorio por los dos hechos encontrados."
+],
+"x": [
+"Ley 1333, art. 17: la indagación comprende el hecho denunciado y los que le sean conexos. El escurrimiento sale de la misma quema y del mismo predio.",
+"Razón falsa: la ley sí permite los hechos conexos.",
+"Atajo: salta la valoración de mérito y confunde el cierre de la indagación con la apertura."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1333 de 2009, art. 17",
+"r": "Conexo entra; distinto, aparte.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d04-k07",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sabana Centro. Hace cinco meses y medio se ordenó indagación preliminar por una queja de olores de una porcícola en Tabio. El grupo técnico no ha logrado identificar al responsable porque el predio está en sucesión. Un abogado te pregunta por el plazo.",
+"p": "¿Qué le respondes?",
+"o": [
+"Que debe concluir en máximo seis meses, con archivo definitivo o con auto de apertura de investigación.",
+"Que puede prorrogarse por otros seis meses si se motiva la dificultad para identificar al responsable.",
+"Que no tiene término propio mientras la potestad sancionatoria no haya caducado para estos hechos."
+],
+"x": [
+"Ley 1333, art. 17: el término de la indagación es de máximo seis meses y culmina con archivo definitivo o auto de apertura.",
+"Razón falsa: la ley no prevé esa prórroga.",
+"Cierto que existe la caducidad, pero no responde: la indagación tiene su propio límite de seis meses."
+],
+"t": [
+null,
+"falsa",
+"nr"
+],
+"n": "Ley 1333 de 2009, art. 17",
+"r": "Indagación: seis meses y se decide.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d04-k08",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Soacha. Tras una queja, la visita verifica que una ladrillera opera un horno sin el permiso ambiental que requiere. El acta identifica al representante legal, trae fotos y coordenadas. Llovió toda la mañana de la visita.",
+"p": "¿Es obligatorio adelantar indagación preliminar antes de iniciar el procedimiento?",
+"o": [
+"No: la indagación procede cuando hay lugar a ella; con hechos e infractor claros, se inicia con auto motivado.",
+"Sí: toda queja ambiental debe surtir indagación preliminar antes de cualquier auto de inicio del procedimiento.",
+"No, y con el acta la CAR puede imponer directamente la sanción definitiva sin pasar por el procedimiento."
+],
+"x": [
+"Ley 1333, art. 17: la indagación se ordena «cuando hubiere lugar a ello», para establecer si hay mérito. Si el mérito ya está claro, el procedimiento inicia con acto motivado (art. 18).",
+"Razón falsa: la indagación no es un paso obligatorio en todos los casos.",
+"Atajo: la sanción exige el procedimiento sancionatorio; el acta no la reemplaza."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1333 de 2009, arts. 17 y 18",
+"r": "Si ya hay mérito, no se indaga: se inicia.",
+"b": 4,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d04-k09",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Soacha. Una queja dice que sale humo negro de «alguna de las cinco ladrilleras del sector». En la visita los cinco hornos estaban apagados y nadie reconoce haber operado esa noche. La quejosa vive a dos cuadras.",
+"p": "¿Qué es lo procedente?",
+"o": [
+"Que el área competente ordene indagación preliminar para verificar la conducta y al posible responsable.",
+"Abrir procedimiento contra las cinco ladrilleras a la vez, para que cada una demuestre que no fue la responsable.",
+"Archivar la queja, porque sin infractor identificado la CAR no tiene contra quién actuar."
+],
+"x": [
+"Cambia el hecho: ahora no se sabe quién fue. La indagación existe para verificar la ocurrencia de la conducta y establecer si hay mérito (Ley 1333, art. 17).",
+"Atajo: iniciar contra todos sin mérito individual invierte el orden del art. 17.",
+"Inacción: precisamente para eso está la indagación preliminar."
+],
+"t": [
+null,
+"atajo",
+"extra"
+],
+"n": "Ley 1333 de 2009, art. 17",
+"r": "¿No se sabe quién? Se indaga.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d04-k10",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Alto Magdalena. En la verificación de una queja por un vertimiento de color oscuro a una quebrada de Girardot, el ingeniero del área técnica duda si, además de la visita, puede tomar muestras y mandarlas al laboratorio. El predio tiene dos portones.",
+"p": "¿Qué le respondes?",
+"o": [
+"Que sí: la CAR puede practicar visitas, muestras, exámenes de laboratorio, mediciones y caracterizaciones.",
+"Que no: tomar muestras dentro del predio exige una orden judicial previa porque afecta la propiedad privada.",
+"Que solo si el quejoso paga los análisis, porque la prueba de los hechos denunciados le corresponde a él."
+],
+"x": [
+"Ley 1333, art. 22: la autoridad ambiental puede realizar visitas técnicas, toma de muestras, exámenes de laboratorio, mediciones, caracterizaciones y todas las actuaciones necesarias y pertinentes para determinar con certeza los hechos.",
+"Razón falsa: la ley faculta a la autoridad ambiental para esas diligencias; no exige orden judicial.",
+"Silla equivocada: verificar los hechos es tarea de la CAR, no carga del ciudadano que denuncia."
+],
+"t": [
+null,
+"falsa",
+"silla"
+],
+"n": "Ley 1333 de 2009, art. 22",
+"r": "Para verificar: visita, muestra, laboratorio y medición.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d04-k11",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Bajo Magdalena. Un vecino de Guaduas denuncia que en la plaza se venden guacharacas y armadillos cazados en la zona, y señala al vendedor. La CAR inicia su actuación y los hechos podrían ser delito.",
+"p": "¿Qué pasa con la actuación ambiental si la Fiscalía abre investigación penal?",
+"o": [
+"Continúa: la CAR pone los hechos en conocimiento de la Fiscalía y el proceso penal no suspende el sancionatorio.",
+"Se suspende hasta que el juez penal decida, para no sancionar dos veces a la misma persona por lo mismo.",
+"Pasa completa a la Policía, que asume la competencia ambiental desde que aparece un posible delito."
+],
+"x": [
+"Ley 1333, art. 21: si los hechos pueden ser delito, se ponen en conocimiento de la autoridad competente; la existencia de un proceso penal no da lugar a suspender el procedimiento ambiental.",
+"Razón falsa: el parágrafo del art. 21 dice expresamente que no hay suspensión.",
+"Competencia ajena: la Policía no reemplaza a la CAR como autoridad sancionatoria ambiental."
+],
+"t": [
+null,
+"falsa",
+"ajena"
+],
+"n": "Ley 1333 de 2009, art. 21",
+"r": "Aviso a la Fiscalía, pero no me detengo.",
+"b": 4,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d04-k12",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Ubaté. Un compañero comenta sobre un quejoso de Lenguazaque que vive en otro municipio: «Como no es vecino del predio afectado, no tiene interés: no puede intervenir en el sancionatorio».",
+"p": "¿Qué tan acertado está tu compañero?",
+"o": [
+"No lo está: iniciado el procedimiento, cualquier persona natural o jurídica puede intervenir y aportar pruebas.",
+"Lo está, porque solo quien demuestra un perjuicio directo puede intervenir en un procedimiento sancionatorio.",
+"No lo está, pero esa intervención solo puede hacerse a través de la Personería municipal, no en forma directa."
+],
+"x": [
+"Ley 1333, art. 20 (modificado por la Ley 2387 de 2024): iniciado el procedimiento, cualquier persona natural o jurídica puede intervenir para aportar pruebas o auxiliar al funcionario, en los términos de los arts. 69 y 70 de la Ley 99 de 1993.",
+"Razón falsa: la ley abre la intervención a cualquier persona; no la limita a los vecinos o perjudicados.",
+"Competencia ajena: la intervención es directa; no requiere intermediario."
+],
+"t": [
+null,
+"falsa",
+"ajena"
+],
+"n": "Ley 1333 de 2009, art. 20 (Ley 2387 de 2024)",
+"r": "En lo ambiental, cualquiera interviene.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d04-k13",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Bajo Magdalena. Una queja por vertimientos de un matadero en Caparrapí ya fue remitida al área técnica, que ordenó visita. La quejosa es concejal y pide respuesta escrita.",
+"p": "¿Qué debe contener la respuesta del SAC dentro del término?",
+"o": [
+"El trámite dado: que se remitió al área competente, que se ordenó visita y qué actuación sigue, sin anticipar la decisión.",
+"La garantía de que el matadero será sancionado, para que la comunidad tenga certeza de que la CAR actuará con firmeza.",
+"Que la queja es reservada y que nada se puede informar hasta que termine el procedimiento sancionatorio."
+],
+"x": [
+"La queja es petición (Ley 1755, arts. 13-14): la respuesta oportuna informa el trámite dado y lo que sigue. La decisión sobre la infracción es del funcionario competente tras el procedimiento (Ley 1333, arts. 17-18).",
+"Extralimitación: el SAC no puede anticipar una sanción que no le corresponde decidir.",
+"Razón falsa: no hay reserva que impida informar el trámite dado a una queja."
+],
+"t": [
+null,
+"extra",
+"falsa"
+],
+"n": "Ley 1755 de 2015, arts. 13-14; Ley 1333 de 2009, arts. 17-18",
+"r": "Respondo el trámite, no la sentencia.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d04-k14",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Almeidas y Guatavita. Una quejosa de Sesquilé dice que un predio vecino está rellenando con escombros la ronda de una quebrada y que «si llueve esta semana, se inunda la vereda». Trae fotos de ayer y de hoy.",
+"p": "¿Cuál es la actuación más adecuada del SAC?",
+"o": [
+"Remitir de inmediato al área competente, señalando la urgencia, e informar a la quejosa el trámite dado.",
+"Ir al predio con el vigilante de la sede y ordenar la suspensión del relleno, porque cualquier funcionario puede hacerlo.",
+"Sugerirle a la quejosa una acción de tutela, porque la CAR no puede actuar sobre hechos que todavía no terminan."
+],
+"x": [
+"El SAC no decide medidas, pero sí define cómo y cuándo remite: la urgencia se comunica de inmediato al área competente, que valora visita y medidas (Ley 1333, arts. 17-18), y se informa a la ciudadana (Ley 1755, art. 14).",
+"Extralimitación: el SAC no impone medidas en terreno por su cuenta.",
+"Razón falsa: la CAR puede actuar sobre hechos en curso; no traslada el asunto al juez."
+],
+"t": [
+null,
+"extra",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 14; Ley 1333 de 2009, arts. 17-18",
+"r": "Urgente: remito ya y lo digo claro.",
+"b": 5,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d04-k15",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Chiquinquirá. Un usuario de la jurisdicción denuncia por escrito que un funcionario de la CAR le pidió dinero para «agilizar» su concesión de aguas. Adjunta el chat. Es la primera denuncia de este tipo en el año.",
+"p": "¿Qué procede desde el SAC?",
+"o": [
+"Registrarla como denuncia y remitirla por el canal formal a quien ejerce el control disciplinario en la CAR.",
+"Llamar al funcionario para escuchar su versión y, si niega los hechos, archivar la denuncia por falta de prueba.",
+"Ordenar indagación preliminar de la Ley 1333, porque la denuncia se relaciona con una concesión de aguas."
+],
+"x": [
+"Las denuncias son peticiones (Ley 1755, art. 13). La conducta de un servidor no se investiga ni se archiva en el SAC: se registra y se remite por el canal formal a quien ejerce el control disciplinario.",
+"Atajo y extralimitación: el SAC no investiga ni archiva denuncias contra servidores.",
+"Razón falsa: la Ley 1333 trata infracciones ambientales, no la conducta del servidor."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 13",
+"r": "Denuncia contra un servidor: canal disciplinario, no ambiental.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d04-k16",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sabana Occidente. Una vecina de Madrid radica por escrito una queja por el valor del servicio de aseo que le cobró la empresa prestadora. Agrega que el camión pasa a las cinco de la mañana.",
+"p": "¿En qué plazo debe la CAR remitir la queja?",
+"o": [
+"Dentro de los 5 días siguientes a la recepción, al competente y con copia a la peticionaria.",
+"Dentro de los 15 días de la queja, que es el término para responderla en cualquier caso.",
+"Dentro de los 10 días, como si se tratara de una petición de documentos o de información."
+],
+"x": [
+"Ley 1755, art. 21: si la autoridad no es competente y la petición es escrita, la remite al competente dentro de los 5 días siguientes, con copia al peticionario.",
+"Razón falsa: los 15 días son para resolver lo propio, no para remitir lo ajeno.",
+"Atajo: aplica el término de documentos a un supuesto que tiene regla propia."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 21",
+"r": "Ajena: cinco días y copia.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d04-k17",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Bogotá-La Calera. La indagación por una queja de tala en La Calera concluye que los árboles cayeron por un vendaval y que nadie los cortó. El informe trae 14 fotos y un registro meteorológico.",
+"p": "¿Qué sigue?",
+"o": [
+"El archivo definitivo de la indagación, porque no se verificó una conducta constitutiva de infracción.",
+"El auto de apertura de investigación, porque toda indagación debe terminar en procedimiento sancionatorio.",
+"Mantener abierta la indagación hasta que aparezca alguna prueba, para no cerrar la puerta a quejas futuras."
+],
+"x": [
+"Ley 1333, art. 17: la indagación verifica la ocurrencia de la conducta y culmina con archivo definitivo o auto de apertura. Sin conducta, procede el archivo.",
+"Razón falsa: la apertura exige mérito; la ley prevé el archivo.",
+"Inacción: la indagación tiene un límite de seis meses y debe decidirse."
+],
+"t": [
+null,
+"falsa",
+"extra"
+],
+"n": "Ley 1333 de 2009, art. 17",
+"r": "Sin conducta, archivo.",
+"b": 3,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d04-k18",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sumapaz. El mismo usuario de Arbeláez ha radicado en dos meses cuatro quejas idénticas contra su vecino por la misma tala. La primera ya fue respondida y está en indagación. La cuarta no trae ningún hecho nuevo.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Remitirse a la respuesta ya dada e informar el estado de la actuación, revisando si trae hechos nuevos.",
+"Rechazar las nuevas quejas por abuso del derecho y advertirle que se le iniciará un proceso por temeridad.",
+"Ordenar una indagación nueva por cada queja, para que ninguna quede sin su propio expediente."
+],
+"x": [
+"Ley 1755, art. 19: frente a peticiones reiterativas ya resueltas, la autoridad puede remitirse a las respuestas anteriores. Informar el estado de la indagación completa la respuesta.",
+"Razón falsa: la reiteración no se sanciona ni se rechaza; se remite a lo resuelto.",
+"Atajo: multiplica expedientes sobre los mismos hechos sin ningún mérito nuevo."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 19",
+"r": "Repetida y resuelta: me remito a lo dicho.",
+"b": 5,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d04-k19",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Ubaté. En el sancionatorio ya iniciado contra una procesadora de lácteos por vertimientos, el quejoso, que es ingeniero químico, quiere aportar análisis de laboratorio del agua del río que pagó por su cuenta.",
+"p": "¿Cómo debe tratarse su solicitud?",
+"o": [
+"Puede intervenir en el procedimiento y aportar las pruebas, que el funcionario competente valorará.",
+"Solo puede aportarlas si el investigado lo acepta, porque el procedimiento es entre la CAR y el presunto infractor.",
+"Debe llevarlas a la Fiscalía, que es la autoridad que valora las pruebas técnicas en materia ambiental."
+],
+"x": [
+"Ley 1333, art. 20: iniciado el procedimiento, cualquier persona puede intervenir para aportar pruebas o auxiliar al funcionario competente.",
+"Razón falsa: la intervención no depende de la voluntad del investigado.",
+"Competencia ajena: las pruebas del sancionatorio ambiental las valora la CAR."
+],
+"t": [
+null,
+"falsa",
+"ajena"
+],
+"n": "Ley 1333 de 2009, art. 20",
+"r": "Iniciado el procedimiento, cualquiera aporta pruebas.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d04-k20",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Tequendama. La visita hecha en la indagación de una queja en Anapoima confirma que un condominio capta agua de una quebrada sin concesión e identifica a la administradora. Faltan dos meses para el plazo de la indagación.",
+"p": "¿Qué sigue?",
+"o": [
+"Que el funcionario competente expida el auto de apertura del procedimiento sancionatorio, mediante acto motivado.",
+"Que en el mismo acto que cierra la indagación se imponga la multa, para ahorrar trámites y tiempo a la CAR.",
+"Que se envíe el informe técnico al quejoso, para que decida si formaliza una denuncia contra el condominio."
+],
+"x": [
+"Ley 1333, arts. 17 y 18: con mérito, la indagación culmina con auto de apertura; el inicio se dispone mediante acto administrativo motivado.",
+"Atajo: la sanción solo llega al final del procedimiento.",
+"Silla equivocada: la potestad es de la CAR; no depende de que el particular «formalice»."
+],
+"t": [
+null,
+"atajo",
+"silla"
+],
+"n": "Ley 1333 de 2009, arts. 17 y 18",
+"r": "Con mérito: auto de inicio motivado.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d04-k21",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Gualivá. En la visita originada por una queja en Sasaima, el propietario firma el acta y reconoce que él mismo desvió la quebrada con una zanja para regar un cultivo de mora. El técnico anota la hora de llegada.",
+"p": "Una vez iniciado el procedimiento, ¿qué efecto tiene esa confesión?",
+"o": [
+"Que se proceda a recibir descargos.",
+"Que se omita la notificación personal del auto, porque el infractor ya conoce los hechos.",
+"Que se imponga la sanción de inmediato, sin necesidad de surtir el resto del procedimiento."
+],
+"x": [
+"Ley 1333, art. 18: en casos de flagrancia o confesión se procede a recibir descargos.",
+"Razón falsa: la confesión no suprime etapas ni garantías del procedimiento; lo que prevé el art. 18 es pasar a recibir descargos.",
+"Atajo: la confesión acelera el trámite; no elimina el procedimiento."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1333 de 2009, art. 18",
+"r": "Flagrancia o confesión: a descargos.",
+"b": 3,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d04-k22",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Soacha. En una semana, 25 vecinos radican quejas idénticas por el polvo que levantan las volquetas de una cantera. Todas piden lo mismo: que la CAR verifique y les informe. Dos de ellas vienen firmadas por la junta de acción comunal.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Llevar los hechos al área competente en una sola actuación y dar una única respuesta publicada, con copias.",
+"Ordenar 25 indagaciones preliminares, una por cada quejoso, para garantizar a cada uno su propio expediente.",
+"Responder solo la primera queja radicada, porque las otras 24 son reiterativas y no requieren una respuesta propia."
+],
+"x": [
+"Ley 1755, art. 22: con más de 10 peticiones análogas, la autoridad puede dar una única respuesta publicada en diario de amplia circulación y en la web, con copias a quienes las soliciten. Los hechos son los mismos: una actuación.",
+"Atajo: multiplica expedientes sobre un mismo hecho.",
+"Razón falsa: no son reiterativas del mismo peticionario; son de personas distintas y todas tienen derecho a respuesta."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 22",
+"r": "Más de 10 iguales: una respuesta para todos.",
+"b": 5,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d04-k23",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Magdalena Centro. Un compañero nuevo afirma: «La indagación preliminar ya es una sanción leve; con ella el usuario de San Juan de Rioseco queda registrado como infractor».",
+"p": "¿Qué tan acertado está?",
+"o": [
+"No lo está: la indagación solo establece si hay mérito para iniciar el procedimiento; no declara responsabilidad.",
+"Lo está, porque la indagación equivale a una amonestación escrita que se anota en el registro de infractores.",
+"No es sanción, pero obliga al usuario a suspender la actividad investigada mientras la indagación dura."
+],
+"x": [
+"Ley 1333, art. 17: la indagación busca establecer si existe mérito para iniciar el procedimiento; termina en archivo o apertura.",
+"Razón falsa: no es sanción ni genera registro de infractor.",
+"Extralimitación: confunde la indagación con una medida preventiva, que es otra figura."
+],
+"t": [
+null,
+"falsa",
+"extra"
+],
+"n": "Ley 1333 de 2009, art. 17",
+"r": "Indagar no es sancionar.",
+"b": 2,
+"f": "comprension",
+"k": "fun"
+},
+{
+"id": "d04-k24",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Bogotá-La Calera. Por una queja de tala junto a un nacimiento en La Calera, la visita ya confirmó el corte de 14 árboles nativos e identificó al responsable. Una semana después, la quejosa, que se mudó a Sopó, escribe que retira su queja «para no tener problemas con el vecino».",
+"p": "¿Qué pasa con la actuación ambiental?",
+"o": [
+"La CAR puede seguir: el procedimiento sancionatorio también se adelanta de oficio, con lo ya verificado.",
+"Se archiva, porque al retirarse la quejosa la actuación pierde el impulso de parte que la sostenía.",
+"Se suspende hasta que la quejosa ratifique o retire la queja ante notario, para dejar prueba de su voluntad."
+],
+"x": [
+"Ley 1333, art. 18: el procedimiento se adelanta de oficio, a petición de parte o como consecuencia de una medida preventiva. La potestad es de la CAR (art. 1); el retiro de la queja no la extingue.",
+"Razón falsa: la actuación no depende del impulso del quejoso cuando la CAR puede actuar de oficio.",
+"Atajo inventado: la ley no exige ratificación notarial ni suspende el trámite por esa razón."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1333 de 2009, arts. 1 y 18",
+"r": "Se retira el quejoso, no la CAR.",
+"b": 4,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d04-k25",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Magdalena Centro. Una queja escrita por tala junto a un nacimiento en San Juan de Rioseco se radicó en la alcaldía, que la remitió a la CAR tres días después. La quejosa pregunta desde cuándo corre el plazo de la CAR.",
+"p": "¿Qué le respondes?",
+"o": [
+"Desde el día siguiente a que la CAR la recibió de la alcaldía.",
+"Desde que la radicó en la alcaldía, porque el error de destino no puede perjudicar a la ciudadana.",
+"Desde que el área técnica de la CAR asuma la verificación de los hechos denunciados."
+],
+"x": [
+"Ley 1755, art. 21: para el competente, los términos se cuentan desde el día siguiente a la recepción de la petición.",
+"Razón falsa: la ley fija la recepción por el competente como inicio del término.",
+"Atajo a favor de la entidad: el término no depende del reparto interno."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 21",
+"r": "Para el competente, el reloj arranca cuando la recibe.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d04-k26",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Almeidas y Guatavita. Una señora llama al SAC de Chocontá: un vecino tumba bosque nativo junto al nacimiento que abastece el acueducto veredal. Dice que no sabe escribir y que la señal se le cae.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Recibir la queja verbal, dejar constancia con los datos de ubicación y remitirla al área competente.",
+"Pedirle que vaya a la sede a radicar por escrito, porque sin documento firmado no existe queja.",
+"Llamar al vecino, pedirle que deje de talar y dar la queja por atendida para cerrar el caso."
+],
+"x": [
+"Ley 1755, art. 15: las peticiones pueden ser verbales y de ellas se deja constancia. Luego se remite al área competente (Ley 1333, art. 17).",
+"Razón falsa: la ley admite la petición verbal.",
+"Extralimitación: el SAC no resuelve el conflicto por teléfono ni cierra la queja sin trámite."
+],
+"t": [
+null,
+"falsa",
+"extra"
+],
+"n": "Ley 1755 de 2015, art. 15",
+"r": "Verbal también vale: constancia y remisión.",
+"b": 4,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d04-k27",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sabana Centro. Una denuncia dice que un servidor de una alcaldía de la jurisdicción autorizó, sin competencia, el relleno de un humedal. La CAR verifica que el relleno existe. El denunciante es estudiante de ingeniería.",
+"p": "¿Qué es lo procedente frente a la conducta del servidor?",
+"o": [
+"Seguir el trámite ambiental e informar la posible falta a la autoridad disciplinaria, con copia de los documentos.",
+"Suspender el trámite ambiental hasta que la autoridad disciplinaria decida si el servidor cometió la falta.",
+"Remitir todo a la autoridad disciplinaria competente y cerrar la actuación ambiental que la CAR abrió sobre el humedal."
+],
+"x": [
+"Cambia el hecho frente al caso de fauna: ahora es una posible falta disciplinaria. Ley 1333, art. 21: se pone en conocimiento con copia de los documentos, y ese otro proceso no suspende el sancionatorio ambiental.",
+"Razón falsa: el parágrafo del art. 21 excluye la suspensión.",
+"Competencia ajena: lo disciplinario no desplaza lo ambiental."
+],
+"t": [
+null,
+"falsa",
+"ajena"
+],
+"n": "Ley 1333 de 2009, art. 21",
+"r": "Delito o falta: aviso con copia, y sigo.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d04-c01",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sumapaz. Un usuario llega alterado a la ventanilla de Fusagasugá: «La CAR no hace nada; llevo tres quejas y nadie viene». Hay fila de seis personas detrás.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Escucharlo, revisar el estado real de sus quejas, explicarle qué se ha hecho y qué sigue, y dejar registro.",
+"Prometerle que mañana irá una comisión técnica a su predio, para calmarlo y poder atender al resto de la fila.",
+"Decirle que las quejas son confidenciales y que debe esperar en su casa la respuesta escrita."
+],
+"x": [
+"Orientación al usuario y comunicación efectiva: información verificada, lenguaje claro, registro y sin compromisos que no le corresponden.",
+"Silla equivocada y extralimitación: promete una visita que no decide.",
+"Razón falsa: el ciudadano tiene derecho a conocer el estado de su trámite."
+],
+"t": [
+null,
+"silla",
+"falsa"
+],
+"n": "Decreto 1083 de 2015 (competencias comportamentales)",
+"r": "Verifico, explico y registro; no prometo lo que no decido.",
+"b": 5,
+"f": "mejor",
+"k": "comp"
+},
+{
+"id": "d04-c02",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Tequendama. Notas que el área técnica devuelve muchas quejas porque no traen datos para ubicar el predio. En el último mes fueron 18 de 60. Tu jefe tiene reunión el viernes.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Proponer, con esos datos, ajustar el formato de recepción para capturar la ubicación, y aplicarlo.",
+"Devolver al ciudadano cada queja que llegue sin coordenadas, para que la complete antes de radicarla en el sistema.",
+"Seguir igual, porque el diseño de los formatos le corresponde al área de sistemas y no al SAC."
+],
+"x": [
+"Gestión de procedimientos y aporte técnico-profesional: identifica la falla con datos, propone la mejora por el canal formal y la implementa.",
+"Atajo: traslada al ciudadano una carga que la recepción puede resolver preguntando.",
+"Competencia ajena e inacción: la mejora del proceso de recepción es del SAC."
+],
+"t": [
+null,
+"atajo",
+"ajena"
+],
+"n": "Decreto 1083 de 2015 (competencias comportamentales)",
+"r": "Veo la falla, la mido y propongo.",
+"b": 5,
+"f": "mejor",
+"k": "comp"
+},
+{
+"id": "d04-c03",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Rionegro. Te asignan una queja en la que el quejoso es tu primo y el denunciado es un vecino con el que tu familia tiene un pleito por linderos en Pacho.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Informar a tu jefe la situación para que otro servidor tramite la queja, y no intervenir en ella.",
+"Tramitarla tú con especial rigor, para demostrar que no hay ningún favoritismo hacia tu familia.",
+"Tramitarla sin decir nada, porque el SAC solo radica y remite, y no decide el fondo del asunto."
+],
+"x": [
+"Integridad y transparencia: el interés familiar se declara y el trámite pasa a otro servidor.",
+"Atajo: la buena intención no elimina el conflicto de interés.",
+"Razón falsa: también el trámite (priorizar, remitir, informar) puede verse afectado por el interés."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Código de Integridad del Servicio Público; Decreto 1083 de 2015 (competencias comportamentales)",
+"r": "Si me toca de cerca, lo declaro y me aparto.",
+"b": 5,
+"f": "mejor",
+"k": "comp"
+}
+],
+"verificado": true
+}

@@ -1,0 +1,877 @@
+{
+"dia": 2,
+"titulo": "Derecho de petición II: incompletas, oscuras, ajenas y masivas",
+"bloque": "A",
+"modulo": {
+"objetivo": "Resolver peticiones incompletas, oscuras, reiterativas, ajenas y masivas (Ley 1755 de 2015, arts. 16 a 23).",
+"bloques": [
+{
+"t": "Incompleta (art. 17)",
+"p": [
+"Requerir dentro de 10 días desde la radicación.",
+"El usuario completa en máximo 1 mes; el término se reactiva al día siguiente del aporte.",
+"Prórroga hasta por un término igual, si la pide antes de vencer.",
+"Desistimiento: acto motivado, notificación personal, solo reposición; puede volver a presentarla completa.",
+"No es incompleta por documentos que estén en los archivos de la CAR o que la ley no exija (art. 16)."
+],
+"r": "Requiero en 10, completa en 1 mes."
+},
+{
+"t": "Oscura, irrespetuosa, reiterativa (art. 19)",
+"p": [
+"Oscura (no se entiende): devolver para aclarar en 10 días; si no, archivo.",
+"Inadecuada o incompleta: nunca se devuelve.",
+"Irrespetuosa: rechazo.",
+"Reiterativa ya resuelta: remitirse a la respuesta anterior, salvo que subsane requisitos."
+],
+"r": "Si se entiende, no se devuelve."
+},
+{
+"t": "Sin competencia (art. 21)",
+"p": [
+"Escrita: remitir al competente en 5 días con copia al peticionario.",
+"Verbal: informar de inmediato.",
+"Si no existe competente, se le comunica.",
+"Para el competente, el término corre desde el día siguiente a la recepción."
+],
+"r": "Lo mío lo resuelvo, lo ajeno lo remito."
+},
+{
+"t": "Masivas y Ministerio Público (arts. 22-23)",
+"p": [
+"Más de 10 peticiones análogas: respuesta única en diario de amplia circulación y web, más copias.",
+"Personería, Procuraduría y Defensoría pueden recibir peticiones que la entidad se negó a recibir."
+],
+"r": "Más de 10 iguales: una respuesta publicada."
+}
+]
+},
+"fichas": [
+{
+"f": "Petición se entiende pero le falta un dato necesario.",
+"r": "Requerir en 10 días; el usuario completa en 1 mes (art. 17)."
+},
+{
+"f": "El usuario pide prórroga antes de vencer el mes.",
+"r": "Prórroga hasta por un término igual (art. 17)."
+},
+{
+"f": "Venció el mes sin completar ni pedir prórroga.",
+"r": "Desistimiento por acto motivado, notificación personal, solo reposición (art. 17)."
+},
+{
+"f": "Tras el desistimiento, vuelve a radicar completo.",
+"r": "Se tramita como nueva petición (art. 17)."
+},
+{
+"f": "Se pide un documento que está en el archivo de la CAR.",
+"r": "No se puede tener por incompleta (art. 16 parágrafo)."
+},
+{
+"f": "No se entiende qué pide.",
+"r": "Devolver para aclarar en 10 días; si no, archivar (art. 19)."
+},
+{
+"f": "Mal redactada pero comprensible.",
+"r": "No se devuelve (art. 19)."
+},
+{
+"f": "Reiterativa ya resuelta.",
+"r": "Remitirse a la respuesta anterior, salvo que subsane requisitos (art. 19)."
+},
+{
+"f": "Petición escrita ajena a la CAR.",
+"r": "Remitir en 5 días con copia al peticionario (art. 21)."
+},
+{
+"f": "Petición verbal ajena a la CAR.",
+"r": "Informar de inmediato (art. 21)."
+},
+{
+"f": "Petición remitida por otra entidad.",
+"r": "El término corre desde el día siguiente a la recepción en la CAR (art. 21)."
+},
+{
+"f": "Más de 10 peticiones análogas.",
+"r": "Respuesta única en diario y web + copias (art. 22)."
+}
+],
+"preguntas": [
+{
+"id": "d02-k01",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sabana Occidente. Un usuario pide una certificación de que su predio no tiene procesos sancionatorios abiertos, pero no indica cédula catastral, matrícula ni dirección; solo el nombre de la vereda, donde hay 300 predios.",
+"p": "¿Qué procede?",
+"o": [
+"Requerirlo en los 10 días siguientes para que la complete en máximo un mes.",
+"Archivar la petición por incompleta y comunicarle al usuario que puede volver a presentarla.",
+"Negar de fondo la certificación porque no es posible identificar el predio entre los de la vereda."
+],
+"x": [
+"Art. 17: si la petición está incompleta y la actuación puede continuar, se requiere al peticionario dentro de 10 días para que complete en máximo un mes.",
+"Atajo: no se archiva sin requerir; el archivo solo llega por desistimiento.",
+"Decide de fondo sin la información mínima, en lugar de pedirla."
+],
+"t": [
+null,
+"atajo",
+"extra"
+],
+"n": "Ley 1755 de 2015, art. 17",
+"r": "Incompleta: requiero en 10, completa en 1 mes.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d02-k02",
+"c": "Requeriste a un peticionario para que aportara un plano del predio. Lo aporta el día 20 del mes que tenía para hacerlo.",
+"p": "¿Desde cuándo corre el término para resolver?",
+"o": [
+"Desde el día siguiente a la fecha en que aportó el plano.",
+"Desde la fecha original de radicación, sin interrupción.",
+"Desde que el área técnica revise y acepte el plano."
+],
+"x": [
+"Art. 17: a partir del día siguiente en que el interesado aporta lo requerido se reactiva el término para resolver.",
+"Ignora que el requerimiento interrumpe el término.",
+"Atajo a favor de la entidad: el término no depende de la revisión interna."
+],
+"t": [
+null,
+"vieja",
+"silla"
+],
+"n": "Ley 1755 de 2015, art. 17",
+"r": "Aporta hoy, el reloj sigue mañana.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d02-k03",
+"c": "Un peticionario requerido para completar su solicitud escribe a los 25 días diciendo que el notario aún no le entrega un documento y pide más tiempo.",
+"p": "¿Qué procede?",
+"o": [
+"Concederle prórroga hasta por un término igual, pues la pidió a tiempo.",
+"Negarla, porque la ley no prevé prórrogas para completar peticiones.",
+"Decretar el desistimiento, porque no completó en el primer plazo."
+],
+"x": [
+"Art. 17: se entiende que desiste si no completa, salvo que antes de vencer el plazo pida prórroga, hasta por un término igual.",
+"La prórroga sí está prevista.",
+"Aún no ha vencido el plazo y pidió prórroga a tiempo."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 17",
+"r": "Prórroga: pedida a tiempo, por un término igual.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d02-k04",
+"c": "Un peticionario requerido para completar su solicitud no respondió en el mes. Tres días después de vencido, pide prórroga.",
+"p": "¿Qué procede?",
+"o": [
+"Decretar el desistimiento por acto motivado, porque la prórroga fue tardía.",
+"Conceder la prórroga, porque el usuario mostró interés y la demora no le es imputable.",
+"Responder de fondo con la información incompleta que reposa en el expediente."
+],
+"x": [
+"La prórroga debe pedirse antes de vencer el plazo (art. 17); vencido sin completar, procede el desistimiento por acto motivado.",
+"Silla equivocada: favorece al usuario fuera de la regla.",
+"Decide sin los elementos que la propia entidad pidió."
+],
+"t": [
+null,
+"silla",
+"extra"
+],
+"n": "Ley 1755 de 2015, art. 17",
+"r": "Prórroga tardía no salva.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d02-k05",
+"c": "Un compañero archiva una petición incompleta con un memorando interno que dice «archívese por desistimiento». No se le comunica nada al usuario.",
+"p": "¿Qué defecto tiene?",
+"o": [
+"Debió decretarse por acto motivado y notificarse personalmente.",
+"Ninguno: el desistimiento opera de pleno derecho y no requiere acto ni comunicación.",
+"Solo faltó publicar el memorando en la página web de la Corporación."
+],
+"x": [
+"Art. 17: vencidos los términos, la autoridad decreta el desistimiento y el archivo mediante acto motivado que se notifica personalmente.",
+"Razón legal falsa: requiere acto motivado y notificación personal.",
+"La publicación no sustituye la notificación personal."
+],
+"t": [
+null,
+"falsa",
+"nr"
+],
+"n": "Ley 1755 de 2015, art. 17",
+"r": "Desistimiento: acto motivado + notificación personal.",
+"b": 3,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d02-k06",
+"c": "Notificado el acto que decretó el desistimiento de su petición, el usuario presenta recurso de apelación ante el director general de la CAR.",
+"p": "¿Qué recurso procede contra ese acto?",
+"o": [
+"Solo el de reposición.",
+"Reposición y apelación ante el director general.",
+"Ninguno, porque el desistimiento no es una decisión de fondo."
+],
+"x": [
+"Art. 17: contra el acto de desistimiento únicamente procede el recurso de reposición.",
+"La ley limita el recurso a la reposición.",
+"Sí procede un recurso: la reposición."
+],
+"t": [
+null,
+"falsa",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 17",
+"r": "Desistimiento: solo reposición.",
+"b": 2,
+"f": "comprension",
+"k": "fun"
+},
+{
+"id": "d02-k07",
+"c": "Un mes después de que la CAR decretara el desistimiento de su petición, el usuario vuelve a radicarla, ahora con todos los documentos.",
+"p": "¿Qué procede?",
+"o": [
+"Tramitarla como nueva petición, porque ahora viene completa.",
+"Rechazarla por cosa decidida, porque el asunto ya fue resuelto por la CAR.",
+"Responder remitiéndose al acto de desistimiento, que ya está en firme."
+],
+"x": [
+"El desistimiento se decreta sin perjuicio de que la solicitud se vuelva a presentar con los requisitos completos (art. 17).",
+"El desistimiento no resolvió el fondo.",
+"No es una reiteración de algo ya resuelto de fondo."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 17",
+"r": "Desistió, pero puede volver completo.",
+"b": 3,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d02-k08",
+"c": "Para resolver una petición, el área pide al usuario copia de la resolución con la que la misma CAR le otorgó una concesión en 2019, que reposa en el expediente.",
+"p": "¿Es procedente el requerimiento?",
+"o": [
+"No: no se tiene por incompleta por lo que reposa en los archivos de la CAR.",
+"Sí, porque es carga del usuario aportar todos los soportes.",
+"Sí, siempre que se le dé el término de un mes para aportarla."
+],
+"x": [
+"Art. 16 parágrafo: la autoridad examina integralmente la petición y no la estima incompleta por documentos que estén en sus archivos, que no sean necesarios o que no exija el marco jurídico.",
+"Silla equivocada: traslada al usuario la carga de la entidad.",
+"El plazo no corrige un requerimiento improcedente."
+],
+"t": [
+null,
+"silla",
+"nr"
+],
+"n": "Ley 1755 de 2015, art. 16 parágrafo",
+"r": "Lo que está en mi archivo no se lo pido al usuario.",
+"b": 3,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d02-k09",
+"c": "Un jefe de área quiere exigir carta autenticada en notaría a todos los peticionarios de información sobre visitas técnicas, aunque ninguna norma lo pide.",
+"p": "¿Qué le respondes?",
+"o": [
+"Que no procede: no se exigen requisitos que no prevé el marco jurídico.",
+"Que es procedente porque mejora la seguridad del trámite y protege la información.",
+"Que es procedente si se adopta por circular interna y se publica en la página web."
+],
+"x": [
+"Art. 16 parágrafo: no se exige lo que no está en el marco jurídico vigente.",
+"La finalidad no habilita requisitos no previstos.",
+"La publicación no crea requisitos legales."
+],
+"t": [
+null,
+"extra",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 16 parágrafo",
+"r": "Requisito que no está en la ley, no se pide.",
+"b": 4,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d02-k10",
+"c": "Llega un escrito de dos páginas con frases sueltas sobre «el agua», «el vecino» y «la Corporación», sin que sea posible saber qué pide.",
+"p": "¿Qué procede?",
+"o": [
+"Devolverlo para que lo aclare en 10 días; si no, se archiva.",
+"Requerirlo para que lo complete en un mes, como petición incompleta.",
+"Responder con información general sobre concesiones de agua."
+],
+"x": [
+"Art. 19: solo cuando no se comprende la finalidad u objeto, la petición se devuelve para corregir o aclarar en 10 días; si no, se archiva.",
+"El problema no es que falte un documento, sino que no se entiende qué pide.",
+"Responder a ciegas no resuelve lo pedido."
+],
+"t": [
+null,
+"nr",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 19",
+"r": "Oscura: devuelvo, aclara en 10 o archivo.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d02-k11",
+"c": "Un compañero quiere devolver una petición porque está mal redactada y le falta la dirección del predio, aunque se entiende que pide una visita por un vertimiento en la vereda El Roble.",
+"p": "¿Qué procede?",
+"o": [
+"No devolverla: se entiende lo que pide, así que se tramita.",
+"Devolverla para que la corrija o aclare dentro de los 10 días siguientes.",
+"Rechazarla por inadecuada, porque no cumple el contenido mínimo de una petición."
+],
+"x": [
+"Art. 19: en ningún caso se devuelven peticiones inadecuadas o incompletas; se devuelven solo las que no se entienden.",
+"Aplica la regla de la petición oscura a una que sí se entiende.",
+"Razón falsa: la redacción deficiente no es causal de rechazo."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1755 de 2015, arts. 17 y 19",
+"r": "Si se entiende, no se devuelve.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d02-k12",
+"c": "Un escrito dirigido a la regional contiene solo insultos y amenazas contra una funcionaria, sin ninguna solicitud.",
+"p": "¿Qué procede?",
+"o": [
+"Rechazarlo por irrespetuoso.",
+"Responderlo de fondo en 15 días, porque toda actuación es petición.",
+"Devolverlo para que lo aclare en 10 días."
+],
+"x": [
+"Art. 19: toda petición debe ser respetuosa so pena de rechazo.",
+"Sin petición y sin respeto, procede el rechazo.",
+"No es oscura: es irrespetuosa."
+],
+"t": [
+null,
+"nr",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 19",
+"r": "Irrespetuosa: se rechaza.",
+"b": 2,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d02-k13",
+"c": "Un usuario radica por cuarta vez la misma pregunta sobre el caudal concesionado a su vecino, que ya fue respondida de fondo hace tres meses.",
+"p": "¿Qué puede hacer la CAR?",
+"o": [
+"Remitirse a la respuesta anterior.",
+"Rechazarla por irrespetuosa.",
+"Ignorarla, porque ya fue resuelta."
+],
+"x": [
+"Art. 19: ante peticiones reiterativas ya resueltas, la autoridad puede remitirse a las respuestas anteriores.",
+"Reiterar no es faltar al respeto.",
+"Ignorarla es inacción: debe remitirse a la respuesta anterior."
+],
+"t": [
+null,
+"falsa",
+"extra"
+],
+"n": "Ley 1755 de 2015, art. 19",
+"r": "Reiterativa: me remito a lo ya dicho.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d02-k14",
+"c": "Hace dos meses la CAR negó una certificación porque el usuario no acreditó la propiedad del predio. Hoy radica la misma solicitud con el certificado de tradición.",
+"p": "¿Puede la CAR remitirse a la respuesta anterior?",
+"o": [
+"No: la nueva petición subsana el requisito y debe resolverse.",
+"Sí, porque es una petición reiterativa sobre un asunto ya resuelto de fondo.",
+"Sí, salvo que el usuario interponga recurso contra la respuesta anterior."
+],
+"x": [
+"Art. 19: la remisión a respuestas anteriores no aplica a peticiones negadas por falta de requisitos que la nueva sí subsana.",
+"Ignora la excepción del art. 19.",
+"Confunde la petición nueva con un recurso."
+],
+"t": [
+null,
+"atajo",
+"nr"
+],
+"n": "Ley 1755 de 2015, art. 19",
+"r": "Si subsanó, se resuelve de nuevo.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d02-k15",
+"c": "Llega a la CAR una petición escrita para que se expida una licencia de construcción de una vivienda urbana en Facatativá.",
+"p": "¿Qué procede?",
+"o": [
+"Remitirla al municipio dentro de los 5 días, con copia al peticionario.",
+"Responder de fondo negando la licencia, porque la CAR no expide licencias de construcción.",
+"Devolverla al peticionario para que la radique en la oficina que corresponde."
+],
+"x": [
+"Art. 21: si no es competente, remite al competente dentro de 5 días (escrita) con copia al peticionario.",
+"Negar de fondo excede la competencia: la CAR no decide licencias urbanísticas.",
+"Atajo: la ley ordena remitir, no devolver."
+],
+"t": [
+null,
+"extra",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 21",
+"r": "No es mío: remito en 5, copia al usuario.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d02-k16",
+"c": "En la ventanilla, un usuario pide verbalmente que la CAR le arregle una vía terciaria de la vereda.",
+"p": "¿Qué debes hacer?",
+"o": [
+"Informarle de inmediato que la CAR no es competente y orientarlo.",
+"Radicar la petición verbal y remitirla al competente dentro de los 5 días siguientes.",
+"Recibirla y responderla de fondo dentro de los 15 días, como petición general."
+],
+"x": [
+"Art. 21: si la petición es verbal y la autoridad no es competente, informa de inmediato al interesado.",
+"El plazo de 5 días es para peticiones escritas.",
+"La CAR no tiene competencia sobre vías terciarias."
+],
+"t": [
+null,
+"atajo",
+"extra"
+],
+"n": "Ley 1755 de 2015, art. 21",
+"r": "Verbal ajena: aviso de inmediato.",
+"b": 3,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d02-k17",
+"c": "La Alcaldía de Zipaquirá remite a la CAR una queja por vertimientos que había recibido. El oficio remisorio llega a la CAR el 2 de diciembre; la queja se había radicado en la alcaldía el 20 de noviembre.",
+"p": "¿Desde cuándo corre el término para la CAR?",
+"o": [
+"Desde el día siguiente a la recepción en la CAR.",
+"Desde el 20 de noviembre, fecha de radicación en la alcaldía.",
+"Desde que el director regional asigne el caso."
+],
+"x": [
+"Art. 21: los términos se cuentan a partir del día siguiente a la recepción de la petición por la autoridad competente.",
+"El tiempo en la autoridad incompetente no se descuenta a la competente.",
+"El reparto interno no suspende el término."
+],
+"t": [
+null,
+"falsa",
+"silla"
+],
+"n": "Ley 1755 de 2015, art. 21",
+"r": "Para mí, el reloj arranca cuando me llega.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d02-k18",
+"c": "Una petición pide a la vez: (a) visita por un vertimiento a una quebrada y (b) arreglo del alumbrado público de la vereda.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Resolver lo que es de la CAR y remitir el resto en 5 días, informando al usuario.",
+"Remitir toda la petición a la alcaldía, porque una parte es municipal y no se debe dividir.",
+"Responder solo lo que es de la CAR y no pronunciarse sobre lo demás."
+],
+"x": [
+"Se resuelve lo propio y se aplica el art. 21 a lo ajeno: remisión e información al peticionario.",
+"Desatiende la parte que sí es de la CAR.",
+"Deja sin trámite una parte de la petición."
+],
+"t": [
+null,
+"ajena",
+"extra"
+],
+"n": "Ley 1755 de 2015, art. 21",
+"r": "Lo mío lo resuelvo, lo ajeno lo remito.",
+"b": 5,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d02-k19",
+"c": "Una petición escrita solicita que una entidad «decida quién es el dueño» de un nacimiento de agua entre dos fincas. Tras revisar, no hay funcionario o entidad administrativa competente para declarar la propiedad, que corresponde a los jueces.",
+"p": "¿Qué procede frente al peticionario?",
+"o": [
+"Comunicarle que no existe funcionario administrativo competente para lo que pide.",
+"Remitir la petición a la alcaldía para que decida.",
+"Archivar sin respuesta, porque ninguna autoridad administrativa puede atenderla."
+],
+"x": [
+"Art. 21: si no existe funcionario competente, así se le comunica al peticionario.",
+"Remite a quien tampoco es competente.",
+"Inacción: toda petición recibe respuesta."
+],
+"t": [
+null,
+"ajena",
+"extra"
+],
+"n": "Ley 1755 de 2015, art. 21",
+"r": "Nadie competente: se lo digo.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d02-k20",
+"c": "Treinta y cinco vecinos envían, cada uno, el mismo formato preguntando si la CAR otorgó permisos a una cantera cercana.",
+"p": "¿Qué puede hacer la CAR?",
+"o": [
+"Dar una respuesta única publicada en diario y página web, con copias a quien las pida.",
+"Responder solo al primero que radicó, porque las demás peticiones son copias.",
+"Exigir que los vecinos nombren un vocero para responder a uno solo."
+],
+"x": [
+"Art. 22: cuando más de 10 personas formulan peticiones análogas, la entidad puede dar una única respuesta publicada.",
+"Deja sin respuesta a los demás.",
+"Requisito no previsto en la ley."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 22",
+"r": "Más de 10 iguales: una respuesta publicada.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d02-k21",
+"c": "Ocho vecinos presentan peticiones idénticas sobre el mismo vertimiento.",
+"p": "¿Puede la CAR usar la respuesta única publicada del art. 22?",
+"o": [
+"No: exige más de 10 peticiones análogas; responde a cada una.",
+"Sí, porque son peticiones idénticas sobre el mismo vertimiento.",
+"Sí, si la publica también en la cartelera de la regional."
+],
+"x": [
+"El art. 22 aplica cuando más de 10 personas formulan peticiones análogas.",
+"Desconoce el umbral legal.",
+"La cartelera no cambia el umbral."
+],
+"t": [
+null,
+"atajo",
+"nr"
+],
+"n": "Ley 1755 de 2015, art. 22",
+"r": "Diez o menos: una por una.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d02-k22",
+"c": "La Personería de Ubaté se presenta con una petición que una funcionaria del SAC se negó a recibir la semana anterior. La personera la recibió en sustitución.",
+"p": "¿Qué debe hacer la CAR?",
+"o": [
+"Tramitar la petición y corregir la negativa a recibirla.",
+"Rechazarla porque debió radicarse directamente en la CAR.",
+"Pedir a la personera que sea el usuario quien la radique."
+],
+"x": [
+"Art. 23: el Ministerio Público presta asistencia y puede recibir, en sustitución de la autoridad, peticiones que esta se negó a recibir.",
+"Desconoce la facultad del Ministerio Público.",
+"Vuelve a negar el trámite."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 23",
+"r": "Lo que trae la Personería, se tramita.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d02-k23",
+"c": "Un usuario solicitó un permiso, pero no ha pagado la liquidación del servicio de evaluación, gestión necesaria para que la CAR decida.",
+"p": "¿Qué procede?",
+"o": [
+"Requerirlo para que haga la gestión a su cargo, so pena de desistimiento.",
+"Negar el permiso de fondo por falta de pago del servicio de evaluación.",
+"Adelantar la evaluación técnica y cobrarle el servicio después de decidir."
+],
+"x": [
+"Art. 17: también se requiere cuando el peticionario debe realizar una gestión de trámite a su cargo necesaria para decidir.",
+"Decisión de fondo prematura.",
+"Altera el procedimiento de cobro."
+],
+"t": [
+null,
+"extra",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 17",
+"r": "Gestión a cargo del usuario: se requiere.",
+"b": 4,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d02-k24",
+"c": "Un compañero devuelve peticiones porque «no citan el artículo 23 de la Constitución ni la Ley 1755».",
+"p": "¿Qué tan acertado está?",
+"o": [
+"No lo está: no es requisito invocar el derecho de petición ni citar normas.",
+"Lo está, porque la petición debe tener fundamentos de derecho.",
+"Lo está si el peticionario es abogado, porque se le exige técnica jurídica."
+],
+"x": [
+"Art. 13: el derecho se ejerce sin necesidad de invocarlo; y art. 19: no se devuelven peticiones inadecuadas.",
+"Exige un requisito no previsto.",
+"La profesión del peticionario no cambia la regla."
+],
+"t": [
+null,
+"falsa",
+"falsa"
+],
+"n": "Ley 1755 de 2015, arts. 13 y 19",
+"r": "No hay que citar normas para pedir.",
+"b": 2,
+"f": "comprension",
+"k": "fun"
+},
+{
+"id": "d02-k25",
+"c": "Un peticionario requerido para completar su solicitud entrega el documento faltante el día 30 del mes que tenía.",
+"p": "¿Puede decretarse el desistimiento?",
+"o": [
+"No, porque completó dentro del mes que tenía.",
+"Sí, porque lo entregó el último día.",
+"Sí, si el área técnica no alcanza a revisarlo."
+],
+"x": [
+"Art. 17: tiene hasta un mes para completar; si lo hace dentro de ese término, no hay desistimiento.",
+"El último día sigue siendo dentro del término.",
+"La capacidad interna no altera el término del usuario."
+],
+"t": [
+null,
+"atajo",
+"silla"
+],
+"n": "Ley 1755 de 2015, art. 17",
+"r": "Dentro del mes, no hay desistimiento.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d02-k26",
+"c": "Revisas una petición radicada hace 4 días: el usuario pide copia de un acto, pero escribió mal su número; por la fecha y el nombre del titular el acto es identificable sin duda.",
+"p": "¿Qué es lo más adecuado?",
+"o": [
+"Tramitarla con el acto identificado, sin requerimiento.",
+"Requerirlo para que corrija el número en un mes.",
+"Devolverla por oscura para que el usuario aclare cuál acto pide."
+],
+"x": [
+"La autoridad examina integralmente la petición (art. 16 parágrafo) y no la tiene por incompleta si puede resolverla con lo que tiene.",
+"Requerimiento innecesario que dilata el trámite.",
+"No es oscura: se entiende qué pide."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1755 de 2015, arts. 16 y 19",
+"r": "Si puedo resolver, no requiero.",
+"b": 4,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d02-k27",
+"c": "Llega a la regional una petición escrita para que se otorgue licencia ambiental a un proyecto cuyo licenciamiento corresponde a la ANLA.",
+"p": "¿Qué procede?",
+"o": [
+"Remitirla a la ANLA dentro de los 5 días, con copia al peticionario.",
+"Tramitar la licencia, porque el proyecto está en jurisdicción de la CAR.",
+"Devolverla al usuario para que la radique directamente en la ANLA."
+],
+"x": [
+"Art. 21: sin competencia, remisión en 5 días al competente con copia al peticionario.",
+"La jurisdicción territorial no da competencia sobre lo que la ley asigna a la ANLA.",
+"La ley ordena remitir, no devolver."
+],
+"t": [
+null,
+"extra",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 21",
+"r": "Competencia ANLA: remito.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d02-c01",
+"c": "Debes comunicar un requerimiento a un usuario de 78 años, sin correo electrónico, que radicó su petición en ventanilla y dejó un número de celular y su dirección rural.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Comunicárselo por un medio que pueda recibir, en lenguaje claro y con registro.",
+"Enviar el requerimiento al correo genérico de la junta de acción comunal de la vereda y darlo por cumplido.",
+"Esperar a que el usuario vuelva a la ventanilla a preguntar por su trámite."
+],
+"x": [
+"Orientación al usuario y comunicación efectiva: el requerimiento solo sirve si el usuario lo recibe y lo entiende.",
+"Atajo que deja al usuario sin saber qué hacer.",
+"Inacción."
+],
+"t": [
+null,
+"atajo",
+"extra"
+],
+"n": "Decreto 1083 de 2015 (comunicación efectiva); Ley 1755, art. 17",
+"r": "Requerimiento que no llega no sirve.",
+"b": 5,
+"f": "mejor",
+"k": "comp"
+},
+{
+"id": "d02-c02",
+"c": "Tu jefe te pide decretar el desistimiento de varias peticiones cuyo plazo de un mes para completar aún no vence, «para mejorar el indicador de cierre del trimestre».",
+"p": "¿Qué haces?",
+"o": [
+"Explicas que solo procede vencido el plazo y propones otra salida.",
+"Decretas el desistimiento, porque es una orden del jefe inmediato y él responde.",
+"Decretas solo el de las peticiones más antiguas, que están más cerca de vencer."
+],
+"x": [
+"Cumplimiento de la norma y del procedimiento; escalas con una alternativa (gestión de procedimientos).",
+"Una orden no habilita contrariar la ley (arts. 6 y 121 de la Constitución).",
+"Sigue siendo ilegal para las demás."
+],
+"t": [
+null,
+"extra",
+"atajo"
+],
+"n": "Ley 1755, art. 17; Constitución, arts. 6 y 121",
+"r": "La orden no vuelve legal lo ilegal.",
+"b": 5,
+"f": "mejor",
+"k": "comp"
+},
+{
+"id": "d02-k28",
+"c": "Un peticionario requerido el 1 de diciembre aporta los documentos el 10 de diciembre. Tu compañero dice que, como el término estuvo suspendido, la CAR ya no tiene plazo.",
+"p": "¿Qué tan acertado está?",
+"o": [
+"No lo está: el término para resolver se reactiva desde el día siguiente al aporte.",
+"Lo está, porque el requerimiento extingue el término.",
+"Lo está mientras el área técnica no confirme que los documentos están completos."
+],
+"x": [
+"Art. 17: aportado lo requerido, el término se reactiva desde el día siguiente.",
+"Razón legal falsa.",
+"Hace depender el término de la revisión interna."
+],
+"t": [
+null,
+"falsa",
+"silla"
+],
+"n": "Ley 1755 de 2015, art. 17",
+"r": "Requerir pausa el reloj; aportar lo reanuda.",
+"b": 2,
+"f": "comprension",
+"k": "fun"
+},
+{
+"id": "d02-k29",
+"c": "En tres semanas llegaron 12 peticiones análogas de distintos usuarios sobre el mismo proyecto. La regional decide dar una respuesta única.",
+"p": "¿Qué debe hacer para que la respuesta única sea válida?",
+"o": [
+"Publicarla en diario de amplia circulación y en la web, con copias a quien las pida.",
+"Enviarla solo al primero que radicó y archivar las demás como copias.",
+"Fijarla en la cartelera de la regional durante 5 días hábiles."
+],
+"x": [
+"Art. 22: respuesta única publicada en diario de amplia circulación y página web, más copias para quien las pida.",
+"No informa a los demás peticionarios.",
+"La cartelera no es el medio que exige la norma."
+],
+"t": [
+null,
+"atajo",
+"nr"
+],
+"n": "Ley 1755 de 2015, art. 22",
+"r": "Respuesta única: diario + web + copias.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+}
+],
+"verificado": true
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Descargas · Estudio CAR CNSC</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:720px;margin:0 auto;padding:24px 18px 60px;color:#14213d;background:#f4f8ff;line-height:1.5}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.1rem;margin-top:1.6em}
+a.card{display:block;background:#fff;border:2px solid #14213d;border-radius:14px;padding:14px 16px;margin:10px 0;color:inherit;text-decoration:none;box-shadow:3px 3px 0 #14213d}
+a.card b{display:block;font-size:1.02rem}a.card span{font-size:.9rem;color:#4a5670}
+.btn{display:inline-block;background:#ffd23f;border:2px solid #14213d;border-radius:12px;padding:10px 16px;font-weight:700;color:#14213d;text-decoration:none;box-shadow:3px 3px 0 #14213d}
+small{color:#4a5670}
+</style></head><body>
+<a class="btn" href="../">▶ Abrir la app</a>
+<h1>Descargas y archivos del proyecto</h1>
+<p>Estudio CAR · CNSC · OPEC 250015 y 250013 · versión 1.6 (2 dic 2026)</p>
+
+<h2>Para estudiar</h2>
+<a class="card" href="../"><b>App instalable (recomendada)</b><span>Ábrala en Chrome del celular → menú ⋮ → «Instalar app». Funciona sin internet; los pódcast se guardan desde Leer → Audios.</span></a>
+<a class="card" href="estudio-car-un-solo-archivo.html" download><b>Respaldo en un solo archivo · 1,6 MB</b><span>La app completa sin los pódcast. Descárguela y ábrala con Chrome, sin internet y sin instalar nada.</span></a>
+
+<h2>Pódcast (audio Opus)</h2>
+<a class="card" href="../audio/p01.ogg" download><b>1. Trampas de la prueba situacional CAR</b><span>2,6 MB · 14 min</span></a>
+<a class="card" href="../audio/p02.ogg" download><b>2. Cómo evitar las trampas del examen CNSC</b><span>3,5 MB · 19 min</span></a>
+<a class="card" href="../audio/p03.ogg" download><b>3. Trampas procesales de la prueba situacional CAR</b><span>4,6 MB · 25 min</span></a>
+<a class="card" href="../audio/p04.ogg" download><b>4. Trampas procedimentales en el derecho ambiental</b><span>4,8 MB · 26 min</span></a>
+<a class="card" href="../audio/p05.ogg" download><b>5. Cinco trampas del proceso sancionatorio ambiental</b><span>4,4 MB · 24 min</span></a>
+<a class="card" href="../audio/p06.ogg" download><b>6. El nuevo régimen sancionatorio ambiental colombiano</b><span>4,7 MB · 25 min</span></a>
+
+<h2>Documentación</h2>
+<a class="card" href="LEEME.md"><b>LEEME de la app</b><span>Contenido, fuentes verificadas, normas pendientes de verificar y formato para importar preguntas.</span></a>
+<a class="card" href="guia-skill-app-estudio-concursos.md" download><b>Guía para hacer una app como esta</b><span>Método y receta técnica para compartir; también sirve como skill de Claude.</span></a>
+
+<h2>Código fuente</h2>
+<a class="card" href="https://github.com/IngeoGeek/estudio-car-cnsc/tree/main/fuente"><b>Carpeta «fuente» en GitHub</b><span>Contenido en Python (módulos, casos, fichas, ensayos), plantilla de la app y build.py.</span></a>
+<p><small>Para reconstruir: copie <code>audio/*.ogg</code> a <code>fuente/dist_pod/</code> y ejecute <code>python3 build.py</code> dentro de <code>fuente/</code>; el resultado queda en <code>fuente/dist/</code>.</small></p>
+</body></html>

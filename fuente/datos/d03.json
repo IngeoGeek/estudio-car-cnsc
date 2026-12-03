@@ -1,0 +1,854 @@
+{
+"dia": 3,
+"titulo": "Petición III: reserva, insistencia, información pública y datos personales",
+"bloque": "A",
+"modulo": {
+"objetivo": "Decidir qué se entrega, qué se reserva y cómo se niega: reserva legal e insistencia (Ley 1755 de 2015, arts. 24-27), acceso a información pública (Ley 1712 de 2014) y datos personales (Ley 1581 de 2012).",
+"bloques": [
+{
+"t": "Lo reservado por ley (Ley 1755, art. 24)",
+"p": [
+"Solo tienen reserva los documentos que la Constitución o la ley señalan: defensa y seguridad nacional, instrucciones diplomáticas, **privacidad e intimidad** (hojas de vida, historia laboral, expedientes pensionales, historia clínica), crédito público, información financiera y comercial (Ley 1266), **secreto comercial o industrial**, secreto profesional y datos genéticos.",
+"Los de intimidad, financieros, secretos comerciales e industriales y secreto profesional (num. 3, 5, 6 y 7) solo los pide el **titular**, su apoderado o quien tenga facultad expresa.",
+"Todo lo demás en poder de la CAR es público (Ley 1712, art. 2)."
+],
+"r": "Reserva solo con norma; lo íntimo, solo al titular."
+},
+{
+"t": "Negar bien e insistir (arts. 25-27)",
+"p": [
+"La negativa por reserva es **motivada**, cita con precisión la norma que impide la entrega y se **notifica**.",
+"Contra ella **no procede recurso**; la vía es la **insistencia**: por escrito y sustentada, en la diligencia de notificación o dentro de los **10 días** siguientes.",
+"Decide en única instancia el **tribunal o el juez administrativo**, dentro de los 10 días siguientes; la autoridad le envía la documentación.",
+"La reserva **no se extiende** a las demás piezas del expediente y **no es oponible** a autoridades judiciales, legislativas ni administrativas competentes que la pidan para sus funciones; ellas deben mantenerla."
+],
+"r": "Niego con norma, notifico; el ciudadano insiste ante el juez."
+},
+{
+"t": "Acceso a información pública (Ley 1712)",
+"p": [
+"**Máxima publicidad**: toda información de un sujeto obligado es pública; solo se limita por norma constitucional o legal (arts. 2-4).",
+"**Clasificada** = protege derechos de personas (intimidad del particular, vida, salud, secretos comerciales); **reservada** = protege intereses públicos y exige norma expresa (arts. 6, 18 y 19).",
+"Si solo una parte está protegida, se entrega una **versión pública** (art. 21).",
+"No se rechaza por fundamentación inadecuada o incompleta (art. 25); se responde en el término del art. 14 del CPACA (art. 26); gratuidad: solo costo de reproducción y envío (art. 3).",
+"Si pedir la información pone en riesgo al solicitante, puede usar ante el Ministerio Público la solicitud con **identificación reservada** (art. 4, parágrafo)."
+],
+"r": "Pública por regla; se tacha lo protegido, no se niega todo."
+},
+{
+"t": "Datos personales (Ley 1581)",
+"p": [
+"Dato personal: información vinculada a una persona natural determinada o determinable (art. 3).",
+"**Datos sensibles** (origen étnico, política, religión, sindicatos, salud, vida sexual, biométricos): tratamiento prohibido salvo excepciones como la autorización explícita (arts. 5-6).",
+"Regla: **autorización previa e informada** del titular (art. 9). Sin autorización: entidad pública en ejercicio de sus funciones legales u orden judicial, datos públicos, urgencia médica, fines históricos o estadísticos, registro civil (art. 10).",
+"Se suministran a titulares y causahabientes, a entidades públicas en ejercicio de funciones y a terceros autorizados por el titular o la ley (art. 13).",
+"**Consulta**: 10 días hábiles, más 5 avisando. **Reclamo**: 15 días hábiles, más 8 avisando (arts. 14-15)."
+],
+"r": "Consulta 10+5; reclamo 15+8; sin autorización, solo la ley."
+}
+]
+},
+"fichas": [
+{
+"f": "Un abogado pide la historia laboral de un ingeniero de la CAR, sin autorización.",
+"r": "Negar en forma motivada y notificar: es reservada y solo la pide el titular (Ley 1755, arts. 24 num. 3, parágrafo, y 25)."
+},
+{
+"f": "El mismo ingeniero pide copia de su propia historia laboral.",
+"r": "Entregarla en 10 días: el titular sí accede (Ley 1755, arts. 14 y 24)."
+},
+{
+"f": "Notificado el rechazo por reserva, el usuario quiere controvertirlo.",
+"r": "Insistencia escrita y sustentada, en la notificación o dentro de 10 días; no hay recurso (Ley 1755, arts. 25-26)."
+},
+{
+"f": "¿Quién decide la insistencia?",
+"r": "El tribunal o juez administrativo, en única instancia, en 10 días (Ley 1755, art. 26)."
+},
+{
+"f": "Un expediente de emisiones tiene un anexo con secreto industrial; un vecino pide copia.",
+"r": "Entregar el resto y reservar solo el anexo; versión pública (Ley 1755, art. 25; Ley 1712, art. 21)."
+},
+{
+"f": "La Fiscalía pide ese anexo reservado para una investigación.",
+"r": "Entregarlo: la reserva no le es oponible; la Fiscalía la mantiene (Ley 1755, art. 27)."
+},
+{
+"f": "Un ciudadano pide informes de seguimiento sin decir para qué.",
+"r": "Se tramita: no se rechaza por fundamentación inadecuada o incompleta (Ley 1712, art. 25)."
+},
+{
+"f": "Piden 400 folios de copias.",
+"r": "Solo se cobra la reproducción y el envío; electrónico si lo acepta (Ley 1712, arts. 3 y 26)."
+},
+{
+"f": "Una alcaldía pide datos de usuarios para cumplir sus funciones legales.",
+"r": "Sin autorización de los titulares, por ser entidad pública en ejercicio de funciones (Ley 1581, arts. 10 y 13)."
+},
+{
+"f": "Una empresa privada pide esos mismos datos para vender productos.",
+"r": "Negarlos: requiere autorización del titular o de la ley (Ley 1581, arts. 9 y 13)."
+},
+{
+"f": "Un usuario pregunta qué datos suyos tiene la CAR.",
+"r": "Consulta: 10 días hábiles, más 5 informando el motivo (Ley 1581, art. 14)."
+},
+{
+"f": "Un usuario pide corregir su teléfono en la base de PQRS.",
+"r": "Reclamo: 15 días hábiles, más 8 informando el motivo (Ley 1581, art. 15)."
+}
+],
+"preguntas": [
+{
+"id": "d03-k01",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sabana Centro. Un abogado de Zipaquirá pide copia de la hoja de vida y de la historia laboral del ingeniero que firmó un concepto técnico desfavorable para su cliente, una curtiembre con 18 empleados. No trae autorización del ingeniero.",
+"p": "¿Qué procede frente a esa solicitud?",
+"o": [
+"Negarla en forma motivada, citando la reserva legal que la protege, y notificar la decisión al abogado.",
+"Entregar ambas, porque toda la información de un servidor público es pública por su condición de tal.",
+"Remitir la petición al ingeniero para que él decida si entrega o no sus documentos personales al abogado."
+],
+"x": [
+"Ley 1755, art. 24 num. 3: hojas de vida e historia laboral tienen reserva; por el parágrafo, solo las pide el titular, su apoderado o un autorizado. La negativa se motiva, cita la norma y se notifica (art. 25).",
+"Razón falsa: la condición de servidor limita su intimidad (Ley 1712, art. 18), pero no levanta la reserva legal de la hoja de vida y la historia laboral.",
+"Competencia ajena: decidir la petición es deber de la CAR, no del servidor afectado."
+],
+"t": [
+null,
+"falsa",
+"ajena"
+],
+"n": "Ley 1755 de 2015, arts. 24 num. 3 y parágrafo, y 25",
+"r": "Hoja de vida e historia laboral: solo el titular.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d03-k02",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sabana Centro. Ahora es el mismo ingeniero quien, por correo institucional desde Zipaquirá, pide copia de su propia historia laboral para un trámite pensional. Adjunta su cédula escaneada.",
+"p": "¿Qué procede?",
+"o": [
+"Entregarla en el término de los documentos: el titular sí accede a su información reservada.",
+"Negarla, porque la historia laboral tiene reserva legal frente a cualquier persona que la solicite.",
+"Exigirle que la pida por medio de un abogado apoderado."
+],
+"x": [
+"Ley 1755, art. 24, parágrafo: la información de los num. 3, 5, 6 y 7 puede pedirla el titular. Es petición de documentos: 10 días (art. 14 num. 1).",
+"Atajo: la reserva protege al titular frente a terceros; no se le opone a él mismo.",
+"Razón falsa: el parágrafo permite pedirla al titular directamente; el apoderado es una opción, no un requisito."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1755 de 2015, arts. 14 num. 1 y 24, parágrafo",
+"r": "La reserva cuida al titular; no se usa contra él.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d03-k03",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Tequendama. El 1 de diciembre notificaste en persona, en La Mesa, el rechazo motivado de una solicitud de copia de un documento con reserva legal. El peticionario, un veedor que llegó en bus desde Anapoima, se declara inconforme.",
+"p": "¿Qué le informas sobre cómo controvertir la decisión?",
+"o": [
+"Puede insistir por escrito y sustentado en la misma notificación o dentro de los 10 días siguientes.",
+"Puede acudir ante la Procuraduría Provincial dentro del mes siguiente para que ordene la entrega.",
+"Puede insistir en cualquier tiempo, porque el derecho de acceso a la información no tiene caducidad."
+],
+"x": [
+"Ley 1755, art. 26, parágrafo: la insistencia se interpone por escrito y sustentada en la diligencia de notificación o dentro de los 10 días siguientes.",
+"Competencia ajena: la ley no asigna a la Procuraduría la decisión sobre la reserva; decide el juez administrativo.",
+"Razón falsa: la insistencia tiene un plazo legal de 10 días."
+],
+"t": [
+null,
+"ajena",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 26, parágrafo",
+"r": "Insiste en la notificación o en 10 días.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d03-k04",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Ubaté. Un usuario de Cucunubá insistió a tiempo frente a la negativa de la CAR a entregarle un documento por reserva legal. Tu jefe, que lleva dos semanas en la regional, pregunta quién debe resolver esa insistencia.",
+"p": "¿Qué le respondes?",
+"o": [
+"El tribunal o el juez administrativo, en única instancia, con la documentación que envíe la CAR.",
+"El director general de la CAR, como superior jerárquico del funcionario que negó la información pedida.",
+"La Procuraduría General de la Nación, como garante del derecho de acceso a la información pública."
+],
+"x": [
+"Ley 1755, art. 26: decide el tribunal administrativo o el juez administrativo, según la autoridad, en única instancia; el funcionario envía la documentación.",
+"Razón falsa: la insistencia no es una apelación ante el superior; contra la negativa no hay recurso (art. 25).",
+"Competencia ajena: la ley atribuye la decisión a la jurisdicción contencioso administrativa."
+],
+"t": [
+null,
+"falsa",
+"ajena"
+],
+"n": "Ley 1755 de 2015, arts. 25 y 26",
+"r": "La insistencia la decide un juez, no el jefe.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d03-k05",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Gualivá. Un usuario de Villeta que insistió frente a una negativa por reserva llama al SAC: quiere saber en cuánto tiempo le resolverán. La CAR ya envió la documentación al despacho judicial. El usuario dice que tiene una audiencia en febrero.",
+"p": "¿Qué le informas?",
+"o": [
+"Que el juez decide en 10 días, término que se interrumpe si pide copias o información.",
+"Que el juez decide en 30 días, como una consulta.",
+"Que no hay término legal: el despacho decide según el turno que tenga en su agenda de procesos."
+],
+"x": [
+"Ley 1755, art. 26: el tribunal o juez decide dentro de los 10 días siguientes; el término se interrumpe cuando solicita copias o información, hasta recibirlas.",
+"Atajo: traslada el término de las consultas a una figura que tiene plazo propio.",
+"Razón falsa: la ley fija un término de 10 días."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1755 de 2015, art. 26",
+"r": "Juez de la insistencia: 10 días.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d03-k06",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Rionegro. Revisas una respuesta proyectada por un contratista del SAC en Pacho. Dice solo: «No es posible entregar lo solicitado por tratarse de información reservada». El contratista lleva tres meses en la regional.",
+"p": "¿Qué observación haces antes de que se firme?",
+"o": [
+"Que la negativa debe ser motivada, citar con precisión la norma que impide la entrega y notificarse.",
+"Ninguna: en la CAR la reserva se presume y basta con advertirla para negar la solicitud del usuario.",
+"Que basta agregar una invitación al usuario a una cita en la que se le explique verbalmente la reserva."
+],
+"x": [
+"Ley 1755, art. 25: toda decisión que rechace por reserva será motivada, indicará en forma precisa las disposiciones legales que la sustentan y se notificará.",
+"Razón falsa: lo que se presume es la publicidad (Ley 1712, art. 2), no la reserva.",
+"Atajo: una cita no suple la motivación escrita ni la notificación."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 25; Ley 1712 de 2014, art. 2",
+"r": "Negar sin norma es negar mal.",
+"b": 4,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d03-k07",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Soacha. Un vecino pide copia del expediente del permiso de emisiones de una planta de asfalto. Entre 30 documentos hay un anexo que la empresa entregó con su fórmula de producción, protegida como secreto industrial. El resto son conceptos, actas y resoluciones.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Entregar el expediente y negar en forma motivada solo el anexo protegido por secreto industrial.",
+"Negar el expediente completo, porque contiene un documento amparado por secreto industrial.",
+"Entregar todo el expediente, porque la información ambiental es pública sin excepción alguna."
+],
+"x": [
+"Ley 1755, art. 25: la reserva no se extiende a otras piezas del expediente que no estén cubiertas. Ley 1712, art. 21: si solo una parte está protegida, se entrega versión pública.",
+"Atajo: extiende la reserva de un anexo a todo el expediente.",
+"Razón falsa: el secreto comercial o industrial está protegido por la ley (Ley 1755, art. 24 num. 6)."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1755 de 2015, arts. 24 num. 6 y 25; Ley 1712 de 2014, art. 21",
+"r": "Se tacha la pieza, no el expediente.",
+"b": 5,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d03-k08",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Soacha. En el mismo expediente de la planta de asfalto, la Fiscalía pide, por oficio firmado por un fiscal, copia completa, incluido el anexo con la fórmula, para una investigación penal por contaminación. El oficio llegó por correo certificado.",
+"p": "¿Qué procede con el anexo reservado?",
+"o": [
+"Entregarlo: la reserva no es oponible a las autoridades judiciales, que deben mantenerla.",
+"Entregarle la misma versión pública que al vecino, sin el anexo amparado por la reserva legal.",
+"Pedir antes la autorización de la empresa titular del secreto."
+],
+"x": [
+"Ley 1755, art. 27: el carácter reservado no es oponible a las autoridades judiciales, legislativas ni a las administrativas competentes que lo pidan para sus funciones; ellas aseguran la reserva.",
+"Atajo: aplica a una autoridad judicial la regla pensada para particulares.",
+"Silla equivocada: protege el interés de la empresa sobre el deber legal de la CAR frente a la justicia."
+],
+"t": [
+null,
+"atajo",
+"silla"
+],
+"n": "Ley 1755 de 2015, art. 27",
+"r": "Al juez y al fiscal, la reserva no se les opone.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d03-k09",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Soacha. Ahora es una periodista de un medio regional quien pide, para un reportaje sobre contaminación del aire, el mismo anexo con la fórmula de la planta de asfalto. Ya publicó dos notas sobre la empresa.",
+"p": "¿Qué procede con ese anexo?",
+"o": [
+"Negarlo en forma motivada, con la norma que lo protege; ella puede insistir ante el juez.",
+"Entregarlo con prioridad, porque las peticiones de periodistas tienen trámite preferencial.",
+"Remitirla a la empresa para que esta decida si le entrega o no su fórmula de producción."
+],
+"x": [
+"Ley 1755, arts. 24 num. 6, 25 y 26: el secreto industrial es reservado frente a terceros; se niega motivadamente y procede la insistencia.",
+"Razón falsa: el trámite preferencial de los periodistas (art. 20) acelera la respuesta; no levanta la reserva.",
+"Competencia ajena: la CAR, que tiene el documento, decide la petición."
+],
+"t": [
+null,
+"falsa",
+"ajena"
+],
+"n": "Ley 1755 de 2015, arts. 20, 24 num. 6, 25 y 26",
+"r": "Prioridad no es acceso: la reserva sigue.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d03-k10",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Alto Magdalena. Una estudiante de Girardot pide, «en ejercicio de la Ley 1712 de 2014», copia de la resolución que otorgó una concesión de aguas a un club de la zona. Dice que es para su tesis de maestría.",
+"p": "¿Qué término tiene la CAR para responder?",
+"o": [
+"10 días, porque la Ley 1712 remite al término del CPACA para documentos e información.",
+"15 días, porque la Ley 1712 tiene su propio régimen, distinto del derecho de petición.",
+"30 días, porque la resolución debe buscarse primero en el archivo de la sede central."
+],
+"x": [
+"Ley 1712, art. 26: la respuesta se da en el término del art. 14 de la Ley 1437; para documentos e información es de 10 días (Ley 1755, art. 14 num. 1).",
+"Razón falsa: la Ley 1712 no crea un término distinto; remite al CPACA.",
+"Atajo: la búsqueda interna no convierte la solicitud en consulta ni amplía el término."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1712 de 2014, art. 26; Ley 1755 de 2015, art. 14 num. 1",
+"r": "Ley 1712 o petición: documentos en 10.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d03-k11",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Almeidas y Guatavita. Un ciudadano de Chocontá pide copia de los informes de seguimiento al plan de saneamiento de un municipio. No explica para qué los quiere. Tu compañero propone no tramitarlo hasta que acredite su interés en el asunto.",
+"p": "¿Qué es lo correcto?",
+"o": [
+"Tramitarla y responder: la solicitud no se rechaza por fundamentación inadecuada o incompleta.",
+"Rechazarla hasta que el ciudadano acredite un interés legítimo y directo en el asunto pedido.",
+"Devolverla para que la aclare en 10 días, porque no se entiende con qué finalidad la presenta."
+],
+"x": [
+"Ley 1712, art. 25, parágrafo: en ningún caso la petición se rechaza por fundamentación inadecuada o incompleta. La información pública es de todos (art. 2).",
+"Razón falsa: la ley no exige acreditar interés para acceder a información pública.",
+"Atajo: la petición se entiende; la devolución es solo para peticiones oscuras (Ley 1755, art. 19)."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1712 de 2014, arts. 2 y 25, parágrafo",
+"r": "No se pregunta para qué: se entrega.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d03-k12",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Magdalena Centro. Un usuario de San Juan de Rioseco pide copia de 400 folios del expediente de un aprovechamiento forestal. La fotocopiadora de la sede está dañada desde el lunes. El usuario tiene correo electrónico.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Ofrecer copia electrónica gratuita y, si prefiere papel, cobrar solo la reproducción.",
+"Cobrarle una tarifa por la búsqueda y revisión de los folios, además del costo de las copias.",
+"Negar la solicitud por el volumen de folios."
+],
+"x": [
+"Ley 1712, art. 3 (gratuidad) y art. 26: el acceso es gratuito y solo puede cobrarse el costo de reproducción y envío; se prefiere la respuesta electrónica si el solicitante la acepta.",
+"Razón falsa: la ley no permite cobrar por búsqueda o revisión.",
+"Atajo: el volumen no es causal de rechazo; deja al usuario sin la copia que pidió."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1712 de 2014, arts. 3 y 26",
+"r": "Gratis; si es papel, solo la copia.",
+"b": 4,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d03-k13",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Bajo Magdalena. Un líder ambiental de Guaduas quiere pedir información sobre los permisos de una mina en su vereda, pero teme represalias si su nombre aparece. Llegó a la sede con su hija de seis años.",
+"p": "¿Qué orientación le das?",
+"o": [
+"Que puede pedir ante el Ministerio Público la solicitud con identificación reservada.",
+"Que radique la solicitud con un nombre ficticio, que el SAC aceptará para proteger su identidad.",
+"Que pida la información directamente a la empresa minera."
+],
+"x": [
+"Ley 1712, art. 4, parágrafo: si la solicitud pone en riesgo su integridad o la de su familia, puede solicitar ante el Ministerio Público el procedimiento especial con identificación reservada.",
+"Atajo: un nombre falso no es el mecanismo legal y deja la solicitud sin respaldo.",
+"Silla equivocada: lo traslada al regulado, cuando la información está en poder de la CAR."
+],
+"t": [
+null,
+"atajo",
+"silla"
+],
+"n": "Ley 1712 de 2014, art. 4, parágrafo",
+"r": "Riesgo para quien pide: identidad reservada vía Ministerio Público.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d03-k14",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Ubaté. La Alcaldía de Fúquene pide por oficio, en ejercicio de sus funciones legales, el nombre y teléfono de los usuarios con concesión de aguas en dos veredas. La CAR los tiene en su base de datos de trámites.",
+"p": "¿Qué procede?",
+"o": [
+"Suministrarlos sin autorización de los titulares: los pide una entidad pública en sus funciones.",
+"Exigir antes la autorización escrita de cada usuario, porque son datos personales que la CAR administra.",
+"Remitir la solicitud a la Superintendencia de Industria y Comercio para que ella autorice la entrega."
+],
+"x": [
+"Ley 1581, art. 10 lit. a) y art. 13 lit. b): no se requiere autorización cuando la información la pide una entidad pública en ejercicio de sus funciones legales; quien la recibe debe cumplir la ley.",
+"Razón falsa: la ley exceptúa este caso de la autorización.",
+"Competencia ajena: la SIC no autoriza entregas caso por caso; decide la CAR."
+],
+"t": [
+null,
+"falsa",
+"ajena"
+],
+"n": "Ley 1581 de 2012, arts. 10 lit. a) y 13",
+"r": "Entidad pública en funciones: sin autorización.",
+"b": 3,
+"f": "quien",
+"k": "fun"
+},
+{
+"id": "d03-k15",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Ubaté. Una empresa que vende bombas de agua en Ubaté pide a la CAR el nombre y teléfono de los mismos usuarios con concesión, «para ofrecerles equipos más eficientes y ahorrar agua». Ofrece donar dos bombas a la sede.",
+"p": "¿Qué procede?",
+"o": [
+"Negarlos: a un tercero privado solo se le suministran con autorización del titular o de la ley.",
+"Entregarlos, porque están en un registro de la CAR y por eso tienen naturaleza de datos públicos.",
+"Entregarlos si la empresa firma un compromiso de confidencialidad sobre el uso que les dará."
+],
+"x": [
+"Ley 1581, arts. 9 y 13 lit. c): el tratamiento requiere autorización previa e informada, y a terceros solo se suministran con autorización del titular o de la ley.",
+"Razón falsa: que la CAR los tenga no los vuelve públicos.",
+"Atajo: un compromiso privado no reemplaza la autorización del titular."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1581 de 2012, arts. 9 y 13",
+"r": "Tercero privado: sin autorización, no.",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d03-k16",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Chiquinquirá. Un usuario de la jurisdicción que recibe mensajes de la CAR sobre jornadas ambientales escribe para saber qué datos personales suyos tiene la entidad y de dónde salieron. Es usuario de la CAR desde 2019.",
+"p": "¿Qué término tienes para atender esa consulta?",
+"o": [
+"10 días hábiles; si no alcanza, se informa el motivo y una fecha dentro de 5 hábiles más.",
+"15 días hábiles, como cualquier petición de interés particular.",
+"30 días hábiles, porque exige revisar varias bases de datos de la CAR antes de responder al titular."
+],
+"x": [
+"Ley 1581, art. 14: la consulta se atiende en máximo 10 días hábiles desde su recibo; si no es posible, se informa el motivo y la nueva fecha, que no supera 5 días hábiles adicionales.",
+"Atajo: aplica la regla general cuando la ley de datos fija un término propio.",
+"Razón falsa: la complejidad no da 30 días; la prórroga posible es de 5 días hábiles."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1581 de 2012, art. 14",
+"r": "Consulta de datos: 10 + 5.",
+"b": 3,
+"f": "cuando",
+"k": "fun"
+},
+{
+"id": "d03-k17",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Chiquinquirá. El mismo usuario responde que su teléfono y su vereda están mal registrados y pide corregirlos en la base de PQRS. Anexa un recibo de servicios públicos de octubre.",
+"p": "¿Qué término corre ahora?",
+"o": [
+"15 días hábiles; si no alcanza, se informa el motivo y una fecha dentro de los 8 días hábiles siguientes.",
+"10 días hábiles más 5, igual que la consulta anterior, porque se trata del mismo titular y la misma base.",
+"Ninguno: la rectificación es un derecho fundamental y debe hacerse el mismo día en que se pide."
+],
+"x": [
+"Ley 1581, art. 15: el reclamo (corrección, actualización, supresión) se atiende en 15 días hábiles desde el día siguiente al recibo; si no es posible, se informa y se resuelve en máximo 8 días hábiles más.",
+"Atajo: confunde consulta (conocer) con reclamo (corregir).",
+"Razón falsa: la ley fija un término; no exige respuesta el mismo día."
+],
+"t": [
+null,
+"atajo",
+"falsa"
+],
+"n": "Ley 1581 de 2012, arts. 14 y 15",
+"r": "Conocer es consulta (10+5); corregir es reclamo (15+8).",
+"b": 4,
+"f": "contrastado",
+"k": "fun"
+},
+{
+"id": "d03-k18",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sumapaz. Un usuario de Fusagasugá presentó por escrito y sustentada, dentro de los 10 días, su insistencia frente a la negativa de la CAR a entregar una historia clínica de un tercero. El expediente tiene 12 folios.",
+"p": "¿Qué sigue para la CAR?",
+"o": [
+"Enviar la documentación correspondiente al tribunal o juez administrativo para que decida en única instancia.",
+"Resolver la insistencia en 10 días mediante un nuevo acto motivado del director regional.",
+"Remitir el escrito a la Personería de Fusagasugá para que decida si procede la entrega."
+],
+"x": [
+"Ley 1755, art. 26: corresponde al tribunal o juez administrativo decidir; el funcionario respectivo le envía la documentación correspondiente.",
+"Razón falsa: la CAR no decide la insistencia; la ley la asigna a la jurisdicción.",
+"Competencia ajena: la Personería no es la autoridad que decide la insistencia."
+],
+"t": [
+null,
+"falsa",
+"ajena"
+],
+"n": "Ley 1755 de 2015, art. 26",
+"r": "Insistencia: la CAR envía, el juez decide.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d03-k19",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Gualivá. Un vecino de Sasaima pide la lista de usuarios con concesión sobre la quebrada que abastece su vereda. La base de la CAR tiene titular, caudal y fuente, pero también cédula, teléfono y dirección de cada uno.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Entregar la lista con titular, caudal y fuente de cada concesión, sin los datos personales de contacto.",
+"Negar la lista completa, porque contiene datos personales de los usuarios de la quebrada.",
+"Entregar la base completa con teléfonos, para que los vecinos se organicen con los usuarios."
+],
+"x": [
+"Ley 1712, art. 21: si una parte está protegida, se entrega versión pública reservando solo lo indispensable. Teléfonos y direcciones son datos personales cuyo suministro a terceros exige autorización (Ley 1581, arts. 9 y 13).",
+"Atajo: niega todo por una parte que puede separarse.",
+"Silla equivocada: atiende la conveniencia del vecino a costa de los datos de los usuarios."
+],
+"t": [
+null,
+"atajo",
+"silla"
+],
+"n": "Ley 1712 de 2014, art. 21; Ley 1581 de 2012, arts. 9 y 13",
+"r": "Lo público se entrega; el contacto personal se tacha.",
+"b": 5,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d03-k20",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sabana Occidente. Para un informe, un compañero propone agregar al formato de quejas de Facatativá dos campos obligatorios: religión y partido político del quejoso, «para caracterizar a los usuarios». El formato se usa en 8 municipios.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Advertir que son datos sensibles, prohibidos salvo excepciones como la autorización explícita.",
+"Incluirlos como obligatorios, porque una entidad pública no necesita autorización para recoger ningún dato.",
+"Incluirlos solo para quejas sobre temas políticos, que son las únicas en que esos datos resultan útiles."
+],
+"x": [
+"Ley 1581, arts. 5 y 6: convicciones religiosas y orientación política son datos sensibles; su tratamiento está prohibido salvo excepciones, como la autorización explícita del titular.",
+"Razón falsa: la excepción de la entidad pública (art. 10) es para datos pedidos en ejercicio de funciones; no habilita a recoger datos sensibles sin más.",
+"Atajo: limitar el alcance no elimina la prohibición."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1581 de 2012, arts. 5, 6 y 10",
+"r": "Religión y política: datos sensibles, no van.",
+"b": 4,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d03-k21",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Bogotá-La Calera. En una jornada de educación ambiental en La Calera se firmó una lista de asistencia con nombre, correo y teléfono. La lista no dice para qué se usarán los datos. Asistieron 60 personas.",
+"p": "Tu jefe quiere usar esa lista para enviar el boletín mensual de la regional. ¿Qué sigue?",
+"o": [
+"Pedir antes a los asistentes su autorización previa e informada para enviarles el boletín mensual.",
+"Enviar el boletín de inmediato, porque los asistentes entregaron sus datos voluntariamente.",
+"Publicar la lista en la web de la CAR como soporte de la jornada y enviar luego el boletín."
+],
+"x": [
+"Ley 1581, art. 9: el tratamiento requiere autorización previa e informada del titular, que permita consulta posterior. La lista no informó esa finalidad.",
+"Razón falsa: entregar datos para la asistencia no es autorizar otra finalidad.",
+"Extralimitación: expone datos personales sin autorización ni necesidad."
+],
+"t": [
+null,
+"falsa",
+"extra"
+],
+"n": "Ley 1581 de 2012, art. 9",
+"r": "Otra finalidad, otra autorización.",
+"b": 4,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d03-k22",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sumapaz. Un ciudadano de Fusagasugá pide copia de los informes de seguimiento de un permiso de vertimientos. Un compañero propone negarlos: «Son documentos internos; no se entregan sin orden del director». El permiso vence en 2027.",
+"p": "¿Qué procede con la solicitud?",
+"o": [
+"Tramitarla y entregarlos: lo que tiene la CAR es público salvo norma legal.",
+"Negarla, porque son documentos de trabajo internos.",
+"Entregarlos solo con autorización previa de la oficina jurídica, que revisa toda salida de documentos."
+],
+"x": [
+"Ley 1712, art. 2: toda información en posesión de un sujeto obligado es pública y no puede reservarse o limitarse sino por disposición constitucional o legal.",
+"Razón falsa: la reserva no nace de que el documento sea interno; necesita norma.",
+"Atajo: crea un trámite que la ley no exige para entregar información pública."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1712 de 2014, arts. 2 y 4",
+"r": "Interno no es reservado.",
+"b": 3,
+"f": "quesigue",
+"k": "fun"
+},
+{
+"id": "d03-k23",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Tequendama. Un usuario de Anapoima pide el nombre, el cargo y el correo institucional del técnico que hizo la visita a su predio. Dice que quiere enviarle unas fotos. El técnico está de vacaciones.",
+"p": "¿Qué procede?",
+"o": [
+"Entregarlos: son datos de su cargo y la intimidad del servidor tiene límites propios.",
+"Negarlos, porque el nombre y el correo de una persona son datos personales protegidos por reserva.",
+"Exigirle que explique por escrito para qué los necesita."
+],
+"x": [
+"Ley 1712, art. 18 lit. a): la intimidad es límite al acceso, pero bajo las limitaciones propias de la condición de servidor público. Nombre, cargo y correo institucional se refieren a su función.",
+"Razón falsa: confunde los datos de la función pública con la intimidad del servidor.",
+"Atajo: la solicitud no se condiciona a justificar su finalidad (Ley 1712, art. 25, parágrafo)."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1712 de 2014, arts. 18 y 25",
+"r": "Lo del cargo es público; lo íntimo, no.",
+"b": 4,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d03-k24",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sabana Occidente. Un usuario de Mosquera pidió el 3 de noviembre copia de un concepto técnico de su trámite. Pasaron 10 días hábiles sin respuesta ni aviso de ampliación. Hoy vuelve a la ventanilla de Funza.",
+"p": "¿Qué pasa con su solicitud?",
+"o": [
+"Se entiende aceptada: no puede negarse y las copias se entregan en los 3 días siguientes.",
+"Se entiende negada por silencio administrativo, y el usuario debe acudir a la tutela para obtenerla.",
+"Ampliar ahora el término hasta el doble, explicando la demora."
+],
+"x": [
+"Ley 1755, art. 14 num. 1: si en 10 días no se da respuesta a una petición de documentos, se entiende aceptada, no puede negarse y las copias se entregan dentro de los 3 días siguientes.",
+"Razón falsa: para documentos la consecuencia es la aceptación, no la negativa.",
+"Atajo: la ampliación debe informarse antes del vencimiento (art. 14, parágrafo)."
+],
+"t": [
+null,
+"falsa",
+"atajo"
+],
+"n": "Ley 1755 de 2015, art. 14 num. 1 y parágrafo",
+"r": "Documentos sin respuesta en 10: aceptada, copias en 3.",
+"b": 3,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d03-k25",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Almeidas y Guatavita. Un usuario de Sesquilé presenta «recurso de reposición y en subsidio apelación» contra el oficio que le negó, por reserva legal, copia de la historia laboral de un servidor. Lo radicó a los cuatro días de notificado.",
+"p": "¿Qué le informas sobre la vía para controvertir esa negativa?",
+"o": [
+"Que contra el rechazo por reserva no hay recurso y que la vía legal es la insistencia ante el juez.",
+"Que se resolverá la reposición en 2 meses y, si se confirma, la apelación ante el director general.",
+"Que la apelación procede ante la Procuraduría, que revisa las negativas de entrega de información."
+],
+"x": [
+"Ley 1755, art. 25: contra la decisión que rechace la petición por reserva legal no procede recurso, salvo lo previsto en el art. 26 (insistencia ante el tribunal o juez administrativo).",
+"Razón falsa: aplica a la reserva el régimen ordinario de recursos, que la ley excluye.",
+"Competencia ajena: la Procuraduría no decide estas negativas."
+],
+"t": [
+null,
+"falsa",
+"ajena"
+],
+"n": "Ley 1755 de 2015, arts. 25 y 26",
+"r": "Reserva: sin recursos; insistencia.",
+"b": 3,
+"f": "quepasa",
+"k": "fun"
+},
+{
+"id": "d03-k26",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Rionegro. Un usuario de La Palma molesto porque la visita a su predio se aplazó pide copia de las incapacidades médicas del técnico que no asistió, «para demostrar que la CAR miente». Lleva 20 días esperando la visita.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Negar con motivación las incapacidades e informarle la nueva fecha de la visita.",
+"Entregar las incapacidades, porque explican el retraso de una visita que afecta al usuario.",
+"Remitir la solicitud al técnico para que él responda."
+],
+"x": [
+"Ley 1755, art. 24 num. 3 y parágrafo: la historia clínica y la información de intimidad del servidor son reservadas y solo accede el titular; se niega con motivación (art. 25). Lo que el usuario necesita es el estado de su trámite.",
+"Silla equivocada: atiende la presión del usuario sacrificando la intimidad del servidor.",
+"Competencia ajena: la CAR responde la petición; no la traslada al servidor."
+],
+"t": [
+null,
+"silla",
+"ajena"
+],
+"n": "Ley 1755 de 2015, arts. 24 num. 3 y 25",
+"r": "La salud del servidor no se entrega; el estado del trámite, sí.",
+"b": 4,
+"f": "mejor",
+"k": "fun"
+},
+{
+"id": "d03-k27",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Magdalena Centro. Un compañero nuevo de la sede de Vianí afirma: «Clasificada y reservada son lo mismo; el funcionario decide cuál usar según el caso».",
+"p": "¿Qué tan acertado está?",
+"o": [
+"No: la clasificada protege derechos de personas; la reservada, intereses públicos con norma.",
+"Lo está: ambas son categorías que el funcionario aplica con su criterio según el daño que se pueda causar.",
+"No lo está, porque la información clasificada solo se aplica a documentos de empresas privadas."
+],
+"x": [
+"Ley 1712, art. 6 lit. c) y d), arts. 18 y 19: la clasificada pertenece al ámbito privado o semiprivado de una persona; la reservada se exceptúa por daño a intereses públicos y exige norma legal o constitucional expresa.",
+"Extralimitación: ninguna de las dos depende del criterio libre del funcionario.",
+"Razón falsa: la clasificada protege a personas naturales o jurídicas, no solo a empresas."
+],
+"t": [
+null,
+"extra",
+"falsa"
+],
+"n": "Ley 1712 de 2014, arts. 6, 18 y 19",
+"r": "Clasificada: personas. Reservada: Estado, con norma.",
+"b": 2,
+"f": "comprension",
+"k": "fun"
+},
+{
+"id": "d03-c01",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Sabana Centro. Un compañero te cuenta que un candidato a la alcaldía de Cajicá le pidió la lista de quejosos de una vereda, con teléfonos, «para ayudarles a resolver sus problemas». Te pide que se la exportes del aplicativo.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"No exportarla, explicarle que esos datos no se entregan sin autorización del titular y escalar si insiste.",
+"Exportarla, porque se usará para ayudar a la comunidad y el candidato es una figura pública.",
+"Exportar solo nombres y veredas, sin teléfonos, para atender la petición con menos riesgo."
+],
+"x": [
+"Compromiso con la organización e integridad: a terceros solo se suministran datos con autorización del titular o de la ley (Ley 1581, arts. 9 y 13); la situación se escala por el canal formal.",
+"Silla equivocada: antepone el interés de un tercero al deber de proteger los datos.",
+"Atajo: los nombres también son datos personales; recortar no subsana la falta de autorización."
+],
+"t": [
+null,
+"silla",
+"atajo"
+],
+"n": "Decreto 1083 de 2015 (competencias comportamentales); Código de Integridad; Ley 1581 de 2012, arts. 9 y 13",
+"r": "Los datos de los usuarios no se regalan.",
+"b": 5,
+"f": "mejor",
+"k": "comp"
+},
+{
+"id": "d03-c02",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Soacha. El vecino que recibió el expediente de la planta de asfalto sin el anexo reservado vuelve a la ventanilla molesto: dice que la CAR «oculta cosas» y que irá a los medios.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Explicarle con claridad qué se reservó, con qué norma, cómo insistir, y dejar registro.",
+"Decirle que la decisión fue de la oficina jurídica y que el SAC no puede hacer nada sobre el tema.",
+"Mostrarle el anexo reservado en la ventanilla, sin entregarle copia, para que vea que no hay nada oculto."
+],
+"x": [
+"Comunicación efectiva y orientación al ciudadano: explicar la decisión y sus vías (Ley 1755, arts. 25 y 26) sin extralimitarse, con registro.",
+"Inacción: deja al ciudadano sin orientación sobre una decisión de la entidad.",
+"Atajo: mostrar el documento reservado desconoce la reserva igual que entregarlo."
+],
+"t": [
+null,
+"extra",
+"atajo"
+],
+"n": "Decreto 1083 de 2015 (competencias comportamentales); Ley 1755 de 2015, arts. 25 y 26",
+"r": "Explico, oriento y registro; la reserva no se negocia.",
+"b": 5,
+"f": "mejor",
+"k": "comp"
+},
+{
+"id": "d03-c03",
+"c": "Eres Profesional Especializado del SAC de la Dirección Regional Alto Magdalena. Cada mes llegan a la sede de Girardot unas 40 solicitudes de copia de las mismas resoluciones de concesión de aguas. Cada una se tramita por separado y el equipo vive represado.",
+"p": "¿Cuál es la actuación más adecuada?",
+"o": [
+"Proponer, con esos datos, publicar esas resoluciones en versión pública y orientar la consulta.",
+"Seguir tramitando cada solicitud por separado sin proponer nada, porque el procedimiento no depende del SAC.",
+"Dejar de responder las solicitudes repetidas, porque esa información ya es pública y cualquiera la conoce."
+],
+"x": [
+"Gestión de procedimientos y aporte técnico-profesional: proponer mejoras con datos, respetando la versión pública (Ley 1712, art. 21) y el deber de responder.",
+"Inacción: no aporta a la mejora del proceso que el cargo conoce de primera mano.",
+"Atajo: que la información sea pública no exime de responder cada petición."
+],
+"t": [
+null,
+"extra",
+"atajo"
+],
+"n": "Decreto 1083 de 2015 (competencias comportamentales); Ley 1712 de 2014, art. 21",
+"r": "Si se repite, se mejora el proceso.",
+"b": 5,
+"f": "mejor",
+"k": "comp"
+}
+],
+"verificado": true
+}
