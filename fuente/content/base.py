@@ -25,7 +25,7 @@ FUN_250013 = [
  "Aplicar el sistema de gestión de la Corporación."]
 
 META = {
- "version": "1.6 · 2 dic 2026",
+ "version": "1.7 · 2 dic 2026",
  "opecs": [
   {"id": "250015", "nombre": "Profesional Especializado 2028-13 · Recurso hídrico (Direcciones Regionales)",
    "vacantes": 11, "sedes": ["Sabana Centro (Zipaquirá): 6", "Sumapaz (Fusagasugá): 3", "Gualivá (Villeta): 1", "Magdalena Centro (Vianí): 1"],

@@ -719,16 +719,28 @@ function podHtml(ids){
   if(!list.length) return '';
   return `<div class="card"><h3>${ids ? 'Pódcast relacionados' : 'Pódcast de repaso'}</h3>
     <p class="tiny muted">Material de audio externo que agregaste al proyecto; no fue revisado frase por frase contra las normas. Úsalo para repasar en traslados y <b>contrasta cada plazo con la Biblioteca normativa</b>: si algo no coincide, manda la norma.</p>
-    ${PODOK ? (ids ? '' : `<button class="btn sm yel" data-act="podSaveAll">Guardar todos sin conexión (${PODS.reduce((a,p)=>a+p.mb,0).toFixed(0)} MB)</button>`) : `<p class="small"><b>Esta copia es el archivo único:</b> los pódcast vienen en la versión instalada desde la página web. También puedes cargarlos abajo en «Mis audios».</p>`}
+    ${PODOK ? (ids ? '' : (PODS.every(p => podSaved[p.id]) ? `<p class="small"><b>✓ Los ${PODS.length} pódcast están guardados en este teléfono</b> y se oyen sin señal.</p>` : `<p class="tiny">Se guardan solos la primera vez que abre la app con internet (${PODS.reduce((a,p)=>a+p.mb,0).toFixed(0)} MB). Si quiere forzarlo ahora:</p><button class="btn sm yel" data-act="podSaveAll">Guardar todos sin conexión</button>`)) : `<p class="small"><b>Esta copia es el archivo único:</b> los pódcast vienen en la versión instalada desde la página web. También puedes cargarlos abajo en «Mis audios».</p>`}
     ${list.map(podItem).join('')}</div>`;
 }
 async function podCheck(){ if(!PODOK || !('caches' in window)) return; try{ const c = await caches.open('audio-car-v1'); for(const p of PODS){ podSaved[p.id] = !!(await c.match(new URL('audio/'+p.f, location.href).href)); } }catch(e){} }
-async function podSave(ids){
+let podBusy = false;
+async function podSave(ids, auto){
+  if(podBusy) return; podBusy = true;
   try{
     const c = await caches.open('audio-car-v1');
-    for(const id of ids){ const p = PODS.find(x => x.id === id); toast('Descargando «'+p.t+'»…'); const url = new URL('audio/'+p.f, location.href).href; const r = await fetch(url, { cache:'reload' }); if(!r.ok) throw new Error(r.status); await c.put(url, r); podSaved[id] = true; }
-    toast('Listo: disponible sin señal.'); render();
-  }catch(e){ toast('No se pudo descargar. Revisa la señal e inténtalo de nuevo.'); }
+    let k = 0;
+    for(const id of ids){ const p = PODS.find(x => x.id === id); k++; toast(auto ? 'Guardando pódcast para usar sin señal: '+k+' de '+ids.length+'…' : 'Descargando «'+p.t+'»…'); const url = new URL('audio/'+p.f, location.href).href; const r = await fetch(url, { cache:'reload' }); if(!r.ok) throw new Error(r.status); await c.put(url, r); podSaved[id] = true; }
+    toast(auto ? 'Listo: los '+PODS.length+' pódcast quedaron guardados en el teléfono.' : 'Listo: disponible sin señal.'); if(['audio','mod','leer','inicio'].includes(route)) render();
+  }catch(e){ toast(auto ? 'No se pudieron guardar todos los pódcast; se reintentará la próxima vez que abra la app con señal.' : 'No se pudo descargar. Revisa la señal e inténtalo de nuevo.'); }
+  finally{ podBusy = false; }
+}
+// Descarga automática: la primera vez que la app abre con señal guarda todos los pódcast en el teléfono.
+async function podAuto(){
+  if(!PODOK || !('caches' in window) || !navigator.onLine) return;
+  try{ if(navigator.storage && navigator.storage.persist) await navigator.storage.persist(); }catch(e){}
+  await podCheck();
+  const falta = PODS.filter(p => !podSaved[p.id]).map(p => p.id);
+  if(falta.length) setTimeout(() => podSave(falta, true), 2500);
 }
 if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { if(route === 'audio' && !Audio_.playing) render(); };
 
@@ -942,7 +954,8 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window
   for(const k of KEYS){ const v = await Store.get(k); if(v !== undefined && v !== null) S[k] = (k === 'settings') ? Object.assign({}, DEF_SETTINGS, v, { ai: Object.assign({}, DEF_SETTINGS.ai, v.ai||{}) }) : v; }
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
   rebuildCatalog(); applyTheme(); parseHash(); render();
-  if(PODS.length && PODOK) podCheck().then(() => { if(route === 'audio' || route === 'mod') render(); });
+  if(PODS.length && PODOK) podCheck().then(() => { if(route === 'audio' || route === 'mod') render(); podAuto(); });
+  window.addEventListener('online', () => { if(PODS.length) podAuto(); });
   if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 })();
 })();
