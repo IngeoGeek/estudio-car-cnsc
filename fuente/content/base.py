@@ -25,7 +25,7 @@ FUN_250013 = [
  "Aplicar el sistema de gestión de la Corporación."]
 
 META = {
- "version": "1.7 · 2 dic 2026",
+ "version": "1.8 · 3 dic 2026",
  "opecs": [
   {"id": "250015", "nombre": "Profesional Especializado 2028-13 · Recurso hídrico (Direcciones Regionales)",
    "vacantes": 11, "sedes": ["Sabana Centro (Zipaquirá): 6", "Sumapaz (Fusagasugá): 3", "Gualivá (Villeta): 1", "Magdalena Centro (Vianí): 1"],
@@ -309,7 +309,7 @@ TERMINOS = """### Sancionatorio ambiental (Ley 1333 de 2009, con la Ley 2387 de 
 """
 
 ORDEN = {
- "250015": ["M02","M03","M04","M05","M07","M08","M06","M20","M09","M17","M13","M11","M01","M12","M10","M19","M16","M18","M14","M15"],
- "250013": ["M10","M16","M19","M07","M08","M01","M17","M06","M20","M02","M03","M04","M11","M12","M09","M18","M05","M13","M14","M15"],
- "ambas":  ["M07","M08","M02","M03","M10","M16","M19","M04","M06","M20","M17","M05","M09","M01","M18","M11","M12","M13","M14","M15"],
+ "250015": ["M02","M03","M04","M05","M07","M08","M06","M20","M09","M17","M13","M11","M01","M21","M12","M10","M19","M16","M18","M14","M15"],
+ "250013": ["M10","M16","M19","M07","M08","M01","M17","M06","M20","M02","M03","M04","M11","M12","M09","M18","M21","M05","M13","M14","M15"],
+ "ambas":  ["M07","M08","M02","M03","M10","M16","M19","M04","M06","M20","M17","M05","M09","M01","M18","M21","M11","M12","M13","M14","M15"],
 }

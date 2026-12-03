@@ -4,12 +4,12 @@ import json, base64, os, re, sys, shutil, hashlib
 from collections import Counter
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'content'))
-import base, m_agua, m_sanc, m_gest, m_datos, m_comp, m_sac, mm_agua, mm_control, mm_admin, mm_balance, mm_extra, mm_rewrite, ensayos, mm_inversion, mm_curso
+import base, m_agua, m_sanc, m_gest, m_datos, m_comp, m_sac, mm_agua, mm_control, mm_admin, mm_balance, mm_extra, mm_rewrite, ensayos, mm_inversion, mm_curso, mm_mipg, notas
 
-packs = m_gest.MODS[:1] + m_agua.MODS + m_gest.MODS[1:2] + m_sanc.MODS + m_gest.MODS[2:] + m_datos.MODS + m_comp.MODS + m_sac.MODS + mm_admin.MODS + mm_inversion.MODS
+packs = m_gest.MODS[:1] + m_agua.MODS + m_gest.MODS[1:2] + m_sanc.MODS + m_gest.MODS[2:] + m_datos.MODS + m_comp.MODS + m_sac.MODS + mm_admin.MODS + mm_inversion.MODS + mm_mipg.MODS
 mods = sorted([p['mod'] for p in packs], key=lambda m: int(m['n']))
 qs = [q for p in packs for q in p['qs']]
-for src in (mm_agua.QS, mm_control.QS, mm_admin.QS, mm_extra.QS, mm_inversion.QS, mm_curso.QS):
+for src in (mm_agua.QS, mm_control.QS, mm_admin.QS, mm_extra.QS, mm_inversion.QS, mm_curso.QS, mm_mipg.QS):
     for mid, lst in src.items():
         for q in lst:
             q['m'] = mid
@@ -39,7 +39,7 @@ for _p in packs:
     _p['mod']['micro'] += mm_curso.MICRO.get(_mid, [])
     for _i, _c in enumerate(mm_curso.CARDS.get(_mid, [])):
         _c = dict(_c); _c['m'] = _mid; _c['id'] = f'{_mid}k{_i+1:02d}'; cards.append(_c)
-base.LIB.extend(m_sac.LIB); base.LIB.extend(mm_admin.LIB); base.LIB.extend(mm_inversion.LIB); base.LIB.extend(mm_curso.LIB)
+base.LIB.extend(m_sac.LIB); base.LIB.extend(mm_admin.LIB); base.LIB.extend(mm_inversion.LIB); base.LIB.extend(mm_curso.LIB); base.LIB.extend(mm_mipg.LIB)
 ensayos.ENSAYOS.extend(mm_inversion.ENS); ensayos.ENSAYOS.extend(mm_curso.ENS)
 for l in base.LIB:
     if l['id'] == 'L1437': l['arts'] = [{'a': a, 'r': r} for a, r in m_sac.L1437_EXTRA] + l['arts']
@@ -119,7 +119,7 @@ for p in PODS:
     fp = os.path.join(PODDIR, p['f'])
     p['mb'] = round(os.path.getsize(fp) / 1e6, 1)
     p['dur'] = round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', fp]).decode().strip()))
-DATA = {'ensayos': ensayos.ENSAYOS, 'grupos': ensayos.GRUPOS, 'podcasts': PODS, 'meta': base.META, 'lib': base.LIB, 'mods': mods, 'qs': qs, 'cards': cards, 'terminos': base.TERMINOS, 'orden': base.ORDEN}
+DATA = {'notas': notas.NOTAS, 'gnotas': [{'id': a, 't': b} for a, b in notas.GRUPOS_N], 'ensayos': ensayos.ENSAYOS, 'grupos': ensayos.GRUPOS, 'podcasts': PODS, 'meta': base.META, 'lib': base.LIB, 'mods': mods, 'qs': qs, 'cards': cards, 'terminos': base.TERMINOS, 'orden': base.ORDEN}
 data_js = json.dumps(DATA, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 data_js = re.sub(r'(\d) (%|SMMLV|km|ha\b|m³|L/s)', '\\1\u00a0\\2', data_js)  # que «1 %» no se parta en dos líneas
 

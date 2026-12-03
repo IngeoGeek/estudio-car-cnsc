@@ -1,4 +1,4 @@
-# App «Estudio CAR · CNSC» (PWA sin internet) — versión 1.6, 2 dic 2026
+# App «Estudio CAR · CNSC» (PWA sin internet) — versión 1.8, 3 dic 2026
 
 **Qué es:** aplicación web instalable en Android para preparar las OPEC **250015** (Profesional Especializado 2028-13, recurso hídrico; 11 vacantes: Sabana Centro 6, Sumapaz 3, Gualivá 1, Magdalena Centro 1) y **250013** (SAC técnica; 2 vacantes: Bogotá-La Calera 1, Gualivá 1) de la CAR Cundinamarca.
 
@@ -22,12 +22,24 @@ Se imita el formato; no se copian preguntas de ningún cuestionario. Las opcione
 
 El banco externo de 360 preguntas sigue con 3 opciones, sin verificar y apagado por defecto.
 
-## Contenido (v1.6)
-- 20 módulos, 57 microlecciones, 230 fichas y 36 normas.
-- Pestaña **Leer** con 18 ensayos de casos por tema y los guiones de las audioclases.
+## Contenido (v1.8)
+- 21 módulos, 60 microlecciones, 242 fichas y 40 normas.
+- Pestaña **Leer** con 18 ensayos de casos por tema, los guiones de las audioclases y **11 notas clave**:
+  - línea de tiempo de petición, recursos e insistencia;
+  - órdenes de prioridad;
+  - Excel y Power BI;
+  - Resolución 2115 e IRCA;
+  - criterios por uso y vertimientos;
+  - para qué sirve cada parámetro;
+  - cloro;
+  - toma de muestras;
+  - isótopos;
+  - información reservada.
+- **M21 MIPG:** 3 lecciones, 13 casos y 12 fichas.
+- Casos nuevos de recursos (queja, reposición, apelación), insistencia, reserva, petición repetida, Power BI, Excel, cloro, IRCA, Resolución 631 e isótopos.
 - 6 pódcast (25 MB) que se pueden guardar sin conexión. El audio se detiene al salir de la vista.
-- 832 preguntas:
-  - 472 propias en estilo examen: 445 verificadas y 27 marcadas «verificar»;
+- 869 preguntas:
+  - 509 propias en estilo examen: 481 verificadas y 28 marcadas «verificar»;
   - 360 del banco externo.
 
 ## Material del curso MADS/ANLA de licenciamiento ambiental (2020)
@@ -95,3 +107,4 @@ Ponderación de referencia: Acuerdo CNSC 188 de 2026, art. 16 (60 / 20 / 20, mí
 - M18 Instrumentos económicos
 - M19 Procedimiento administrativo
 - M20 Inversión forzosa del 1 %
+- M21 MIPG

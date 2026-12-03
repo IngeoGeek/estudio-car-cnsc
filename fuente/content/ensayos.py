@@ -5,7 +5,7 @@ GRUPOS = [
  ('agua', 'Recurso hídrico', ['M02', 'M03', 'M04', 'M05', 'M13']),
  ('control', 'Control, licencias y sanción', ['M07', 'M08', 'M06', 'M20', 'M15']),
  ('ciudadano', 'Ciudadano y procedimiento', ['M10', 'M16', 'M19']),
- ('entidad', 'La entidad y la planeación', ['M01', 'M09', 'M17', 'M18']),
+ ('entidad', 'La entidad y la planeación', ['M01', 'M09', 'M17', 'M18', 'M21']),
  ('herr', 'Herramientas del profesional', ['M11', 'M12']),
  ('comp', 'Competencias y método', ['M14']),
 ]

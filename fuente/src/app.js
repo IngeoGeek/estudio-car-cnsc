@@ -95,6 +95,8 @@ const MODS = DATA.mods, MMAP = Object.fromEntries(MODS.map(m => [m.id, m]));
 const GRUPOS = (DATA.grupos || []).map(([id, t, mods]) => ({ id, t, mods }));
 const ENS = DATA.ensayos || [], ENSMAP = Object.fromEntries(ENS.map(e => [e.id, e]));
 const ensOf = mid => ENS.filter(e => e.mods.includes(mid));
+const NOTAS = DATA.notas || [], NOTMAP = Object.fromEntries(NOTAS.map(n => [n.id, n])), GNOTAS = DATA.gnotas || [];
+const notasOf = mid => NOTAS.filter(n => n.mods.includes(mid));
 const LIB = DATA.lib, LMAP = Object.fromEntries(LIB.map(l => [l.id, l]));
 function rebuildCatalog(){
   QS = DATA.qs.filter(q => q.src !== 'banco-360' || S.settings.banco360);
@@ -254,8 +256,8 @@ function parseHash(){ const h = decodeURIComponent(location.hash.replace(/^#/, '
 function stopAllAudio(){ try{ stopSpeak(); }catch(e){} document.querySelectorAll('audio').forEach(a => { try{ a.pause(); }catch(e){} }); }
 window.addEventListener('hashchange', () => { const prev = route; parseHash(); if(prev !== route && ['audio','mod','ens','guion'].includes(prev)) stopAllAudio(); render(); window.scrollTo(0,0); });
 
-const TITLES = { inicio:'Estudio CAR · CNSC', ruta:'Ruta de aprendizaje', mod:'Módulo', lec:'Microlección', practica:'Practicar', quiz:'Pregunta', res:'Resultados', fichas:'Fichas', mas:'Más herramientas', biblio:'Biblioteca normativa', ley:'Norma', terminos:'Tabla de términos', stats:'Estadísticas', cal:'Calendario', audio:'Escuchar',leer:'Leer y aprender',ens:'Lectura',guion:'Guion de la audioclase', ia:'Tutor IA', datos:'Importar y exportar', ajustes:'Ajustes', info:'OPEC y ejes', mapa:'Mapa conceptual', logros:'Logros', banco:'Banco de preguntas' };
-const TABOF = { inicio:'inicio', ruta:'ruta', mod:'ruta', lec:'ruta', mapa:'ruta', practica:'practica', quiz:'practica', res:'practica', fichas:'practica', banco:'practica', leer:'leer', ens:'leer', guion:'leer', audio:'leer' };
+const TITLES = { inicio:'Estudio CAR · CNSC', ruta:'Ruta de aprendizaje', mod:'Módulo', lec:'Microlección', practica:'Practicar', quiz:'Pregunta', res:'Resultados', fichas:'Fichas', mas:'Más herramientas', biblio:'Biblioteca normativa', ley:'Norma', terminos:'Tabla de términos', stats:'Estadísticas', cal:'Calendario', audio:'Escuchar',leer:'Leer y aprender',notas:'Notas clave',nota:'Nota clave',ens:'Lectura',guion:'Guion de la audioclase', ia:'Tutor IA', datos:'Importar y exportar', ajustes:'Ajustes', info:'OPEC y ejes', mapa:'Mapa conceptual', logros:'Logros', banco:'Banco de preguntas' };
+const TABOF = { inicio:'inicio', ruta:'ruta', mod:'ruta', lec:'ruta', mapa:'ruta', practica:'practica', quiz:'practica', res:'practica', fichas:'practica', banco:'practica', leer:'leer', notas:'leer', nota:'leer', ens:'leer', guion:'leer', audio:'leer' };
 
 function render(){
   const tab = TABOF[route] || 'mas';
@@ -354,6 +356,7 @@ VIEWS.mod = id => {
       ${ensOf(id).map(e => `<li class="${S.lessons[e.id]?'done':''}" data-go="ens-${e.id}"><b>Leer:</b> ${esc(e.t)} <span class="tiny muted">· ${e.min} min</span></li>`).join('')}
       <li class="${m.micro.every(l => S.lessons[l.id])?'done':''}" data-go="lec-${(m.micro.find(l => !S.lessons[l.id])||m.micro[0]).id}"><b>Estudiar las microlecciones</b> <span class="tiny muted">· ${m.micro.filter(l => S.lessons[l.id]).length} de ${m.micro.length}</span></li>
       <li data-go="mapa-${id}"><b>Repasar el mapa conceptual</b></li>
+      ${notasOf(id).map(n => `<li class="${S.lessons[n.id]?'done':''}" data-go="nota-${n.id}"><b>Nota clave:</b> ${esc(n.t)}</li>`).join('')}
       <li data-act="cardsMod" data-m="${id}"><b>Fichas del tema</b> <span class="tiny muted">· ${cn}</span></li>
       <li data-act="startMod" data-m="${id}"><b>Practicar casos</b> <span class="tiny muted">· ${qn} preguntas</span></li>
       ${qn>=8 ? `<li data-act="startModSim" data-m="${id}"><b>Mini simulacro cronometrado</b> <span class="tiny muted">· 15 preguntas</span></li>` : ''}
@@ -530,7 +533,7 @@ function nextIntLabel(id, g){ const c = S.cards[id] || { ef:2.5, int:0, reps:0 }
 
 /* ---------- más ---------- */
 VIEWS.mas = () => {
-  const items = [['info','OPEC, ejes y prueba','Qué se evalúa, oficial vs inferido'],['biblio','Biblioteca normativa','Normas con artículos clave y enlaces'],['terminos','Tabla de términos','Todos los plazos en un solo lugar'],['cal','Calendario','Plan por días hasta el examen'],['stats','Estadísticas','Acierto por eje, dificultad y confianza'],['audio','Audioclases','Guiones con voz del teléfono y tus audios'],['ia','Tutor IA','Dudas puntuales cuando haya señal'],['logros','Logros','Insignias y niveles'],['datos','Importar y exportar','Bancos JSON y copia de seguridad'],['ajustes','Ajustes','Tema oscuro, letra, OPEC, meta']];
+  const items = [['notas','Notas clave','Plazos, órdenes, Excel, Power BI, calidad del agua y más'],['info','OPEC, ejes y prueba','Qué se evalúa, oficial vs inferido'],['biblio','Biblioteca normativa','Normas con artículos clave y enlaces'],['terminos','Tabla de términos','Todos los plazos en un solo lugar'],['cal','Calendario','Plan por días hasta el examen'],['stats','Estadísticas','Acierto por eje, dificultad y confianza'],['audio','Audioclases','Guiones con voz del teléfono y tus audios'],['ia','Tutor IA','Dudas puntuales cuando haya señal'],['logros','Logros','Insignias y niveles'],['datos','Importar y exportar','Bancos JSON y copia de seguridad'],['ajustes','Ajustes','Tema oscuro, letra, OPEC, meta']];
   return items.map(([r,t,d]) => `<div class="card tight" data-go="${r}" style="cursor:pointer"><div class="between"><div><b class="baloo" style="font-size:1.1rem">${t}</b><div class="small muted">${d}</div></div>${svgI('<path d="M9 6l6 6-6 6"/>')}</div></div>`).join('') + `<a class="card tight" href="https://ingeogeek.github.io/estudio-car-cnsc/descargas/" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none"><div class="between"><div><b class="baloo" style="font-size:1.1rem">Descargas y código</b><div class="small muted">Respaldo en un archivo, pódcast, LEEME y código fuente (abre la página web)</div></div>${svgI('<path d="M9 6l6 6-6 6"/>')}</div></a>` + `<p class="tiny muted" style="text-align:center">Versión ${esc(APPV)} · datos guardados en este teléfono (${Store.ok()?'IndexedDB':'almacenamiento local'})</p>`;
 };
 VIEWS.info = () => {
@@ -659,10 +662,25 @@ function updAudioUI(){ const b = $('#audState'); if(b) b.textContent = Audio_.pl
 VIEWS.leer = () => {
   const leidos = ENS.filter(e => S.lessons[e.id]).length;
   return `<div class="card sky tight"><b>Lecturas de estudio</b><p class="small" style="margin:4px 0 0">Ensayos cortos por tema, con casos resueltos paso a paso. Léelos antes de practicar. Llevas ${leidos} de ${ENS.length}.</p></div>
+  <div class="card tight read" data-go="notas" style="border-color:var(--ink)"><div class="between"><b>📌 Notas clave para repasar</b><span class="chip">${NOTAS.length} hojas</span></div><div class="tiny muted">Plazos, órdenes de prioridad, Excel y Power BI, límites de calidad del agua, cloro, muestreo, isótopos e información reservada.</div></div>
   <div class="grid2"><button class="btn" data-go="audio">Escuchar audioclases y pódcast</button><button class="btn" data-go="biblio">Biblioteca normativa</button></div>
   ${GRUPOS.map(g => { const es = ENS.filter(e => e.g === g.id); if(!es.length) return ''; return `<h2 class="grp">${esc(g.t)}</h2>` + es.map(e => `<div class="card tight read" data-go="ens-${e.id}"><div class="between"><b>${esc(e.t)}</b>${S.lessons[e.id]?'<span class="chip of">leído ✓</span>':`<span class="chip">${e.min} min</span>`}</div><div class="tiny muted">${e.mods.map(x => MMAP[x] ? esc(MMAP[x].n+'. '+MMAP[x].t) : '').join(' · ')}</div></div>`).join(''); }).join('')}
   <h2 class="grp">Guiones de las audioclases</h2>
   <div class="card tight">${MODS.filter(m => m.audio).map(m => `<div class="between" style="padding:6px 0"><span class="small"><b>${esc(m.n)}.</b> ${esc(m.audio.t)}</span><button class="btn sm ghost" data-go="guion-${m.id}">Leer</button></div>`).join('')}</div>`;
+};
+VIEWS.notas = () => {
+  const vistas = NOTAS.filter(n => S.lessons[n.id]).length;
+  return `<div class="card sky tight"><b>Notas clave</b><p class="small" style="margin:4px 0 0">Hojas de consulta rápida para repasar antes del examen. Llevas ${vistas} de ${NOTAS.length}.</p></div>
+  ${GNOTAS.map(g => { const ns = NOTAS.filter(n => n.g === g.id); if(!ns.length) return ''; return `<h2 class="grp">${esc(g.t)}</h2>` + ns.map(n => `<div class="card tight read" data-go="nota-${n.id}"><div class="between"><b>${esc(n.t)}</b>${S.lessons[n.id]?'<span class="chip of">vista ✓</span>':''}</div><div class="tiny muted">${esc(n.d)}</div></div>`).join(''); }).join('')}
+  <button class="btn full" data-go="terminos">Ver también la tabla de términos completa</button>`;
+};
+VIEWS.nota = id => {
+  const n = NOTMAP[id]; if(!n) return '<p>Nota no encontrada.</p>';
+  const i = NOTAS.indexOf(n), next = NOTAS[i+1];
+  return `<div class="card lesson essay"><h1>${esc(n.t)}</h1>${md(n.md)}</div>
+  <div class="grid2"><button class="btn ${S.lessons[n.id]?'':'ok'}" data-act="lessonDone" data-id="${n.id}">${S.lessons[n.id]?'Vista ✓':'Marcar como vista'}</button><button class="btn" data-go="notas">Todas las notas</button></div>
+  <div class="card tight"><b>Practicar este tema</b><div class="grid2" style="margin-top:8px">${n.mods.map(x => MMAP[x] ? `<button class="btn sm yel" data-act="startMod" data-m="${x}">Casos: ${esc(MMAP[x].t)}</button>` : '').join('')}</div></div>
+  ${next ? `<button class="btn pri full" data-go="nota-${next.id}">Siguiente nota: ${esc(next.t)} →</button>` : ''}`;
 };
 VIEWS.ens = id => {
   const e = ENSMAP[id]; if(!e) return '<p>Lectura no encontrada.</p>';
