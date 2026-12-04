@@ -8,9 +8,9 @@
     1. Abrir el enlace en Chrome con señal.
     2. Menú ⋮ → «Instalar app».
     3. Abrir la app una vez.
-    4. Ir a Leer → «Escuchar audioclases y pódcast» → «Guardar todos sin conexión» (25 MB).
+    4. Los 6 pódcast (25 MB) se guardan solos la primera vez que la app abre con internet.
 - **Descargas:** https://ingeogeek.github.io/estudio-car-cnsc/descargas/
-- **Respaldo:** `estudio-car-un-solo-archivo.html` (1,6 MB). Funciona abierto directamente en Chrome y no trae los pódcast.
+- **Respaldo:** `estudio-car-un-solo-archivo.html` (1,7 MB). Funciona abierto directamente en Chrome y no trae los pódcast.
 
 ## Estilo de las preguntas
 Todas las preguntas propias siguen el formato de los cuestionarios de práctica tipo Misión Mérito:
@@ -113,3 +113,4 @@ Ponderación de referencia: Acuerdo CNSC 188 de 2026, art. 16 (60 / 20 / 20, mí
 - M19 Procedimiento administrativo
 - M20 Inversión forzosa del 1 %
 - M21 MIPG
+- M22 Tutela y acciones judiciales
