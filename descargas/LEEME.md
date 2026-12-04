@@ -1,4 +1,4 @@
-# App «Estudio CAR · CNSC» (PWA sin internet) — versión 1.8, 3 dic 2026
+# App «Estudio CAR · CNSC» (PWA sin internet) — versión 1.9, 3 dic 2026
 
 **Qué es:** aplicación web instalable en Android para preparar las OPEC **250015** (Profesional Especializado 2028-13, recurso hídrico; 11 vacantes: Sabana Centro 6, Sumapaz 3, Gualivá 1, Magdalena Centro 1) y **250013** (SAC técnica; 2 vacantes: Bogotá-La Calera 1, Gualivá 1) de la CAR Cundinamarca.
 
@@ -22,25 +22,30 @@ Se imita el formato; no se copian preguntas de ningún cuestionario. Las opcione
 
 El banco externo de 360 preguntas sigue con 3 opciones, sin verificar y apagado por defecto.
 
-## Contenido (v1.8)
-- 21 módulos, 60 microlecciones, 242 fichas y 40 normas.
-- Pestaña **Leer** con 18 ensayos de casos por tema, los guiones de las audioclases y **11 notas clave**:
-  - línea de tiempo de petición, recursos e insistencia;
-  - órdenes de prioridad;
+## Contenido (v1.9)
+- 22 módulos, 70 microlecciones, 278 fichas y 46 normas.
+- Pestaña **Leer** con 20 ensayos de casos por tema, los guiones de las audioclases y **18 notas clave**, en cinco grupos:
+  - plazos, recursos y órdenes (petición, recursos e insistencia; órdenes de prioridad);
+  - **sancionatorio, licencias y acciones judiciales** (nuevo): ¿ante la CAR o ante el juez?; medidas preventivas; flagrancia; prueba válida; línea de tiempo del sancionatorio; audiencia pública ambiental; tutela;
+  - calidad del agua y muestreo;
   - Excel y Power BI;
-  - Resolución 2115 e IRCA;
-  - criterios por uso y vertimientos;
-  - para qué sirve cada parámetro;
-  - cloro;
-  - toma de muestras;
-  - isótopos;
-  - información reservada.
+  - información pública.
+- **M22 Tutela y acciones judiciales frente a la CAR** (nuevo): 4 lecciones, 8 casos y 13 fichas.
+- Lecciones nuevas: clasificación de medidas preventivas y cómo se configura la flagrancia (M07); prueba válida y recursos del sancionatorio (M08); audiencia pública ambiental (M06); vía administrativa frente a vía judicial (M10). 16 casos nuevos en esos módulos.
+- Tabla de términos ampliada: insistencia, tutela, acciones populares y de cumplimiento, audiencia pública.
 - **M21 MIPG:** 3 lecciones, 13 casos y 12 fichas.
-- Casos nuevos de recursos (queja, reposición, apelación), insistencia, reserva, petición repetida, Power BI, Excel, cloro, IRCA, Resolución 631 e isótopos.
-- 6 pódcast (25 MB) que se pueden guardar sin conexión. El audio se detiene al salir de la vista.
-- 869 preguntas:
-  - 509 propias en estilo examen: 481 verificadas y 28 marcadas «verificar»;
+- 6 pódcast (25 MB) que se guardan solos sin conexión. El audio se detiene al salir de la vista.
+- 893 preguntas:
+  - 533 propias en estilo examen: 505 verificadas y 28 marcadas «verificar»;
   - 360 del banco externo.
+
+## Novedades v1.9 (verificadas)
+- **Insistencia contra la CAR:** la decide el **Tribunal Administrativo** del lugar de los documentos, en única instancia, porque la CAR es del orden nacional (CPACA, art. 151, num. 5, mod. Ley 2080 de 2021; Corte Constitucional, C-593 de 1995). El juez administrativo solo conoce la de autoridades municipales o distritales (CPACA, art. 154, num. 1).
+- **Corrección:** la Ley 1755 (art. 26) no fija 10 días para que la entidad remita la insistencia; fija 10 días para que el juez o tribunal decida.
+- **Tutela contra la CAR:** se reparte a los jueces del circuito (Decreto 333 de 2021); plazos del Decreto 2591 de 1991.
+- **Audiencia pública ambiental:** Decreto 1076, arts. 2.2.2.4.1.1 y ss. (Decreto 330 de 2007), y Ley 99, art. 72.
+- **Medidas preventivas, flagrancia, prueba y recursos del sancionatorio:** Guía PGN 2024 y Ley 1333 con la Ley 2387 de 2024 (duración máxima: 5 años prorrogables hasta por otro tanto).
+- **Actos por desconcentración:** solo reposición (Ley 489, art. 8).
 
 ## Material del curso MADS/ANLA de licenciamiento ambiental (2020)
 

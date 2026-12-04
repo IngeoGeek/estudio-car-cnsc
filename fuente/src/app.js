@@ -26,15 +26,16 @@ function md(src){
   if(!src) return '';
   const lines = String(src).split('\n'); let out = '', i = 0;
   const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/`(.+?)`/g,'<span class="kbd">$1</span>');
+  const subl = () => { let x = ''; while(i<lines.length && /^\s{2,}- /.test(lines[i])){ x += '<li>'+inl(lines[i].replace(/^\s+- /,''))+'</li>'; i++; } return x ? '<ul>'+x+'</ul>' : ''; };
   while(i < lines.length){
     let l = lines[i];
     if(!l.trim()){ i++; continue; }
     if(l.startsWith('### ')){ out += '<h3>'+inl(l.slice(4))+'</h3>'; i++; continue; }
     if(l.startsWith('## ')){ out += '<h2>'+inl(l.slice(3))+'</h2>'; i++; continue; }
-    if(/^\d+\. /.test(l)){ out += '<ol>'; while(i<lines.length && /^\d+\. /.test(lines[i])){ out += '<li>'+inl(lines[i].replace(/^\d+\. /,''))+'</li>'; i++; } out += '</ol>'; continue; }
+    if(/^\d+\. /.test(l)){ out += '<ol>'; while(i<lines.length && /^\d+\. /.test(lines[i])){ const it = inl(lines[i].replace(/^\d+\. /,'')); i++; out += '<li>'+it+subl()+'</li>'; } out += '</ol>'; continue; }
     if(l.startsWith('> ')){ out += '<div class="recuerda">'+inl(l.slice(2))+'</div>'; i++; continue; }
     if(l.startsWith('! ')){ out += '<div class="trampa">'+inl(l.slice(2))+'</div>'; i++; continue; }
-    if(l.startsWith('- ')){ out += '<ul>'; while(i<lines.length && lines[i].startsWith('- ')){ out += '<li>'+inl(lines[i].slice(2))+'</li>'; i++; } out += '</ul>'; continue; }
+    if(l.startsWith('- ')){ out += '<ul>'; while(i<lines.length && lines[i].startsWith('- ')){ const it = inl(lines[i].slice(2)); i++; out += '<li>'+it+subl()+'</li>'; } out += '</ul>'; continue; }
     if(l.startsWith('|')){
       const rows = []; while(i<lines.length && lines[i].startsWith('|')){ rows.push(lines[i]); i++; }
       const cells = r => r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());

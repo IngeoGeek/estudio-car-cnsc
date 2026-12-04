@@ -423,7 +423,7 @@ Toda la información en poder de la CAR es **pública** (Ley 1712, principio de 
 1. **Identificar** qué parte exacta está protegida y con qué norma.
 2. **Divulgación parcial (art. 21):** entregar una **versión pública** que oculte solo lo indispensable. No se niega todo el expediente por una página.
 3. **Rechazo motivado (Ley 1755, art. 25):** citar la norma, explicar el daño e informar los recursos.
-4. **Insistencia:** el ciudadano tiene 10 días; la CAR envía al juez o tribunal en 10 días; este decide en 10 (Ley 1755, art. 26).
+4. **Insistencia:** el ciudadano la presenta ante la CAR en 10 días; la CAR la remite sin demora y, por ser entidad del **orden nacional**, la decide el **Tribunal Administrativo** del lugar de los documentos (en la práctica, el de Cundinamarca) en 10 días (Ley 1755, art. 26; CPACA, art. 151, num. 5).
 
 ## Casos típicos en la CAR
 | Solicitud | Respuesta |

@@ -4,12 +4,12 @@ import json, base64, os, re, sys, shutil, hashlib
 from collections import Counter
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'content'))
-import base, m_agua, m_sanc, m_gest, m_datos, m_comp, m_sac, mm_agua, mm_control, mm_admin, mm_balance, mm_extra, mm_rewrite, ensayos, mm_inversion, mm_curso, mm_mipg, notas
+import base, m_agua, m_sanc, m_gest, m_datos, m_comp, m_sac, mm_agua, mm_control, mm_admin, mm_balance, mm_extra, mm_rewrite, ensayos, mm_inversion, mm_curso, mm_mipg, notas, notas_j, mm_juridico
 
-packs = m_gest.MODS[:1] + m_agua.MODS + m_gest.MODS[1:2] + m_sanc.MODS + m_gest.MODS[2:] + m_datos.MODS + m_comp.MODS + m_sac.MODS + mm_admin.MODS + mm_inversion.MODS + mm_mipg.MODS
+packs = m_gest.MODS[:1] + m_agua.MODS + m_gest.MODS[1:2] + m_sanc.MODS + m_gest.MODS[2:] + m_datos.MODS + m_comp.MODS + m_sac.MODS + mm_admin.MODS + mm_inversion.MODS + mm_mipg.MODS + mm_juridico.MODS
 mods = sorted([p['mod'] for p in packs], key=lambda m: int(m['n']))
 qs = [q for p in packs for q in p['qs']]
-for src in (mm_agua.QS, mm_control.QS, mm_admin.QS, mm_extra.QS, mm_inversion.QS, mm_curso.QS, mm_mipg.QS):
+for src in (mm_agua.QS, mm_control.QS, mm_admin.QS, mm_extra.QS, mm_inversion.QS, mm_curso.QS, mm_mipg.QS, mm_juridico.QS):
     for mid, lst in src.items():
         for q in lst:
             q['m'] = mid
@@ -39,15 +39,22 @@ for _p in packs:
     _p['mod']['micro'] += mm_curso.MICRO.get(_mid, [])
     for _i, _c in enumerate(mm_curso.CARDS.get(_mid, [])):
         _c = dict(_c); _c['m'] = _mid; _c['id'] = f'{_mid}k{_i+1:02d}'; cards.append(_c)
-base.LIB.extend(m_sac.LIB); base.LIB.extend(mm_admin.LIB); base.LIB.extend(mm_inversion.LIB); base.LIB.extend(mm_curso.LIB); base.LIB.extend(mm_mipg.LIB)
-ensayos.ENSAYOS.extend(mm_inversion.ENS); ensayos.ENSAYOS.extend(mm_curso.ENS)
+    _p['mod']['micro'] = [mm_juridico.REPL.get(_l['id'], _l) for _l in _p['mod']['micro']] + mm_juridico.MICRO.get(_mid, [])
+    for _i, _c in enumerate(mm_juridico.CARDS.get(_mid, [])):
+        _c = dict(_c); _c['m'] = _mid; _c['id'] = f'{_mid}j{_i+1:02d}'; cards.append(_c)
+base.LIB.extend(m_sac.LIB); base.LIB.extend(mm_admin.LIB); base.LIB.extend(mm_inversion.LIB); base.LIB.extend(mm_curso.LIB); base.LIB.extend(mm_mipg.LIB); base.LIB.extend(mm_juridico.LIB)
+ensayos.ENSAYOS.extend(mm_inversion.ENS); ensayos.ENSAYOS.extend(mm_curso.ENS); ensayos.ENSAYOS.extend(mm_juridico.ENS)
 for l in base.LIB:
     if l['id'] == 'L1437': l['arts'] = [{'a': a, 'r': r} for a, r in m_sac.L1437_EXTRA] + l['arts']
+for l in base.LIB:
+    if l['id'] in mm_juridico.EXTRA_ARTS: l['arts'] = l['arts'] + [{'a': a, 'r': r} for a, r in mm_juridico.EXTRA_ARTS[l['id']]]
+notas.NOTAS = [notas_j.N01 if n['id'] == 'N01' else n for n in notas.NOTAS] + notas_j.NOTAS_J
+notas.GRUPOS_N.insert(1, notas_j.GRUPO_J)
 LIBIDS = {l['id'] for l in base.LIB}
 
 def lib_of(n):
     n = n or ''
-    for k, v in [('Ley 1755', 'L1755'), ('Ley 1333', 'L1333'), ('Ley 2387', 'L2387'), ('Ley 1437', 'L1437'), ('Ley 99', 'L99'), ('Decreto 815', 'D815'), ('Decreto 1083', 'D815'), ('Ley 633', 'L633'), ('Decreto 1166', 'D1166'), ('Ley 1474', 'L1474'), ('Ley 2273', 'ESCAZU')]:
+    for k, v in [('Ley 1755', 'L1755'), ('Ley 1333', 'L1333'), ('Ley 2387', 'L2387'), ('Ley 1437', 'L1437'), ('Ley 99', 'L99'), ('Decreto 815', 'D815'), ('Decreto 1083', 'D815'), ('Ley 633', 'L633'), ('Decreto 1166', 'D1166'), ('Ley 1474', 'L1474'), ('Ley 2273', 'ESCAZU'), ('Decreto 2591', 'D2591'), ('Decreto 333', 'D333'), ('Ley 393', 'L393')]:
         if k in n: return v
     return ''
 

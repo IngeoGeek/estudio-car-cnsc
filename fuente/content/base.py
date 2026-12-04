@@ -25,7 +25,7 @@ FUN_250013 = [
  "Aplicar el sistema de gestión de la Corporación."]
 
 META = {
- "version": "1.8 · 3 dic 2026",
+ "version": "1.9 · 3 dic 2026",
  "opecs": [
   {"id": "250015", "nombre": "Profesional Especializado 2028-13 · Recurso hídrico (Direcciones Regionales)",
    "vacantes": 11, "sedes": ["Sabana Centro (Zipaquirá): 6", "Sumapaz (Fusagasugá): 3", "Gualivá (Villeta): 1", "Magdalena Centro (Vianí): 1"],
@@ -220,7 +220,9 @@ TERMINOS = """### Sancionatorio ambiental (Ley 1333 de 2009, con la Ley 2387 de 
 | Pruebas | 30 días, prorrogables una vez hasta 60 | Art. 26 |
 | Alegatos de conclusión | 10 días | CPACA art. 48 · Guía PGN |
 | Decisión de responsabilidad | 80 días | Art. 27 (L. 2387 art. 9) |
-| Duración máxima del procedimiento iniciado | 5 años, prorrogables | Art. 10 par. (L. 2387 art. 18) |
+| Duración máxima del procedimiento iniciado | 5 años, prorrogables hasta por otro tanto; si vence, pierde competencia | Art. 10 par. (L. 2387 art. 18) |
+| Reposición contra cesación o negativa de pruebas | 10 días; se decide en 2 meses (silencio negativo) | CPACA arts. 76 y 86 |
+| Multas por no cumplir una medida preventiva | Sucesivas, de 1 a 500 SMMLV | CPACA art. 90 |
 | Caducidad de la acción | 20 años desde el hecho (o desde que cesó si es continuado) | Art. 10 |
 | Recurso contra la sanción | 10 días; se decide en 1 año o hay silencio positivo | CPACA arts. 76 y 52 |
 | Suspensión por corrección o compensación | Evaluar en 1 mes; garantía en 5 días hábiles; hasta 2 años + 1 | Art. 18A |
@@ -260,7 +262,34 @@ TERMINOS = """### Sancionatorio ambiental (Ley 1333 de 2009, con la Ley 2387 de 
 | Informe de control interno sobre quejas y reclamos | Semestral | Ley 1474, art. 76 |
 | Información ambiental | 10 días hábiles | Ley 99, art. 74 |
 | Información ambiental según Escazú (máximo regional) | 30 días hábiles (+10 excepcional) | Ley 2273, Acuerdo art. 5 |
-| Edicto de audiencia pública ambiental | Al menos 30 días antes de la decisión; fijado 10 días | Decreto 1076, 2.2.2.4.1.x |
+| Edicto de audiencia pública ambiental | Al menos 30 días hábiles antes de la decisión; fijado 10 días hábiles | Decreto 1076, art. 2.2.2.4.1.7 |
+
+### Insistencia, tutela y acciones frente a la CAR
+| Actuación | Término | Fuente |
+|---|---|---|
+| Presentar la insistencia (ante la CAR) | En la notificación o 10 días siguientes | Ley 1755, art. 26 |
+| Tribunal Administrativo decide la insistencia (CAR = orden nacional) | 10 días, única instancia | Ley 1755, art. 26 · CPACA art. 151 num. 5 |
+| Tutela: informe de la accionada | 1 a 3 días | Decreto 2591, art. 19 |
+| Tutela: fallo | 10 días desde la presentación | Decreto 2591, art. 29 |
+| Tutela: cumplimiento | Máximo 48 horas | Decreto 2591, arts. 27 y 29 |
+| Tutela: impugnación | 3 días; no suspende el cumplimiento | Decreto 2591, art. 31 |
+| Tutela: segunda instancia | 20 días | Decreto 2591, art. 32 |
+| Tutela transitoria: acción ordinaria | 4 meses | Decreto 2591, art. 8 |
+| Desacato | Se resuelve en máximo 10 días; consulta en 3 | Decreto 2591, art. 52 · C-367 de 2014 |
+| Acción popular: reclamación previa | 15 días | CPACA, art. 144 |
+| Acción de cumplimiento: renuencia | 10 días | Ley 393, art. 8 |
+| Nulidad y restablecimiento | 4 meses | CPACA, art. 164 |
+| Revocatoria directa | Se resuelve en 2 meses, sin recurso | CPACA, art. 95 |
+
+### Audiencia pública ambiental (Decreto 1076, arts. 2.2.2.4.1.1 y ss.)
+| Paso | Término |
+|---|---|
+| Decidir si se convoca | 15 días hábiles |
+| Edicto | Al menos 30 días hábiles antes de la decisión; fijado 10 días hábiles |
+| Estudios disponibles | Al menos 20 días calendario antes |
+| Reunión informativa | Al menos 10 días hábiles antes |
+| Inscripción de intervinientes | Hasta 3 días hábiles antes |
+| Acta | 5 días hábiles después |
 
 ### Permiso de vertimientos (Decreto 1076, art. 2.2.3.3.5.5)
 | Paso | Término |
@@ -309,7 +338,7 @@ TERMINOS = """### Sancionatorio ambiental (Ley 1333 de 2009, con la Ley 2387 de 
 """
 
 ORDEN = {
- "250015": ["M02","M03","M04","M05","M07","M08","M06","M20","M09","M17","M13","M11","M01","M21","M12","M10","M19","M16","M18","M14","M15"],
- "250013": ["M10","M16","M19","M07","M08","M01","M17","M06","M20","M02","M03","M04","M11","M12","M09","M18","M21","M05","M13","M14","M15"],
- "ambas":  ["M07","M08","M02","M03","M10","M16","M19","M04","M06","M20","M17","M05","M09","M01","M18","M21","M11","M12","M13","M14","M15"],
+ "250015": ["M02","M03","M04","M05","M07","M08","M06","M20","M09","M17","M13","M11","M01","M21","M12","M10","M19","M22","M16","M18","M14","M15"],
+ "250013": ["M10","M16","M19","M22","M07","M08","M01","M17","M06","M20","M02","M03","M04","M11","M12","M09","M18","M21","M05","M13","M14","M15"],
+ "ambas":  ["M07","M08","M02","M03","M10","M16","M19","M22","M04","M06","M20","M17","M05","M09","M01","M18","M21","M11","M12","M13","M14","M15"],
 }
