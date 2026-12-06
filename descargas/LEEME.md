@@ -1,4 +1,4 @@
-# App «Estudio CAR · CNSC» (PWA sin internet) — versión 1.9, 3 dic 2026
+# App «Estudio CAR · CNSC» (PWA sin internet) — versión 2.0, 6 dic 2026
 
 **Qué es:** aplicación web instalable en Android para preparar las OPEC **250015** (Profesional Especializado 2028-13, recurso hídrico; 11 vacantes: Sabana Centro 6, Sumapaz 3, Gualivá 1, Magdalena Centro 1) y **250013** (SAC técnica; 2 vacantes: Bogotá-La Calera 1, Gualivá 1) de la CAR Cundinamarca.
 
@@ -22,22 +22,28 @@ Se imita el formato; no se copian preguntas de ningún cuestionario. Las opcione
 
 El banco externo de 360 preguntas sigue con 3 opciones, sin verificar y apagado por defecto.
 
-## Contenido (v1.9)
-- 22 módulos, 70 microlecciones, 278 fichas y 46 normas.
-- Pestaña **Leer** con 20 ensayos de casos por tema, los guiones de las audioclases y **18 notas clave**, en cinco grupos:
-  - plazos, recursos y órdenes (petición, recursos e insistencia; órdenes de prioridad);
-  - **sancionatorio, licencias y acciones judiciales** (nuevo): ¿ante la CAR o ante el juez?; medidas preventivas; flagrancia; prueba válida; línea de tiempo del sancionatorio; audiencia pública ambiental; tutela;
-  - calidad del agua y muestreo;
-  - Excel y Power BI;
-  - información pública.
-- **M22 Tutela y acciones judiciales frente a la CAR** (nuevo): 4 lecciones, 8 casos y 13 fichas.
-- Lecciones nuevas: clasificación de medidas preventivas y cómo se configura la flagrancia (M07); prueba válida y recursos del sancionatorio (M08); audiencia pública ambiental (M06); vía administrativa frente a vía judicial (M10). 16 casos nuevos en esos módulos.
-- Tabla de términos ampliada: insistencia, tutela, acciones populares y de cumplimiento, audiencia pública.
-- **M21 MIPG:** 3 lecciones, 13 casos y 12 fichas.
-- 6 pódcast (25 MB) que se guardan solos sin conexión. El audio se detiene al salir de la vista.
-- 893 preguntas:
-  - 533 propias en estilo examen: 505 verificadas y 28 marcadas «verificar»;
-  - 360 del banco externo.
+## Contenido (v2.0)
+- 23 módulos, 73 microlecciones, 278 fichas y 46 normas.
+- 905 preguntas: 545 propias en estilo examen (517 verificadas y 28 marcadas «verificar») y 360 del banco externo.
+- **72 preguntas y respuestas del sector ambiente** (nuevo en v2.0), en tres ejes y doce subtemas:
+  - recurso hídrico: concesiones, vertimientos, tasas ambientales, cuencas;
+  - recurso biótico y suelo: fauna, flora, bosques, páramos;
+  - recurso aire y residuos: emisiones, calidad del aire, ruido, residuos.
+  Se repasan en Practicar → «Preguntas y respuestas del sector ambiente»: pregunta, respuesta, norma y botones «Lo sabía» o «Repasar»; las marcadas para repasar vuelven primero. 54 verificadas y 18 marcadas «verificar».
+- **M23 Preguntas y respuestas del sector ambiente:** 3 lecciones en cifras (una por eje), 12 casos estilo examen y el repaso de las 72 preguntas.
+- Pestaña **Leer** con 20 ensayos de casos, los guiones de las audioclases y 18 notas clave.
+- 6 pódcast que se guardan solos sin conexión.
+- Corrección general: el recuadro «Para recordarlo» ya no repite su título.
+
+## Novedades v2.0 (verificadas en fuente oficial)
+- Resolución 2254 de 2017: PM10 50 anual y 75 diario; PM2,5 25 anual y 37 diario; metas 2030; niveles de prevención, alerta y emergencia.
+- Resolución 627 de 2006: horarios (diurno 7:01-21:00; nocturno 21:01-7:00) y estándares de emisión de ruido.
+- Decreto 4741 de 2005 y Resolución 1362 de 2007: categorías de generadores de RESPEL (1.000, 100 y 10 kg/mes).
+- Ley 1930 de 2018: delimitación (1:25.000), prohibiciones, plan de manejo en 4 años, reconversión.
+- Decreto 1155 de 2017: fórmula de la TUA y topes del factor regional (7 y 12).
+- Decreto 1076: término de concesiones (10 y 50 años), de permisos de vertimiento (10) y de emisiones (5); clases de aprovechamiento forestal; fases del POMCA.
+- Resoluciones 0472 de 2017 y 1257 de 2021 (RCD: gran generador desde 2.000 m²), 0126 de 2024 (especies amenazadas), 1909 de 2017 (SUNL), 1971 de 2019 (libro forestal) y Ley 2232 de 2022 (plásticos).
+- Quedan con «verificar», entre otros: si los usuarios conectados al alcantarillado necesitan permiso de vertimiento (hay conceptos encontrados), el texto vigente del art. 52 de la Ley 1333 (fauna), la Resolución 1433 de 2004 (PSMV), el ICA y los mapas de ruido.
 
 ## Novedades v1.9 (verificadas)
 - **Insistencia contra la CAR:** la decide el **Tribunal Administrativo** del lugar de los documentos, en única instancia, porque la CAR es del orden nacional (CPACA, art. 151, num. 5, mod. Ley 2080 de 2021; Corte Constitucional, C-593 de 1995). El juez administrativo solo conoce la de autoridades municipales o distritales (CPACA, art. 154, num. 1).
@@ -114,3 +120,4 @@ Ponderación de referencia: Acuerdo CNSC 188 de 2026, art. 16 (60 / 20 / 20, mí
 - M20 Inversión forzosa del 1 %
 - M21 MIPG
 - M22 Tutela y acciones judiciales
+- M23 Preguntas y respuestas del sector ambiente

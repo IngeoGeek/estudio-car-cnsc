@@ -33,7 +33,7 @@ function md(src){
     if(l.startsWith('### ')){ out += '<h3>'+inl(l.slice(4))+'</h3>'; i++; continue; }
     if(l.startsWith('## ')){ out += '<h2>'+inl(l.slice(3))+'</h2>'; i++; continue; }
     if(/^\d+\. /.test(l)){ out += '<ol>'; while(i<lines.length && /^\d+\. /.test(lines[i])){ const it = inl(lines[i].replace(/^\d+\. /,'')); i++; out += '<li>'+it+subl()+'</li>'; } out += '</ol>'; continue; }
-    if(l.startsWith('> ')){ out += '<div class="recuerda">'+inl(l.slice(2))+'</div>'; i++; continue; }
+    if(l.startsWith('> ')){ out += '<div class="recuerda">'+inl(l.slice(2).replace(/^Para recordarlo:\s*/i,''))+'</div>'; i++; continue; }
     if(l.startsWith('! ')){ out += '<div class="trampa">'+inl(l.slice(2))+'</div>'; i++; continue; }
     if(l.startsWith('- ')){ out += '<ul>'; while(i<lines.length && lines[i].startsWith('- ')){ const it = inl(lines[i].slice(2)); i++; out += '<li>'+it+subl()+'</li>'; } out += '</ul>'; continue; }
     if(l.startsWith('|')){
@@ -82,8 +82,8 @@ const Store = (() => {
 
 /* ---------- estado ---------- */
 const DEF_SETTINGS = { theme:'auto', fs:16, focus:'250015', goalMin:90, examDate:'', startDate:'', banco360:false, rate:1, voice:'', ai:{prov:'gemini', key:'', model:'gemini-flash-latest', base:'https://openrouter.ai/api/v1', omodel:''}, simN:40, simMin:60, sound:true, name:'' };
-const S = { settings:{...DEF_SETTINGS}, qs:{}, cards:{}, lessons:{}, sims:[], days:{}, xp:0, imports:[], badges:{}, last:{}, audios:[] };
-const KEYS = ['settings','qs','cards','lessons','sims','days','xp','imports','badges','last','audios'];
+const S = { settings:{...DEF_SETTINGS}, qs:{}, cards:{}, lessons:{}, sims:[], days:{}, xp:0, imports:[], badges:{}, last:{}, audios:[], pyr:{} };
+const KEYS = ['settings','qs','cards','lessons','sims','days','xp','imports','badges','last','audios','pyr'];
 const dirty = new Set(); let saveT = null;
 function save(k){ dirty.add(k); clearTimeout(saveT); saveT = setTimeout(flush, 400); }
 async function flush(){ const ks = [...dirty]; dirty.clear(); for(const k of ks){ try{ await Store.set(k, S[k]); }catch(e){ console.warn('save', k, e); } } }
@@ -257,8 +257,8 @@ function parseHash(){ const h = decodeURIComponent(location.hash.replace(/^#/, '
 function stopAllAudio(){ try{ stopSpeak(); }catch(e){} document.querySelectorAll('audio').forEach(a => { try{ a.pause(); }catch(e){} }); }
 window.addEventListener('hashchange', () => { const prev = route; parseHash(); if(prev !== route && ['audio','mod','ens','guion'].includes(prev)) stopAllAudio(); render(); window.scrollTo(0,0); });
 
-const TITLES = { inicio:'Estudio CAR · CNSC', ruta:'Ruta de aprendizaje', mod:'Módulo', lec:'Microlección', practica:'Practicar', quiz:'Pregunta', res:'Resultados', fichas:'Fichas', mas:'Más herramientas', biblio:'Biblioteca normativa', ley:'Norma', terminos:'Tabla de términos', stats:'Estadísticas', cal:'Calendario', audio:'Escuchar',leer:'Leer y aprender',notas:'Notas clave',nota:'Nota clave',ens:'Lectura',guion:'Guion de la audioclase', ia:'Tutor IA', datos:'Importar y exportar', ajustes:'Ajustes', info:'OPEC y ejes', mapa:'Mapa conceptual', logros:'Logros', banco:'Banco de preguntas' };
-const TABOF = { inicio:'inicio', ruta:'ruta', mod:'ruta', lec:'ruta', mapa:'ruta', practica:'practica', quiz:'practica', res:'practica', fichas:'practica', banco:'practica', leer:'leer', notas:'leer', nota:'leer', ens:'leer', guion:'leer', audio:'leer' };
+const TITLES = { inicio:'Estudio CAR · CNSC', ruta:'Ruta de aprendizaje', mod:'Módulo', lec:'Microlección', practica:'Practicar', quiz:'Pregunta', res:'Resultados', fichas:'Fichas', mas:'Más herramientas', biblio:'Biblioteca normativa', ley:'Norma', terminos:'Tabla de términos', stats:'Estadísticas', cal:'Calendario', audio:'Escuchar',leer:'Leer y aprender',notas:'Notas clave',nota:'Nota clave',ens:'Lectura',guion:'Guion de la audioclase', ia:'Tutor IA', datos:'Importar y exportar', ajustes:'Ajustes', info:'OPEC y ejes', mapa:'Mapa conceptual', logros:'Logros', banco:'Banco de preguntas', pyr:'Preguntas y respuestas' };
+const TABOF = { inicio:'inicio', ruta:'ruta', mod:'ruta', lec:'ruta', mapa:'ruta', practica:'practica', quiz:'practica', res:'practica', fichas:'practica', banco:'practica', pyr:'practica', leer:'leer', notas:'leer', nota:'leer', ens:'leer', guion:'leer', audio:'leer' };
 
 function render(){
   const tab = TABOF[route] || 'mas';
@@ -358,6 +358,7 @@ VIEWS.mod = id => {
       <li class="${m.micro.every(l => S.lessons[l.id])?'done':''}" data-go="lec-${(m.micro.find(l => !S.lessons[l.id])||m.micro[0]).id}"><b>Estudiar las microlecciones</b> <span class="tiny muted">· ${m.micro.filter(l => S.lessons[l.id]).length} de ${m.micro.length}</span></li>
       <li data-go="mapa-${id}"><b>Repasar el mapa conceptual</b></li>
       ${notasOf(id).map(n => `<li class="${S.lessons[n.id]?'done':''}" data-go="nota-${n.id}"><b>Nota clave:</b> ${esc(n.t)}</li>`).join('')}
+      ${id==='M23' ? `<li data-go="pyr"><b>Preguntas y respuestas</b> <span class="tiny muted">· ${PYR.filter(p => S.pyr[p.id] && S.pyr[p.id].k).length} de ${PYR.length} sabidas</span></li>` : ''}
       <li data-act="cardsMod" data-m="${id}"><b>Fichas del tema</b> <span class="tiny muted">· ${cn}</span></li>
       <li data-act="startMod" data-m="${id}"><b>Practicar casos</b> <span class="tiny muted">· ${qn} preguntas</span></li>
       ${qn>=8 ? `<li data-act="startModSim" data-m="${id}"><b>Mini simulacro cronometrado</b> <span class="tiny muted">· 15 preguntas</span></li>` : ''}
@@ -417,7 +418,8 @@ VIEWS.practica = () => {
     <button class="btn" data-act="startAdaptive">Sesión adaptativa (15)</button>
     <button class="btn" data-act="startErrors">Repasar mis errores</button>
     <button class="btn" data-act="startDue">Lo que toca hoy</button>
-    <button class="btn" data-go="banco">Ver banco completo</button></div>
+    <button class="btn" data-go="banco">Ver banco completo</button>
+    <button class="btn ok" data-go="pyr">Preguntas y respuestas del sector ambiente <span class="chip">${PYR.length}</span></button></div>
   <div class="card"><h3>Últimos simulacros</h3>${sims.length ? sims.map(s => `<div class="between small" style="padding:6px 0"><span>${esc(s.date)} · ${s.n} preguntas · ${fmtMin(s.sec)}</span><b style="color:${s.ok/s.n>=.8?'var(--ok)':s.ok/s.n>=.65?'var(--warn)':'var(--bad)'}">${pct(s.ok,s.n)}%</b></div>`).join('') : '<p class="muted small">Aún no hay simulacros.</p>'}</div>`;
 };
 
@@ -531,6 +533,31 @@ function flashHtml(){
   ${FL.flip ? `<div class="grades">${[[0,'Otra vez','<1 min','red'],[3,'Difícil','','yel'],[4,'Bien','','ok'],[5,'Fácil','','pri']].map(([g,t,s,cl]) => `<button class="btn ${cl}" data-act="grade" data-g="${g}">${t}<small>${s || nextIntLabel(c.id, g)}</small></button>`).join('')}</div>` : `<button class="btn pri full" data-act="flip">Mostrar respuesta</button>`}`;
 }
 function nextIntLabel(id, g){ const c = S.cards[id] || { ef:2.5, int:0, reps:0 }; const reps = c.reps+1; const i = reps === 1 ? 1 : reps === 2 ? (g===5?4:3) : Math.round(c.int*c.ef*(g===3?.8:g===5?1.25:1)); return i+' d'; }
+
+
+/* ---------- preguntas y respuestas (M23) ---------- */
+const PYR = DATA.pyr || [], PYRMAP = Object.fromEntries(PYR.map(p => [p.id, p])), EJES = DATA.ejes || [];
+const PYSUB = Object.fromEntries(EJES.flatMap(([e, t, c, subs]) => subs.map(([s, st]) => [s, st])));
+const pySabe = id => !!(S.pyr[id] && S.pyr[id].k);
+let PY = null;
+VIEWS.pyr = () => {
+  if(PY && PY.list.length && PY.i < PY.list.length) return pyItemHtml();
+  const known = PYR.filter(p => pySabe(p.id)).length;
+  return `<div class="card sky"><h2>Preguntas y respuestas del sector ambiente</h2><p class="small">Lee la pregunta y respóndela en voz alta o mentalmente antes de ver la respuesta. Después marca <b>Lo sabía</b> o <b>Repasar</b>: las que marques para repasar vuelven primero.</p>
+    <div class="grid3"><div class="stat"><b>${known}</b><span>sabidas</span></div><div class="stat"><b>${PYR.length-known}</b><span>pendientes</span></div><div class="stat"><b>${PYR.length}</b><span>total</span></div></div>
+    <div class="grid2" style="margin-top:12px"><button class="btn pri" data-act="pyStart" data-s="*">Repasar pendientes</button><button class="btn" data-act="pyStart" data-s="?">10 al azar</button></div></div>
+  ${EJES.map(([e, t, c, subs]) => `<h2 class="grp">${esc(t)}</h2><div class="card tight" style="background:${c};color:#111536">${subs.map(([s, st]) => { const ps = PYR.filter(p => p.s === s); const k = ps.filter(p => pySabe(p.id)).length; return `<div class="between" style="padding:6px 0"><span class="small"><b>${esc(st)}</b> · ${k} de ${ps.length} sabidas</span><button class="btn sm" data-act="pyStart" data-s="${s}">Repasar</button></div>`; }).join('')}</div>`).join('')}
+  <button class="btn full" data-go="mod-M23">Módulo 23: lecciones en cifras y casos estilo examen</button>`;
+};
+function pyItemHtml(){
+  const p = PYRMAP[PY.list[PY.i]];
+  return `<div class="between small"><span>${PY.i+1} / ${PY.list.length} · ${esc(PYSUB[p.s]||'')}</span><button class="btn sm ghost" data-act="pyStop">Salir</button></div>
+  <div class="card"><div class="tiny muted">Pregunta ${PYR.indexOf(p)+1}${p.v===false?' · <span class="chip pend">verificar</span>':''}</div><h2 style="margin-top:6px">${esc(p.q)}</h2></div>
+  ${PY.show ? `<div class="card lesson"><div class="tiny muted">Respuesta</div>${md(p.a + (p.r ? '\n\n> ' + p.r : ''))}<p class="tiny muted" style="margin-top:8px">${esc(p.n)}</p></div>
+  <div class="grid2"><button class="btn yel" data-act="pyGrade" data-k="0">Repasar</button><button class="btn ok" data-act="pyGrade" data-k="1">Lo sabía</button></div>`
+  : `<button class="btn pri full" data-act="pyShow">Ver respuesta</button>`}`;
+}
+function pyOrder(arr){ const rep = arr.filter(p => S.pyr[p.id] && !S.pyr[p.id].k), nuevas = arr.filter(p => !S.pyr[p.id]); return rep.concat(shuffle(nuevas)).map(p => p.id); }
 
 /* ---------- más ---------- */
 VIEWS.mas = () => {
@@ -932,6 +959,10 @@ const ACT = {
   audBack: () => { Audio_.idx = Math.max(0, Audio_.idx - 3); speechSynthesis.cancel(); setTimeout(() => { if(Audio_.playing) speakNext(); }, 120); },
   playBlob: async d => { const b = await Store.get('aud:'+d.id, 'blobs'); const p = $('#player'); if(b && p){ p.classList.remove('hide'); p.src = URL.createObjectURL(b); p.play().catch(()=>{}); } },
   delBlob: async d => { await Store.del('aud:'+d.id, 'blobs'); S.audios = S.audios.filter(a => a.id !== d.id); save('audios'); render(); },
+  pyStart: d => { let ids; if(d.s === '?') ids = shuffle(PYR.map(p => p.id)).slice(0, 10); else if(d.s === '*') ids = pyOrder(PYR); else { const ps = PYR.filter(p => p.s === d.s); ids = pyOrder(ps); if(!ids.length) ids = ps.map(p => p.id); } if(!ids.length){ toast('No quedan pendientes. Use «10 al azar» para repasar.'); return; } PY = { list: ids, i:0, show:false }; go('pyr'); render(); },
+  pyShow: () => { if(!PY) return; PY.show = true; render(); },
+  pyGrade: d => { const id = PY.list[PY.i], k = +d.k; const prev = S.pyr[id] || { n:0 }; S.pyr[id] = { k, n: prev.n + 1, d: today() }; save('pyr'); addXP(k ? 2 : 1, 'pyr'); if(!k && PY.list.indexOf(id, PY.i + 1) < 0) PY.list.push(id); PY.i++; PY.show = false; if(PY.i >= PY.list.length){ PY = null; toast('Repaso terminado.'); } render(); },
+  pyStop: () => { PY = null; render(); },
   cardsMod: d => { const list = shuffle(CARDS.filter(c => c.m === d.m).map(c => c.id)); FL = { list, i:0, flip:false }; go('fichas'); render(); },
   flashStart: () => { FL = { list: shuffle(cardsDue().map(c => c.id)).slice(0, 40), i:0, flip:false }; render(); },
   flashStop: () => { FL = null; render(); },
