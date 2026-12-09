@@ -1,4 +1,4 @@
-# App «Estudio CAR · CNSC» (PWA sin internet) — versión 2.0, 6 dic 2026
+# App «Estudio CAR · CNSC» (PWA sin internet) — versión 2.1, 8 dic 2026
 
 **Qué es:** aplicación web instalable en Android para preparar las OPEC **250015** (Profesional Especializado 2028-13, recurso hídrico; 11 vacantes: Sabana Centro 6, Sumapaz 3, Gualivá 1, Magdalena Centro 1) y **250013** (SAC técnica; 2 vacantes: Bogotá-La Calera 1, Gualivá 1) de la CAR Cundinamarca.
 
@@ -22,18 +22,26 @@ Se imita el formato; no se copian preguntas de ningún cuestionario. Las opcione
 
 El banco externo de 360 preguntas sigue con 3 opciones, sin verificar y apagado por defecto.
 
-## Contenido (v2.0)
+## Contenido (v2.1)
 - 23 módulos, 73 microlecciones, 278 fichas y 46 normas.
-- 905 preguntas: 545 propias en estilo examen (517 verificadas y 28 marcadas «verificar») y 360 del banco externo.
+- 935 preguntas: 575 propias en estilo examen (547 verificadas y 28 marcadas «verificar») y 360 del banco externo.
 - **72 preguntas y respuestas del sector ambiente** (nuevo en v2.0), en tres ejes y doce subtemas:
   - recurso hídrico: concesiones, vertimientos, tasas ambientales, cuencas;
   - recurso biótico y suelo: fauna, flora, bosques, páramos;
   - recurso aire y residuos: emisiones, calidad del aire, ruido, residuos.
   Se repasan en Practicar → «Preguntas y respuestas del sector ambiente»: pregunta, respuesta, norma y botones «Lo sabía» o «Repasar»; las marcadas para repasar vuelven primero. 54 verificadas y 18 marcadas «verificar».
 - **M23 Preguntas y respuestas del sector ambiente:** 3 lecciones en cifras (una por eje), 12 casos estilo examen y el repaso de las 72 preguntas.
-- Pestaña **Leer** con 20 ensayos de casos, los guiones de las audioclases y 18 notas clave.
+- Pestaña **Leer** con 20 ensayos de casos, los guiones de las audioclases y 19 notas clave.
 - 6 pódcast que se guardan solos sin conexión.
 - Corrección general: el recuadro «Para recordarlo» ya no repite su título.
+
+## Novedades v2.1 (8 dic 2026)
+- **Explicación ampliada** al responder (La regla, Interpretación, En este caso y Las trampas) en los casos nuevos y en los bancos importados que la traigan (campo `ex`).
+- **Banco ampliado:** 30 casos nuevos de nivel alto, escritos en la CAR, sobre el CPACA (delegación, recursos y queja, firmeza, pérdida de ejecutoriedad, revocatoria con o sin consentimiento, silencios, notificación electrónica y por aviso, conducta concluyente, terceros), tutela y medios de control, planeación (Ley 152, Plan de Acción Cuatrienal frente al plan de acción anual, fases de proyectos), MIPG (controles, control interno, cierre de acciones, cadena de valor), POMCA y riesgo en el POT, y destinación de la tasa retributiva y de la TUA.
+- **Nota N19:** «CPACA: notificar, quedar en firme, silencios y revocatoria».
+- **Bancos importados:** botón «Practicar» por banco; el nombre del banco se toma del archivo JSON.
+- **Mis audios:** carga de varios archivos, orden por nombre, recuerda el minuto, reproducción en cadena y velocidad propia.
+- El progreso guardado se conserva al actualizar (probado de la v2.0 a la v2.1).
 
 ## Novedades v2.0 (verificadas en fuente oficial)
 - Resolución 2254 de 2017: PM10 50 anual y 75 diario; PM2,5 25 anual y 37 diario; metas 2030; niveles de prevención, alerta y emergencia.

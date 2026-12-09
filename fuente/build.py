@@ -76,6 +76,22 @@ import conv
 faltan = [q['id'] for q in qs if q.get('est') != 'mm' and not conv.apply(q)]
 print('sin convertir:', faltan)
 
+# ---- banco ampliado v2.1: content/banco/x_Mnn.py con QS (MQ) y EX (explicación ampliada); ids nuevos ----
+import glob, importlib
+BANCO_EX, BANCO_IDS = {}, []
+for _f in sorted(glob.glob(os.path.join(ROOT, 'content', 'banco', 'x_M*.py'))):
+    _mod = importlib.import_module('banco.' + os.path.basename(_f)[:-3])
+    _mid = os.path.basename(_f)[2:-3]
+    for q in _mod.QS:
+        q['m'] = _mid; q['src'] = 'banco-2026-12'; qs.append(q); BANCO_IDS.append(q['id'])
+    BANCO_EX.update(_mod.EX)
+from banco.balance_banco import SHORT as BANCO_SHORT
+for q in qs:
+    if q['id'] in BANCO_EX: q['ex'] = BANCO_EX[q['id']].strip()
+    if q['id'] in BANCO_SHORT: q['o'][0]['t'] = BANCO_SHORT[q['id']]
+    if q.get('src') == 'banco-2026-12' and q['o'][0]['fb'].startswith('Correcto. '): q['o'][0]['fb'] = q['o'][0]['fb'][10:]
+assert not set(BANCO_EX) - set(BANCO_IDS), set(BANCO_EX) - set(BANCO_IDS)
+
 # ---- banco externo 360 (sin verificar, apagado por defecto) ----
 bank = json.load(open(os.path.join(ROOT, 'datos', 'banco_360.json'), encoding='utf-8'))
 EJE = {1: 'M10', 2: 'M08', 3: 'M06', 4: 'M11', 5: 'M01', 6: 'M14'}
@@ -96,6 +112,14 @@ for q in qs:
     if sum(o['ok'] for o in q['o']) != 1: err.append('correctas != 1 en ' + q['id'])
     if q['m'] not in MIDS: err.append('módulo inexistente ' + q['id'])
     if q.get('lib') and q['lib'] not in LIBIDS: err.append('lib inexistente ' + q['id'] + ' ' + q['lib'])
+_LOW = re.compile(r'^(?:[a-záéíóúñü¿]|CAR\b|POT\b|POMCA\b|PAC\b|MIPG\b)')
+for q in qs:
+    if q.get('src') != 'banco-2026-12': continue
+    if len(q['o']) != 4: err.append('banco: no tiene 4 opciones ' + q['id'])
+    if any(not o.get('fb') for o in q['o']): err.append('banco: opción sin explicación ' + q['id'])
+    if len(q.get('ex', '')) < 400: err.append('banco: explicación ampliada corta o ausente ' + q['id'])
+    if any(not _LOW.match(o['t']) for o in q['o']): err.append('banco: opción no empieza en minúscula ' + q['id'])
+    if not all(k in q['ex'] for k in ('**La regla.**', '**Interpretación.**', '**En este caso.**', '**Las trampas.**')): err.append('banco: ex sin las cuatro partes ' + q['id'])
 for m in mods:
     for l in m['micro']:
         for f in l['fuentes']:
@@ -110,6 +134,9 @@ new = [q for q in qs if q['src'] == 'claude-2026-12']
 longest = sum(1 for q in new if len(q['o'][0]['t']) == max(len(o['t']) for o in q['o']))
 print(f'módulos {len(mods)} · lecciones {sum(len(m["micro"]) for m in mods)} · preguntas {len(qs)} (nuevas {len(new)}, simulador {sum(q["src"]=="simulador-car" for q in qs)}, banco360 {sum(q["src"]=="banco-360" for q in qs)}) · fichas {len(cards)} · normas {len(base.LIB)}')
 print(f'correcta más larga en {longest}/{len(new)} nuevas ({100*longest//max(1,len(new))} %)')
+_bq = [q for q in qs if q.get('src') == 'banco-2026-12']
+_bl = sum(1 for q in _bq if len(q['o'][0]['t']) == max(len(o['t']) for o in q['o']))
+print(f'banco ampliado: {len(_bq)} casos · correcta más larga {_bl} ({100*_bl//max(1,len(_bq))} %) · ex promedio {sum(len(q["ex"]) for q in _bq)//max(1,len(_bq))} caracteres')
 print('por módulo:', dict(Counter(q['m'] for q in qs if q['src'] != 'banco-360')))
 
 PODS = [

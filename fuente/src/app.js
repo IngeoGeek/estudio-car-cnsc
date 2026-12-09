@@ -466,7 +466,7 @@ VIEWS.quiz = () => {
 function fundHtml(q){
   const lib = q.lib && LMAP[q.lib];
   const url = q.url || (lib && lib.url);
-  return `<div class="fund"><dl>
+  return `${q.ex ? `<div class="lesson exp"><h3>Explicación ampliada</h3>${md(q.ex)}</div>` : ''}<div class="fund"><dl>
     <dt>Fundamento</dt><dd><b>${esc(q.n||'—')}</b>${q.art ? ' · '+esc(q.art) : ''}</dd>
     <dt>Fuente oficial</dt><dd>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(lib ? lib.ent : 'Abrir fuente')}</a>` : esc(lib ? lib.ent : (q.fuente || 'Conocimiento técnico (no normativo)'))}${lib ? ` · <a href="#ley-${lib.id}">en la biblioteca</a>` : ''}</dd>
     <dt>Dificultad · Bloom · Familia</dt><dd><span class="diff">${'●'.repeat(q.d||2)}${'○'.repeat(3-(q.d||2))}</span> · nivel ${q.b||3} · ${esc(FAM[q.f]||q.f||'—')}</dd>
@@ -474,7 +474,7 @@ function fundHtml(q){
   </dl>${q.r ? `<div class="recuerda" style="margin-bottom:0">${esc(q.r)}</div>` : ''}</div>`;
 }
 const FAM = { quien:'¿Quién es competente?', quesigue:'¿Qué sigue?', cuando:'¿Cuándo? (plazos)', quepasa:'¿Qué pasa si…?', mejor:'¿Qué es lo mejor?', contrastado:'Caso contrastado', comprension:'Comprensión situada', calculo:'Cálculo aplicado' };
-const SRCN = { 'claude-2026-12':'Banco nuevo (dic. 2026)', 'simulador-car':'Simulador CAR (días 1-4)', 'banco-360':'Banco externo 360', 'import':'Importada' };
+const SRCN = { 'claude-2026-12':'Banco nuevo (dic. 2026)', 'simulador-car':'Simulador CAR (días 1-4)', 'banco-360':'Banco externo 360', 'import':'Importada', 'banco-2026-12':'Banco ampliado (v2.1)', 'mision-merito':'Banco privado importado', 'estilo-examen':'Estilo examen' };
 
 AFTER.quiz = () => {
   clearInterval(window.__tm);
@@ -738,16 +738,32 @@ VIEWS.audio = () => {
   <div class="card"><h3>Audioclases por módulo</h3>${MODS.map(m => m.audio ? `<div class="between" style="padding:6px 0"><span class="small"><b>${esc(m.n)}.</b> ${esc(m.audio.t)}</span><span class="row"><button class="btn sm" data-act="playMod" data-m="${m.id}">▶ Escuchar</button><button class="btn sm ghost" data-go="guion-${m.id}">Leer</button></span></div>` : '').join('')}
     <button class="btn yel full" style="margin-top:8px" data-act="playAll">Modo radio: todas en cola</button></div>
   ${podHtml()}
-  <div class="card"><h3>Mis audios</h3><p class="small muted">Carga audios propios (por ejemplo, los resúmenes de NotebookLM). Quedan guardados en el teléfono.</p>
-    <input type="file" id="audFile" accept="audio/*" multiple>
-    <div id="myAud">${S.audios.map(a => `<div class="between" style="padding:6px 0"><span class="small">${esc(a.name)}</span><span class="row"><button class="btn sm" data-act="playBlob" data-id="${a.id}">▶</button><button class="btn sm ghost" data-act="delBlob" data-id="${a.id}">✕</button></span></div>`).join('')}</div>
-    <audio id="player" controls style="width:100%;margin-top:8px" class="${S.audios.length?'':'hide'}"></audio></div>`;
+  <div class="card"><h3>Mis audios</h3><p class="small muted">Cargue sus propios audios (por ejemplo, los pódcast de Misión Mérito o los resúmenes de NotebookLM). Se guardan en el teléfono y suenan sin internet. Puede seleccionar varios archivos a la vez: se ordenan por nombre, la app recuerda en qué minuto quedó cada uno y al terminar sigue con el siguiente.</p>
+    <input type="file" id="audFile" accept="audio/*,.m4a,.mp3,.ogg,.opus,.wav" multiple>
+    ${S.audios.length ? `<p class="tiny muted">${S.audios.length} audios · ${S.audios.filter(a => a.done).length} escuchados${S.audios.some(a => a.size) ? ' · ' + Math.round(S.audios.reduce((t, a) => t + (a.size||0), 0) / 1048576) + ' MB' : ''}</p>` : ''}
+    <div id="myAud">${audSorted().map(a => `<div class="between" style="padding:6px 0;${a.id===AudBlob.cur?'font-weight:700':''}"><span class="small">${a.done?'✓ ':''}${esc(a.name)}${a.pos && !a.done ? ` <span class="tiny muted">(${fmtT(a.pos)})</span>` : ''}</span><span class="row"><button class="btn sm" data-act="playBlob" data-id="${a.id}">▶</button><button class="btn sm ghost" data-act="delBlob" data-id="${a.id}">✕</button></span></div>`).join('')}</div>
+    <audio id="player" controls style="width:100%;margin-top:8px" class="${S.audios.length?'':'hide'}"></audio>
+    ${S.audios.length ? `<label class="f">Velocidad de mis audios</label><select id="audRate">${[0.8,1,1.25,1.5,1.75,2].map(v => `<option value="${v}" ${(+S.settings.audRate||1)===v?'selected':''}>${v}×</option>`).join('')}</select>` : ''}</div>`;
 };
 AFTER.audio = () => {
   const r = $('#rate'); if(r) r.addEventListener('input', () => { S.settings.rate = +r.value; $('#rateV').textContent = r.value; save('settings'); });
   const v = $('#voice'); if(v) v.addEventListener('change', () => { S.settings.voice = v.value; save('settings'); });
-  const f = $('#audFile'); if(f) f.addEventListener('change', async () => { for(const file of f.files){ const id = 'a'+now()+Math.random().toString(36).slice(2,6); await Store.set('aud:'+id, file, 'blobs'); S.audios.push({ id, name:file.name }); } save('audios'); render(); toast('Audio guardado.'); });
+  const f = $('#audFile'); if(f) f.addEventListener('change', async () => { const fs = [...f.files]; let k = 0, err = 0; for(const file of fs){ k++; toast(`Guardando ${k} de ${fs.length}…`); try{ const id = 'a'+now()+Math.random().toString(36).slice(2,6); await Store.set('aud:'+id, file, 'blobs'); S.audios.push({ id, name:file.name, size:file.size }); save('audios'); }catch(e){ err++; } } render(); toast(err ? `Se guardaron ${fs.length-err}; ${err} no cupieron en el teléfono.` : (fs.length > 1 ? `${fs.length} audios guardados.` : 'Audio guardado.')); });
+  const ar = $('#audRate'); if(ar) ar.addEventListener('change', () => { S.settings.audRate = +ar.value; save('settings'); const p = $('#player'); if(p) p.playbackRate = +ar.value; });
+  if(AudBlob.cur && AudBlob.url){ const p = $('#player'); if(p){ p.classList.remove('hide'); audWire(p); p.src = AudBlob.url; const a = S.audios.find(x => x.id === AudBlob.cur); p.addEventListener('loadedmetadata', () => { if(a && a.pos) p.currentTime = a.pos; p.playbackRate = +S.settings.audRate || 1; }, { once:true }); } }
 };
+/* ---------- mis audios: lista ordenada, posición guardada y reproducción en cadena ---------- */
+const AudBlob = { cur:'', url:'' };
+function fmtT(t){ t = Math.floor(t||0); return Math.floor(t/60) + ':' + String(t%60).padStart(2,'0'); }
+function audSorted(){ return [...S.audios].sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric:true })); }
+function audWire(p){ if(p.dataset.wired) return; p.dataset.wired = '1'; let last = 0;
+  p.addEventListener('timeupdate', () => { const a = S.audios.find(x => x.id === AudBlob.cur); if(!a) return; a.pos = p.currentTime; if(Date.now() - last > 5000){ last = Date.now(); save('audios'); } });
+  p.addEventListener('pause', () => save('audios'));
+  p.addEventListener('ended', () => { const a = S.audios.find(x => x.id === AudBlob.cur); if(a){ a.done = true; a.pos = 0; save('audios'); } const L = audSorted(); const i = L.findIndex(x => x.id === AudBlob.cur); if(i >= 0 && i < L.length - 1) audPlay(L[i+1].id); else render(); }); }
+async function audPlay(id){ const b = await Store.get('aud:'+id, 'blobs'); if(!b){ toast('No se encontró el audio en el teléfono.'); return; }
+  if(AudBlob.url) try{ URL.revokeObjectURL(AudBlob.url); }catch(e){}
+  AudBlob.cur = id; AudBlob.url = URL.createObjectURL(b); const a = S.audios.find(x => x.id === id); if(a && a.done){ a.done = false; a.pos = 0; }
+  render(); const p = $('#player'); if(p){ p.play().catch(()=>{}); } }
 /* ---------- pódcast (archivos en /audio, guardables sin conexión) ---------- */
 const PODS = DATA.podcasts || [];
 const PODOK = location.protocol === 'https:' || location.hostname === 'localhost';
@@ -836,16 +852,16 @@ async function askAI(text){
 
 /* ---------- importar / exportar ---------- */
 VIEWS.datos = () => `<div class="card"><h3>Importar banco de preguntas (JSON)</h3>
-  <p class="small">Acepta tres formatos: el de esta app (<span class="kbd">formato: "car-estudio-v1"</span>), el del simulador por días (<span class="kbd">dNN.json</span> con c, p, o, x, n) y el del banco maestro (caso, pregunta, opciones, correcta, norma, explicacion). Las preguntas importadas se suman a la práctica, a los simulacros y al aprendizaje adaptativo.</p>
+  <p class="small">Acepta tres formatos: el de esta app (<span class="kbd">formato: "car-estudio-v1"</span>), el del simulador por días (<span class="kbd">dNN.json</span> con c, p, o, x, n) y el del banco maestro (caso, pregunta, opciones, correcta, norma, explicacion). Las preguntas importadas se suman a la práctica, a los simulacros y al aprendizaje adaptativo. Si traen el campo <span class="kbd">ex</span> (explicación ampliada), se muestra al responder.</p>
   <input type="file" id="impFile" accept=".json,application/json" multiple>
   <label class="f">O pega el JSON</label><textarea id="impTxt" placeholder='{"formato":"car-estudio-v1","nombre":"Mi banco","preguntas":[...]}'></textarea>
   <button class="btn pri full" style="margin-top:8px" data-act="impPaste">Importar texto pegado</button>
   <details style="margin-top:10px"><summary class="small"><b>Ver el esquema</b></summary><pre class="code">${esc(SCHEMA)}</pre><button class="btn sm" data-act="copySchema">Copiar esquema</button></details></div>
-  <div class="card"><h3>Bancos importados</h3>${S.imports.length ? S.imports.map(b => `<div class="between" style="padding:6px 0"><span class="small"><b>${esc(b.name)}</b> · ${b.qs.length} preguntas · ${b.cards.length} fichas</span><span class="row"><button class="btn sm" data-act="impToggle" data-id="${b.id}">${b.on?'Activo':'Inactivo'}</button><button class="btn sm ghost" data-act="impDel" data-id="${b.id}">✕</button></span></div>`).join('') : '<p class="muted small">Ninguno.</p>'}</div>
+  <div class="card"><h3>Bancos importados</h3>${S.imports.length ? S.imports.map(b => `<div class="between" style="padding:6px 0"><span class="small"><b>${esc(b.name)}</b> · ${b.qs.length} preguntas · ${b.cards.length} fichas</span><span class="row">${b.qs.length ? `<button class="btn sm pri" data-act="impPrac" data-id="${b.id}">Practicar</button>` : ''}<button class="btn sm" data-act="impToggle" data-id="${b.id}">${b.on?'Activo':'Inactivo'}</button><button class="btn sm ghost" data-act="impDel" data-id="${b.id}">✕</button></span></div>`).join('') : '<p class="muted small">Ninguno.</p>'}</div>
   <div class="card"><h3>Copia de seguridad del progreso</h3><p class="small">Guarda tu avance en un archivo para pasarlo a otro teléfono o restaurarlo.</p>
   <div class="grid2"><button class="btn" data-act="expDown">Descargar copia</button><button class="btn" data-act="expCopy">Copiar copia</button></div>
   <label class="f">Restaurar desde archivo</label><input type="file" id="bkFile" accept=".json,application/json"></div>`;
-const SCHEMA = JSON.stringify({ formato:'car-estudio-v1', nombre:'Nombre del banco', preguntas:[{ id:'opcional-unico', m:'M03', opec:['250015'], c:'Situación del caso (3-6 líneas)', p:'¿Qué procede?', o:[{ t:'Opción correcta', ok:true, fb:'Por qué es correcta' },{ t:'Distractor', fb:'Por qué falla' },{ t:'Distractor', fb:'Por qué falla' }], n:'Decreto 1076 de 2015', art:'art. 2.2.3.3.5.5', url:'https://…fuente oficial', d:2, b:3, f:'cuando', r:'Para recordarlo' }], fichas:[{ m:'M03', f:'Situación corta', r:'Decisión + norma', ref:'Norma' }] }, null, 2);
+const SCHEMA = JSON.stringify({ formato:'car-estudio-v1', nombre:'Nombre del banco', preguntas:[{ id:'opcional-unico', m:'M03', opec:['250015'], c:'Situación del caso (3-6 líneas)', p:'¿Qué procede?', o:[{ t:'Opción correcta', ok:true, fb:'Por qué es correcta' },{ t:'Distractor', fb:'Por qué falla' },{ t:'Distractor', fb:'Por qué falla' }], n:'Decreto 1076 de 2015', art:'art. 2.2.3.3.5.5', url:'https://…fuente oficial', d:2, b:3, f:'cuando', r:'Para recordarlo', ex:'**La regla.** … **Interpretación.** … **En este caso.** … **Las trampas.** …' }], fichas:[{ m:'M03', f:'Situación corta', r:'Decisión + norma', ref:'Norma' }] }, null, 2);
 function normQ(x, bank, i){
   const id = bank+':'+(x.id || i);
   if(Array.isArray(x.o) && typeof x.o[0] === 'string' && Array.isArray(x.x)){ // formato dNN
@@ -873,7 +889,7 @@ function backup(){ const o = { app:'estudio-car-cnsc', v: APPV, fecha: new Date(
 function download(name, text){ try{ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type:'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }catch(e){ toast('No se pudo descargar; usa «Copiar».'); } }
 async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('Copiado.'); }catch(e){ modal('<h3>Copia manual</h3><textarea style="min-height:50vh">'+esc(t)+'</textarea>'); } }
 AFTER.datos = () => {
-  const f = $('#impFile'); if(f) f.addEventListener('change', async () => { for(const file of f.files){ try{ const r = importJSON(JSON.parse(await file.text()), file.name.replace(/\.json$/i,'')); toast(`Importadas ${r.n} preguntas y ${r.c} fichas`+(r.errs.length?` · ${r.errs.length} inválidas`:'')); }catch(e){ toast('Error: '+e.message); } } render(); });
+  const f = $('#impFile'); if(f) f.addEventListener('change', async () => { for(const file of f.files){ try{ const o = JSON.parse(await file.text()); const r = importJSON(o, o.nombre || file.name.replace(/\.json$/i,'')); toast(`Importadas ${r.n} preguntas y ${r.c} fichas`+(r.errs.length?` · ${r.errs.length} inválidas`:'')); }catch(e){ toast('Error: '+e.message); } } render(); });
   const b = $('#bkFile'); if(b) b.addEventListener('change', async () => { try{ const o = JSON.parse(await b.files[0].text()); if(o.app !== 'estudio-car-cnsc') throw new Error('No es una copia de esta app.'); KEYS.forEach(k => { if(o[k] !== undefined){ S[k] = o[k]; save(k); } }); rebuildCatalog(); applyTheme(); toast('Progreso restaurado.'); render(); }catch(e){ toast('Error: '+e.message); } });
 };
 
@@ -957,8 +973,8 @@ const ACT = {
   audToggle: () => { if(Audio_.playing){ Audio_.playing = false; speechSynthesis.cancel(); updAudioUI(); render(); } else { Audio_.playing = true; speakNext(); render(); } },
   audStop: () => { stopSpeak(); Audio_.title = ''; render(); },
   audBack: () => { Audio_.idx = Math.max(0, Audio_.idx - 3); speechSynthesis.cancel(); setTimeout(() => { if(Audio_.playing) speakNext(); }, 120); },
-  playBlob: async d => { const b = await Store.get('aud:'+d.id, 'blobs'); const p = $('#player'); if(b && p){ p.classList.remove('hide'); p.src = URL.createObjectURL(b); p.play().catch(()=>{}); } },
-  delBlob: async d => { await Store.del('aud:'+d.id, 'blobs'); S.audios = S.audios.filter(a => a.id !== d.id); save('audios'); render(); },
+  playBlob: d => audPlay(d.id),
+  delBlob: async d => { await Store.del('aud:'+d.id, 'blobs'); S.audios = S.audios.filter(a => a.id !== d.id); if(AudBlob.cur === d.id){ AudBlob.cur = ''; AudBlob.url = ''; } save('audios'); render(); },
   pyStart: d => { let ids; if(d.s === '?') ids = shuffle(PYR.map(p => p.id)).slice(0, 10); else if(d.s === '*') ids = pyOrder(PYR); else { const ps = PYR.filter(p => p.s === d.s); ids = pyOrder(ps); if(!ids.length) ids = ps.map(p => p.id); } if(!ids.length){ toast('No quedan pendientes. Use «10 al azar» para repasar.'); return; } PY = { list: ids, i:0, show:false }; go('pyr'); render(); },
   pyShow: () => { if(!PY) return; PY.show = true; render(); },
   pyGrade: d => { const id = PY.list[PY.i], k = +d.k; const prev = S.pyr[id] || { n:0 }; S.pyr[id] = { k, n: prev.n + 1, d: today() }; save('pyr'); addXP(k ? 2 : 1, 'pyr'); if(!k && PY.list.indexOf(id, PY.i + 1) < 0) PY.list.push(id); PY.i++; PY.show = false; if(PY.i >= PY.list.length){ PY = null; toast('Repaso terminado.'); } render(); },
@@ -978,6 +994,7 @@ const ACT = {
   aiClear: () => { CHAT = []; render(); },
   aiSend: async () => { const t = $('#aiQ').value.trim(); if(!t) return; CHAT.push({ r:'user', t }); render(); const ch = $('#chat'); ch.insertAdjacentHTML('beforeend', '<div class="msg a" id="thinking">Pensando…</div>'); try{ const ans = await askAI(t); CHAT.push({ r:'assistant', t: ans }); }catch(e){ CHAT.push({ r:'assistant', t:'No pude responder: '+e.message }); } render(); },
   impPaste: () => { try{ const r = importJSON(JSON.parse($('#impTxt').value)); toast(`Importadas ${r.n} preguntas`+(r.errs.length?` · ${r.errs.length} inválidas`:'')); render(); }catch(e){ toast('Error: '+e.message); } },
+  impPrac: d => { const b = S.imports.find(x => x.id === d.id); if(!b) return; if(!b.on){ b.on = true; save('imports'); rebuildCatalog(); } const ids = shuffle(b.qs.map(q => q.id)).slice(0, 20); startSession(ids, 'prac'); },
   impToggle: d => { const b = S.imports.find(x => x.id === d.id); b.on = !b.on; save('imports'); rebuildCatalog(); render(); },
   impDel: d => { S.imports = S.imports.filter(x => x.id !== d.id); save('imports'); rebuildCatalog(); render(); },
   copySchema: () => copy(SCHEMA),

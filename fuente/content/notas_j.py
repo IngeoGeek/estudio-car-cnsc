@@ -368,3 +368,59 @@ La **autoridad ambiental competente del trámite**. Si la licencia, el permiso o
 > Para recordarlo: **cualquiera, sin abogado, en cualquier momento · contra la CAR, juez del circuito · informe 1 a 3 días · fallo 10 · cumplir 48 h · impugnar 3 · segunda instancia 20 · desacato hasta 6 meses y 20 SMMLV.**
 '''},
 ]
+
+# v2.1 (8 dic 2026): CPACA en reglas de examen (notificación, firmeza, silencios, revocatoria, ejecutoriedad).
+NOTAS_J.append({'id': 'N19', 'g': 'juridico', 't': 'CPACA: notificar, quedar en firme, silencios y revocatoria', 'd': 'Las reglas del procedimiento administrativo que más se preguntan, con su aplicación en la CAR.', 'mods': ['M10', 'M19', 'M22', 'M08'], 'md': '''
+## 1. Cómo se da a conocer el acto
+| Tipo de acto | Cómo | Regla clave |
+|---|---|---|
+| General | Publicación (diario oficial o gaceta y página web) | Sin publicación no es obligatorio (art. 65) |
+| Particular | Notificación personal; si no comparece en 5 días tras la citación, por **aviso** (arts. 67 a 69) | El aviso se entiende surtido al finalizar el día siguiente a su entrega |
+| Particular, dirección desconocida | Aviso en la **web y en un lugar público por 5 días** (art. 69) | Surtida al finalizar el día siguiente al retiro |
+| Particular, por medios electrónicos | Solo si el usuario lo aceptó (art. 56, mod. Ley 2080) | Surtida desde la **fecha y hora en que accede** al acto, certificadas por la entidad |
+| En audiencia | En estrados (art. 70) | Surte efectos desde su pronunciamiento |
+
+- La notificación debe indicar **recursos, ante quién y plazo**. Sin eso **no produce efectos**, salvo **conducta concluyente**: el interesado revela que conoce el acto, lo consiente o lo recurre (art. 72).
+- Los **dos días hábiles** después del envío son de la notificación electrónica **judicial** (art. 205), no de la administrativa.
+- **Terceros determinados** que pueden resultar afectados: se les **comunica** la actuación **antes de decidir** (art. 37). En trámites ambientales, cualquier persona puede ser **tercero interviniente sin demostrar interés** (Ley 99, art. 69).
+
+## 2. Recursos (arts. 74 a 82)
+- **Reposición** ante quien decidió; **apelación** ante el superior; **queja** ante el superior cuando rechazan la apelación, **dentro de 5 días**.
+- Plazo general para recurrir: **10 días** siguientes a la notificación.
+- **No hay apelación** contra decisiones de los representantes legales de las entidades descentralizadas: contra las resoluciones del **director general de la CAR** solo procede **reposición**.
+- **No hay recursos** contra actos generales ni contra los de **trámite**, preparatorios o de ejecución (art. 75), ni contra la formulación de cargos (art. 47).
+
+## 3. Firmeza (art. 87)
+1. Sin recurso procedente: desde el día siguiente a la notificación, comunicación o publicación.
+2. Con recursos decididos: desde el día siguiente a la notificación de la decisión sobre ellos.
+3. Con recurso procedente que **no se interpuso**: desde el día siguiente al **vencimiento del término** para recurrir.
+4. Desistimiento de los recursos aceptado: desde el día siguiente a su notificación.
+5. Silencio positivo: desde el día siguiente a la protocolización.
+
+## 4. Silencios
+| Situación | Plazo | Efecto |
+|---|---|---|
+| Petición sin respuesta | 3 meses (art. 83) | Negativo; la entidad sigue obligada a decidir |
+| Recurso sin decisión | 2 meses (art. 86), suspendido durante pruebas | Negativo; puede decidir mientras no se notifique el auto admisorio |
+| Copias o documentos sin respuesta | 10 días (art. 14, par.) | **Positivo**: se entregan dentro de los 3 días siguientes |
+| Otros casos de silencio positivo | Solo con norma expresa (art. 84) | Se protocoliza para hacerlo valer (art. 85) |
+
+## 5. Revocación directa (arts. 93 a 97)
+- Causales: oposición a la Constitución o la ley, no conformidad con el interés público, agravio injustificado.
+- La puede hacer de oficio o a solicitud de parte la misma autoridad o su superior.
+- Procede aunque se haya demandado, **si no se ha notificado el auto admisorio**; nunca contra un acto ya juzgado con sentencia en firme.
+- **No revive términos** ni habilita la vía judicial (art. 96).
+- Acto **particular** que reconoció un derecho: requiere **consentimiento previo, expreso y escrito** del titular. Si se niega, la entidad **demanda su propio acto**. Excepción jurisprudencial: actos obtenidos por medios ilegales o fraudulentos.
+
+## 6. Pérdida de fuerza ejecutoria (art. 91)
+El acto sigue existiendo, pero no puede ejecutarse cuando: hay **suspensión provisional**; desaparecen sus fundamentos de hecho o de derecho; pasan **5 años en firme sin actos de ejecución**; se cumple la condición resolutoria; o pierde vigencia.
+
+## 7. Plazos sancionatorios que se confunden
+| Figura | CPACA general | Sancionatorio ambiental (CAR) |
+|---|---|---|
+| Caducidad de la facultad de sancionar | 3 años desde el hecho (art. 52) | **20 años** desde el hecho o el último día si es continuado (Ley 1333, art. 10) |
+| Recursos contra la sanción | Deben decidirse en 1 año, o se entienden a favor del recurrente (art. 52) | La Ley 1333 no fija ese término; contraste en la guía de la PGN antes de aplicarlo |
+| Pérdida de ejecutoriedad | 5 años en firme sin ejecución (art. 91) | Igual |
+
+> No mezcle los números: 3 años es caducidad del CPACA, 20 años la del sancionatorio ambiental y 5 años la pérdida de ejecutoriedad.
+''', 'fuentes': ['L1437', 'L2080', 'L99', 'L1333']})
