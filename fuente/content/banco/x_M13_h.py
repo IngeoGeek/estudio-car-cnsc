@@ -77,11 +77,11 @@ MQ('X13e24', 'En la revisión de un estudio para una obra de protección en un r
   r='Riesgo en n años = 1 − (1 − 1/T)ⁿ.', opec=BOTH),
 
 MQ('X13e25', 'En la verificación del medidor de una captación concesionada en Gachancipá, el técnico hace un aforo volumétrico de referencia que da 5,0 L/s, mientras el medidor del usuario marca 4,6 L/s en el mismo momento. El informe debe reportar el error relativo del medidor frente al aforo, que se usará para decidir si se exige su calibración.',
-   'Tomando el aforo volumétrico como valor de referencia, el error relativo del medidor del usuario que debe reportarse es de',
-  ('−8 %, porque la diferencia entre lo que marca el medidor y el aforo (−0,4 L/s) se divide entre el valor de referencia de 5,0 L/s', 'Error relativo = (medido − referencia) / referencia = −0,4 / 5,0 = −0,08.'),
-  [('−8,7 %, porque la diferencia entre lo que marca el medidor y el aforo (−0,4 L/s) se divide entre la lectura de 4,6 L/s', 'El denominador es el valor de referencia, no la lectura del medidor.'),
-   ('−0,4 %, porque la diferencia entre lo que marca el medidor y el aforo es de 0,4 L/s, y esa cifra se reporta como porcentaje', '0,4 L/s es el error absoluto; el relativo se divide entre la referencia.'),
-   ('+8 %, porque el error del medidor se calcula restando la lectura del medidor al aforo y dividiendo entre el valor de referencia del aforo', 'El signo indica que el medidor marca de menos; el error es negativo.')],
+   'Tomando el aforo volumétrico como valor de referencia, el error relativo del medidor del usuario que debe reportarse corresponde a',
+  ('un valor de −8 %, porque la diferencia entre lo que marca el medidor y el aforo (−0,4 L/s) se divide entre el valor de referencia de 5,0 L/s', 'Error relativo = (medido − referencia) / referencia = −0,4 / 5,0 = −0,08.'),
+  [('un valor de −8,7 %, porque la diferencia entre lo que marca el medidor y el aforo (−0,4 L/s) se divide entre la lectura de 4,6 L/s', 'El denominador es el valor de referencia, no la lectura del medidor.'),
+   ('un valor de −0,4 %, porque la diferencia entre lo que marca el medidor y el aforo es de 0,4 L/s, y esa cifra se reporta como porcentaje', '0,4 L/s es el error absoluto; el relativo se divide entre la referencia.'),
+   ('un valor de +8 %, porque el error del medidor se calcula restando la lectura del medidor al aforo y dividiendo entre el valor de referencia del aforo', 'El signo indica que el medidor marca de menos; el error es negativo.')],
   'Metrología: error absoluto y error relativo de un medidor', d=3, b=4, f='calculo',
   r='Error relativo = (medido − referencia) / referencia.', opec=BOTH),
 ]
