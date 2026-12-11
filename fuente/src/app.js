@@ -429,17 +429,20 @@ function bancoResumen(){
   const impN = S.imports.filter(b => b.on).reduce((a,b) => a + (b.qs||[]).length, 0);
   const act = id => QS.filter(q => q.m === id).length, tot = id => all.filter(q => q.m === id).length;
   const fila = (t, a, b) => `<div class="between small" style="padding:4px 0;border-top:2px dashed rgba(0,0,0,.08)"><span>${esc(t)}</span><b>${a}${b !== a ? ` <span class="tiny muted">de ${b}</span>` : ''}</b></div>`;
-  const grupos = GRUPOS.map(g => { const ms = g.mods.filter(id => MMAP[id]); return fila(g.t + ` (${ms.length} ${ms.length===1?'módulo':'módulos'})`, ms.reduce((x,id)=>x+act(id),0), ms.reduce((x,id)=>x+tot(id),0)); }).join('');
+  const grupos = GRUPOS.map(g => { const ms = g.mods.filter(id => MMAP[id]); if(!ms.length) return ''; return fila(g.t + ` (${ms.length} ${ms.length===1?'módulo':'módulos'})`, ms.reduce((x,id)=>x+act(id),0), ms.reduce((x,id)=>x+tot(id),0)); }).join('');
   const sueltos = MODS.filter(m => !GRUPOS.some(g => g.mods.includes(m.id)));
   const otros = sueltos.length ? fila((sueltos.length===1?'Módulo ':'Módulos ') + sueltos.map(m => m.n).join(', ') + ' (' + sueltos.map(m => m.t).join(', ') + ')', sueltos.reduce((x,m)=>x+act(m.id),0), sueltos.reduce((x,m)=>x+tot(m.id),0)) : '';
   const src = {}; QS.forEach(q => { const k = SRCN[q.src] || 'Otras'; src[k] = (src[k]||0) + 1; });
-  const dif = [1,2,3].map(d => [d, QS.filter(q => (q.d||2) === d).length]);
+  const fun = QS.filter(q => q.k !== 'comp').length, comp = QS.length - fun;
+  const dif = [1,2,3].map(d => [d, QS.filter(q => Math.min(3, q.d||2) === d).length]);
   const casos = QS.filter(q => q.est === 'mm').length;
+  const notas = [ext ? (S.settings.banco360 ? `Incluye las ${ext} del banco externo, activadas en Ajustes.` : `Las ${ext} del banco externo están apagadas; se activan en Ajustes.`) : '', impN ? `Incluye ${impN} importadas.` : '', PYR.length ? `Además hay ${PYR.length} preguntas abiertas en «Preguntas y respuestas».` : ''].filter(Boolean).join(' ');
   return `<div class="card sky"><h2>¿Cuántas preguntas hay?</h2>
     <div class="grid3"><div class="stat"><b>${all.length + impN}</b><span>en la app</span></div><div class="stat"><b>${QS.length}</b><span>activas ahora</span></div><div class="stat"><b>${casos}</b><span>estilo examen</span></div></div>
-    <p class="tiny muted" style="margin-top:8px">${ext ? (S.settings.banco360 ? `Incluye las ${ext} del banco externo, activadas en Ajustes.` : `Las ${ext} del banco externo están apagadas; se activan en Ajustes.`) : ''}${impN ? ` Incluye ${impN} importadas.` : ''} Además hay ${PYR.length} preguntas abiertas en «Preguntas y respuestas».</p></div>
-  <div class="card"><h3>Por bloque temático</h3>${grupos}${otros}<p class="tiny muted" style="margin-top:6px">Primera cifra: activas ahora. «de N»: total con el banco externo.</p></div>
-  <div class="card"><h3>Por origen y dificultad</h3>${Object.entries(src).sort((a,b)=>b[1]-a[1]).map(([k,v]) => fila(k, v, v)).join('')}
+    ${notas ? `<p class="tiny muted" style="margin-top:8px">${notas}</p>` : ''}</div>
+  <div class="card"><h3>Por bloque temático</h3>${grupos}${otros}${QS.length !== all.length + impN ? '<p class="tiny muted" style="margin-top:6px">Primera cifra: activas ahora. «de N»: total con el banco externo.</p>' : ''}</div>
+  <div class="card"><h3>Por tipo, origen y dificultad</h3>${fila('Competencias funcionales', fun, fun)}${fila('Competencias comportamentales', comp, comp)}
+    ${Object.keys(src).length > 1 ? Object.entries(src).sort((a,b)=>b[1]-a[1]).map(([k,v]) => fila(k, v, v)).join('') : ''}
     <div class="grid3" style="margin-top:10px">${dif.map(([d,n]) => `<div class="stat"><b>${n}</b><span>${'●'.repeat(d)} dif. ${d}</span></div>`).join('')}</div></div>`;
 }
 VIEWS.banco = () => {
