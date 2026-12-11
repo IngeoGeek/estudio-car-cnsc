@@ -13,6 +13,7 @@ Casos nuevos: archivos content/banco/x_Mnn_h.py.
 CAR: 173 de dificultad 3 + 24 subidos = 197; faltan 303 nuevos.
 Reparto: M01 9 · M02 26 · M03 25 · M04 12 · M05 18 · M06 22 · M07 17 · M08 22 · M09 15 · M10 11 · M11 9 · M12 20 · M13 9 · M16 22 · M17 9 · M18 9 · M20 12 · M21 16 · M22 12 · M23 8.
 Estado:
+- M06 (dic. 2026): x_M06_h.py, 22 casos d3 X06e05-X06e26 (DAA, competencia, Ramsar, sustracción, términos del EIA, información adicional, conceptos, audiencia, consulta previa, fuerza mayor, cambios menores y modificación; Decreto 1076, arts. 2.2.2.3.2.3 a 2.2.2.3.8.1). CAR d3 = 300.
 - M05 (dic. 2026): X05e14-X05e31, 18 casos d3 (Res. 631 de 2015 arts. 3, 5, 6, 8, 10, 16 y 17; Res. 2115 de 2007 arts. 2, 6, 7, 11, 13, 14 y 15). CAR 278 d3.
 - M04 d3: X04e18-X04e29 (12 casos, obras hidráulicas y de defensa, Decreto 1076 arts. 2.2.3.2.19.x y 3A.4). CAR d3 = 260.
 - M03 (dic. 2026): 25 casos d3 X03e15-X03e39. Total d3 CAR: 248.
