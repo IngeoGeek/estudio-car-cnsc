@@ -13,6 +13,7 @@ Casos nuevos: archivos content/banco/x_Mnn_h.py.
 CAR: 173 de dificultad 3 + 24 subidos = 197; faltan 303 nuevos.
 Reparto: M01 9 · M02 26 · M03 25 · M04 12 · M05 18 · M06 22 · M07 17 · M08 22 · M09 15 · M10 11 · M11 9 · M12 20 · M13 9 · M16 22 · M17 9 · M18 9 · M20 12 · M21 16 · M22 12 · M23 8.
 Estado:
+- M10 (dif. 3): x_M10_h.py, 11 casos de CPACA (revocación directa arts. 93-97, pérdida de ejecutoriedad arts. 91-92, pruebas art. 40, desistimiento art. 18, aplicación uniforme art. 10). CAR d3 = 365.
 - M09 (dif. 3): x_M09_h.py, 15 casos de gestión del riesgo (Ley 1523 de 2012 leída completa, con la reforma de la Ley 2474 de 2025). CAR d3 = 354.
 - 2026-12-11: M08 x_M08_h.py, 22 casos d3 (X08e13–X08e34), Ley 1333 arts. 9, 18A, 20–31, 37, 40–46, 58 verificados en el Normograma PGN. CAR d3 = 339.
 - 2026-12-11 M07 medidas preventivas: 17 casos X07e09-X07e25 (Ley 1333 mod. Ley 2387 de 2024, verificada en compilación PGN). CAR d3 = 317.
