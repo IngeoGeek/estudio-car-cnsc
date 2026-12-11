@@ -1,9 +1,13 @@
 # Estudio CAR · CNSC
 
-App de estudio sin internet (PWA) para las OPEC 250015 y 250013 de la CAR Cundinamarca. Versión 2.2 (11 dic 2026): 23 módulos, 1035 preguntas en estilo examen (130 casos con explicación ampliada; 100 de ellos nuevos en esta versión), 72 preguntas y respuestas del sector ambiente por ejes, 278 fichas, 20 ensayos de casos, 19 notas clave, 6 pódcast y «Mis audios».
+App de estudio sin internet (PWA) para las OPEC 250015 y 250013 de la CAR Cundinamarca. Versión 2.3 (11 dic 2026): 23 módulos, 1234 preguntas en estilo examen (329 casos con explicación ampliada; 300 de ellos en el estilo de los operadores del examen, 200 nuevos en esta versión), 72 preguntas y respuestas del sector ambiente por ejes, 278 fichas, 20 ensayos de casos, 19 notas clave, 6 pódcast y «Mis audios».
 
 - **App:** https://ingeogeek.github.io/estudio-car-cnsc/. Ábrala en Chrome del celular y use «Instalar app». La primera vez necesita señal; después funciona sin internet. Los 6 pódcast (25 MB) se guardan solos en el teléfono la primera vez que la app abre con internet.
 - **Descargas:** https://ingeogeek.github.io/estudio-car-cnsc/descargas/ (respaldo en un solo archivo, pódcast, LEEME y guía para hacer una app como esta).
+
+## Novedades de la versión 2.3
+
+Se agregaron 200 casos propios más, en el mismo estilo de la versión 2.2, para llegar a 300 casos de ese estilo. Más peso en tutela (trámite, impugnación, indemnización, coadyuvantes, tutela transitoria con la acción contenciosa), derecho de petición y reserva de información (Ley 1755, arts. 14 a 32), planeación territorial (Ley 152, arts. 31 a 42), procedimiento administrativo, uso del agua y servidumbres (Decreto 2811, arts. 86 a 117), SIG y cartografía, muestreo y monitoreo, competencias comportamentales y términos que se confunden. En el banco ampliado la correcta es la más larga solo en el 14 % de los casos. Cada artículo citado se verificó en el normograma oficial; los identificadores anteriores no cambiaron, así que el progreso guardado se conserva.
 
 ## Novedades de la versión 2.2
 
