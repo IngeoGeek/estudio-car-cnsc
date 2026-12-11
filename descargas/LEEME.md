@@ -1,4 +1,4 @@
-# App «Estudio CAR · CNSC» (PWA sin internet) — versión 2.1, 8 dic 2026
+# App «Estudio CAR · CNSC» (PWA sin internet) — versión 2.3, 11 dic 2026
 
 **Qué es:** aplicación web instalable en Android para preparar las OPEC **250015** (Profesional Especializado 2028-13, recurso hídrico; 11 vacantes: Sabana Centro 6, Sumapaz 3, Gualivá 1, Magdalena Centro 1) y **250013** (SAC técnica; 2 vacantes: Bogotá-La Calera 1, Gualivá 1) de la CAR Cundinamarca.
 
@@ -10,7 +10,7 @@
     3. Abrir la app una vez.
     4. Los 6 pódcast (25 MB) se guardan solos la primera vez que la app abre con internet.
 - **Descargas:** https://ingeogeek.github.io/estudio-car-cnsc/descargas/
-- **Respaldo:** `estudio-car-un-solo-archivo.html` (1,7 MB). Funciona abierto directamente en Chrome y no trae los pódcast.
+- **Respaldo:** `estudio-car-un-solo-archivo.html` (2,7 MB). Funciona abierto directamente en Chrome y no trae los pódcast.
 
 ## Estilo de las preguntas
 Todas las preguntas propias siguen el formato de los cuestionarios de práctica tipo Misión Mérito:
@@ -21,6 +21,11 @@ Todas las preguntas propias siguen el formato de los cuestionarios de práctica 
 Se imita el formato; no se copian preguntas de ningún cuestionario. Las opciones se barajan al mostrarlas, y la longitud de la correcta se balancea para que no delate la respuesta.
 
 El banco externo de 360 preguntas sigue con 3 opciones, sin verificar y apagado por defecto.
+
+## Novedades de las versiones 2.2 y 2.3 (11 dic 2026)
+- 300 casos nuevos en el estilo de los operadores del examen (100 en la v2.2 y 200 en la v2.3), con explicación ampliada. El banco ampliado tiene 329 casos y la correcta es la más larga solo en el 14 %.
+- En total, 1234 preguntas: 874 propias en estilo examen y 360 del banco externo. Los casos que estaban marcados «verificar» se verificaron, se corrigieron o se retiraron.
+- Tasa retributiva ajustada al Decreto 1553 de 2024 y tasa por uso del agua al Decreto 0700 de 2026.
 
 ## Contenido (v2.1)
 - 23 módulos, 73 microlecciones, 278 fichas y 46 normas.
