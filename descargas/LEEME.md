@@ -1,4 +1,4 @@
-# App «Estudio CAR · CNSC» (PWA sin internet) — versión 2.3, 11 dic 2026
+# App «Estudio CAR · CNSC» (PWA sin internet) — versión 2.4, 11 dic 2026
 
 **Qué es:** aplicación web instalable en Android para preparar las OPEC **250015** (Profesional Especializado 2028-13, recurso hídrico; 11 vacantes: Sabana Centro 6, Sumapaz 3, Gualivá 1, Magdalena Centro 1) y **250013** (SAC técnica; 2 vacantes: Bogotá-La Calera 1, Gualivá 1) de la CAR Cundinamarca.
 
@@ -21,6 +21,11 @@ Todas las preguntas propias siguen el formato de los cuestionarios de práctica 
 Se imita el formato; no se copian preguntas de ningún cuestionario. Las opciones se barajan al mostrarlas, y la longitud de la correcta se balancea para que no delate la respuesta.
 
 El banco externo de 360 preguntas sigue con 3 opciones, sin verificar y apagado por defecto.
+
+## Novedades de la versión 2.4 (11 dic 2026)
+- Más → Banco de preguntas: cuántas preguntas hay en total, cuántas están activas y cuántas por bloque, tipo de competencia, origen y dificultad.
+- Arreglado «Ver banco completo», que no abría.
+- Cinco casos corregidos tras revisar la Ley 99 de 1993 (arts. 72 y 111, este modificado por la Ley 2320 de 2023) y el Decreto 1076 de 2015.
 
 ## Novedades de las versiones 2.2 y 2.3 (11 dic 2026)
 - 300 casos nuevos en el estilo de los operadores del examen (100 en la v2.2 y 200 en la v2.3), con explicación ampliada. El banco ampliado tiene 329 casos y la correcta es la más larga solo en el 14 %.
