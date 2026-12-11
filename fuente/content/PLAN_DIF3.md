@@ -13,6 +13,7 @@ Casos nuevos: archivos content/banco/x_Mnn_h.py.
 CAR: 173 de dificultad 3 + 24 subidos = 197; faltan 303 nuevos.
 Reparto: M01 9 · M02 26 · M03 25 · M04 12 · M05 18 · M06 22 · M07 17 · M08 22 · M09 15 · M10 11 · M11 9 · M12 20 · M13 9 · M16 22 · M17 9 · M18 9 · M20 12 · M21 16 · M22 12 · M23 8.
 Estado:
+- 2026-12-11 · x_M23_h.py: 8 casos d3 (X23e01-X23e08) de residuos peligrosos (Decreto 766 de 2026) y flora; X23a11 y PyR RESPEL citan ahora la Resolución 0839 de 2023. CAR d3 = 491.
 - 2026-12-11 · x_M22_h.py: 12 casos d3 (X22f01-X22f12) de acción de cumplimiento (Ley 393) y acción popular (Ley 472). CAR d3 = 483.
 - M21 (11 dic.): 16 casos d3 X21f01-X21f16 (Ley 87 arts. 1, 3, 5, 6, 7, 11, 12, 13, 14; Ley 1712 arts. 4, 5, 6, 26; Ley 1474 art. 74). CAR d3 = 471.
 - M20: 12 casos d3 nuevos (X20e01-X20e12) de inversión forzosa del 1 %; CAR d3 = 455.

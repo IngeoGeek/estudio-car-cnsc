@@ -557,7 +557,7 @@ P('P067', 'residuos', '¿Cómo se clasifican los generadores de residuos peligro
 
 - Quien genera **menos de 10 kg/mes** está **exento del registro**, aunque la autoridad ambiental puede exigirlo si hay una problemática diagnosticada.
 - El registro se hace ante la **autoridad ambiental** de la jurisdicción (la CAR), que **reporta al IDEAM** cada año, en enero.''',
-  'Decreto 1076 de 2015, arts. 2.2.6.1.6.1 y 2.2.6.1.6.2 (Decreto 4741 de 2005); Resolución 1362 de 2007', '1.000 / 100 / 10 kg al mes; menos de 10, exento.'),
+  'Decreto 1076 de 2015, arts. 2.2.6.1.6.1 y 2.2.6.1.6.2 (mod. Decreto 766 de 2026); Resolución 0839 de 2023', '1.000 / 100 / 10 kg al mes; menos de 10, exento.'),
 P('P068', 'residuos', '¿Cuáles son las principales obligaciones de un generador de residuos peligrosos?', '''
 - **Plan de gestión integral** de sus RESPEL.
 - **Caracterizar**, **identificar** y **etiquetar** los residuos.
@@ -675,7 +675,7 @@ MQ('X23a10', 'Vecinos de un barrio residencial de Zipaquirá se quejan de una di
    'Resolución 627 de 2006', 'arts. 2 y 9', '', b=4, f='quepasa', r='Después de las 21:00 es noche; vivienda de noche: 55.'),
 MQ('X23a11', 'Un taller automotriz de Facatativá genera en promedio 60 kg/mes de aceites usados y filtros contaminados. El dueño pregunta a la CAR si debe inscribirse en el registro de generadores de residuos peligrosos y en qué categoría quedaría.',
    'Se le debe responder que',
-   ('debe inscribirse como pequeño generador, porque genera entre 10 y 100 kg al mes', 'Resolución 1362 de 2007; Decreto 1076, art. 2.2.6.1.6.2.'),
+   ('debe inscribirse como pequeño generador, porque genera entre 10 y 100 kg al mes', 'Decreto 1076, arts. 2.2.6.1.6.1 (mod. Decreto 766 de 2026, remite a la Resolución 0839 de 2023) y 2.2.6.1.6.2.'),
    [('está exento, porque solo se registran quienes generan más de 100 kg al mes', 'El umbral de exención es 10 kg.'),
     ('debe inscribirse como mediano generador, porque los aceites son residuos de alto riesgo', 'La categoría depende de la cantidad.'),
     ('debe inscribirse ante el IDEAM, que es quien lleva el registro nacional', 'Se inscribe ante la CAR, que reporta al IDEAM.')],
@@ -723,7 +723,7 @@ L('M23L3', 'Aire, ruido y residuos en cifras', '''
 | Prevención PM2,5 | **38-55** µg/m³ (24 h) | Resolución 2254 |
 | Horarios de ruido | Día **7:01-21:00**; noche **21:01-7:00** | Resolución 627 de 2006 |
 | Ruido residencial | **65** día / **55** noche | Resolución 627, Tabla 1 |
-| RESPEL | Gran ≥ **1.000**; mediano ≥ **100**; pequeño ≥ **10** kg/mes | Resolución 1362 de 2007 |
+| RESPEL | Gran ≥ **1.000**; mediano ≥ **100**; pequeño ≥ **10** kg/mes | Decreto 1076, art. 2.2.6.1.6.2 |
 | RCD gran generador | Obra de **2.000 m²** o más | Resolución 1257 de 2021 |
 | Plásticos de un solo uso | Prohibición desde **2024** y **2030** | Ley 2232 de 2022 |
 ''', rec='Emisiones 5 años; PM2,5 37 diario; noche desde las 21:01; RESPEL 10/100/1.000.',
