@@ -32,7 +32,7 @@ El banco externo de 360 preguntas sigue con 3 opciones, sin verificar y apagado 
 - En total, 1234 preguntas: 874 propias en estilo examen y 360 del banco externo. Los casos que estaban marcados «verificar» se verificaron, se corrigieron o se retiraron.
 - Tasa retributiva ajustada al Decreto 1553 de 2024 y tasa por uso del agua al Decreto 0700 de 2026.
 
-## Contenido (v2.2)
+## Contenido (v2.3)
 - 23 módulos, 73 microlecciones, 278 fichas y 46 normas.
 - 953 preguntas: 593 propias en estilo examen (565 verificadas y 28 marcadas «verificar») y 360 del banco externo.
 - **72 preguntas y respuestas del sector ambiente** (nuevo en v2.0), en tres ejes y doce subtemas:
@@ -44,6 +44,10 @@ El banco externo de 360 preguntas sigue con 3 opciones, sin verificar y apagado 
 - Pestaña **Leer** con 20 ensayos de casos, los guiones de las audioclases y 20 notas clave.
 - 6 pódcast que se guardan solos sin conexión.
 - Corrección general: el recuadro «Para recordarlo» ya no repite su título.
+
+## Novedades v2.3 (11 dic 2026): presentaciones de la ANLA por tema
+- **25 presentaciones interactivas públicas (Genially) del Aula Virtual de la ANLA**, en seis temas: procedimiento sancionatorio (7), medidas preventivas (1), audiencias públicas (4), ruta de la participación (3), Acuerdo de Escazú (6) y conflictividad socioecológica (5).
+- Están en Leer → «Presentaciones interactivas de la ANLA» y, en cada módulo relacionado (M06, M07, M08, M16, M01, M10, M22), en la tarjeta del mismo nombre. Se abren en Genially (necesitan internet) y quedan marcadas al abrirlas.
 
 ## Novedades v2.2 (11 dic 2026): Aula Virtual de la ANLA
 - Se revisaron los cursos del Aula Virtual de la ANLA (sancionatorio, audiencias públicas, ruta de la participación y Acuerdo de Escazú) y se llevaron a la CAR.

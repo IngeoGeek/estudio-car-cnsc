@@ -153,7 +153,8 @@ for p in PODS:
     fp = os.path.join(PODDIR, p['f'])
     p['mb'] = round(os.path.getsize(fp) / 1e6, 1)
     p['dur'] = round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', fp]).decode().strip()))
-DATA = {'pyr': mm_pyr.PYR, 'ejes': [[e, t, c, [list(x) for x in subs]] for e, t, c, subs in mm_pyr.EJES], 'notas': notas.NOTAS, 'gnotas': [{'id': a, 't': b} for a, b in notas.GRUPOS_N], 'ensayos': ensayos.ENSAYOS, 'grupos': ensayos.GRUPOS, 'podcasts': PODS, 'meta': base.META, 'lib': base.LIB, 'mods': mods, 'qs': qs, 'cards': cards, 'terminos': base.TERMINOS, 'orden': base.ORDEN}
+import genially
+DATA = {'genially': genially.GEN, 'gtemas': [list(x) for x in genially.TEMAS], 'pyr': mm_pyr.PYR, 'ejes': [[e, t, c, [list(x) for x in subs]] for e, t, c, subs in mm_pyr.EJES], 'notas': notas.NOTAS, 'gnotas': [{'id': a, 't': b} for a, b in notas.GRUPOS_N], 'ensayos': ensayos.ENSAYOS, 'grupos': ensayos.GRUPOS, 'podcasts': PODS, 'meta': base.META, 'lib': base.LIB, 'mods': mods, 'qs': qs, 'cards': cards, 'terminos': base.TERMINOS, 'orden': base.ORDEN}
 data_js = json.dumps(DATA, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 data_js = re.sub(r'(\d) (%|SMMLV|km|ha\b|m³|L/s)', '\\1\u00a0\\2', data_js)  # que «1 %» no se parta en dos líneas
 
