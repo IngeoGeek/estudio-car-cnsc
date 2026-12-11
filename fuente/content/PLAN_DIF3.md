@@ -13,6 +13,7 @@ Casos nuevos: archivos content/banco/x_Mnn_h.py.
 CAR: 173 de dificultad 3 + 24 subidos = 197; faltan 303 nuevos.
 Reparto: M01 9 · M02 26 · M03 25 · M04 12 · M05 18 · M06 22 · M07 17 · M08 22 · M09 15 · M10 11 · M11 9 · M12 20 · M13 9 · M16 22 · M17 9 · M18 9 · M20 12 · M21 16 · M22 12 · M23 8.
 Estado:
+- x_M16_h.py: 22 casos d3 (servicio al ciudadano, Ley 1755, Ley 1712, CPACA). CAR d3 = 425.
 - 2026-12-11: M13 +9 d3 (x_M13_h: compuesta proporcional, carga kg/d, tamaño de muestra 385, sistemático, estratificado, balance de masa, mg/L y µg/L, periodo de retorno, error relativo). CAR d3 = 403.
 - 2026-12-11: M12 +20 d3 (x_M12_h: DIAS.LAB y términos, SI.ERROR, BUSCARV aproximado, BUSCARX inverso, criterios con operadores, tabla dinámica que cuenta, REDONDEAR, DISTINCTCOUNT, SUMX, porcentaje agregado, USERELATIONSHIP, unpivot, puerta de enlace, Publicar en la web, mapas con coordenadas planas, IS NULL, rangos de fechas en SQL, puntos porcentuales, mediana, unidades). CAR d3 = 394.
 - 2026-12-11: M11 +9 d3 (x_M11_h: escala, buffer en grados, ráster, intersección, definir vs reproyectar, resolución Sentinel-2, área por coordenadas, pendiente por curvas, franja de ronda). CAR d3 = 374.
