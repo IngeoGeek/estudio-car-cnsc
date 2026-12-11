@@ -81,7 +81,7 @@ import glob, importlib
 BANCO_EX, BANCO_IDS = {}, []
 for _f in sorted(glob.glob(os.path.join(ROOT, 'content', 'banco', 'x_M*.py'))):
     _mod = importlib.import_module('banco.' + os.path.basename(_f)[:-3])
-    _mid = os.path.basename(_f)[2:-3]
+    _mid = re.match(r'x_(M\d\d)', os.path.basename(_f)).group(1)  # x_M21.py y x_M21_e.py van al mismo módulo
     for q in _mod.QS:
         q['m'] = _mid; q['src'] = 'banco-2026-12'; qs.append(q); BANCO_IDS.append(q['id'])
     BANCO_EX.update(_mod.EX)
