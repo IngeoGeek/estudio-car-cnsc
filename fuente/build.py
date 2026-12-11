@@ -158,7 +158,8 @@ _ids3 = {q['id'] for q in qs}
 assert not set(_SUBE3) - _ids3, set(_SUBE3) - _ids3
 for q in qs:
     if q['id'] in _SUBE3: q['d'] = 3
-DATA = {'pyr': mm_pyr.PYR, 'ejes': [[e, t, c, [list(x) for x in subs]] for e, t, c, subs in mm_pyr.EJES], 'notas': notas.NOTAS, 'gnotas': [{'id': a, 't': b} for a, b in notas.GRUPOS_N], 'ensayos': ensayos.ENSAYOS, 'grupos': ensayos.GRUPOS, 'podcasts': PODS, 'meta': base.META, 'lib': base.LIB, 'mods': mods, 'qs': qs, 'cards': cards, 'terminos': base.TERMINOS, 'orden': base.ORDEN}
+import genially
+DATA = {'genially': genially.GEN, 'gtemas': [list(x) for x in genially.TEMAS], 'pyr': mm_pyr.PYR, 'ejes': [[e, t, c, [list(x) for x in subs]] for e, t, c, subs in mm_pyr.EJES], 'notas': notas.NOTAS, 'gnotas': [{'id': a, 't': b} for a, b in notas.GRUPOS_N], 'ensayos': ensayos.ENSAYOS, 'grupos': ensayos.GRUPOS, 'podcasts': PODS, 'meta': base.META, 'lib': base.LIB, 'mods': mods, 'qs': qs, 'cards': cards, 'terminos': base.TERMINOS, 'orden': base.ORDEN}
 data_js = json.dumps(DATA, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 data_js = re.sub(r'(\d) (%|SMMLV|km|ha\b|m³|L/s)', '\\1\u00a0\\2', data_js)  # que «1 %» no se parta en dos líneas
 

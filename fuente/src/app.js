@@ -96,6 +96,7 @@ const MODS = DATA.mods, MMAP = Object.fromEntries(MODS.map(m => [m.id, m]));
 const GRUPOS = (DATA.grupos || []).map(([id, t, mods]) => ({ id, t, mods }));
 const ENS = DATA.ensayos || [], ENSMAP = Object.fromEntries(ENS.map(e => [e.id, e]));
 const ensOf = mid => ENS.filter(e => e.mods.includes(mid));
+const GEN = DATA.genially || [], GTEMAS = DATA.gtemas || [];
 const NOTAS = DATA.notas || [], NOTMAP = Object.fromEntries(NOTAS.map(n => [n.id, n])), GNOTAS = DATA.gnotas || [];
 const notasOf = mid => NOTAS.filter(n => n.mods.includes(mid));
 const LIB = DATA.lib, LMAP = Object.fromEntries(LIB.map(l => [l.id, l]));
@@ -257,8 +258,8 @@ function parseHash(){ const h = decodeURIComponent(location.hash.replace(/^#/, '
 function stopAllAudio(){ try{ stopSpeak(); }catch(e){} document.querySelectorAll('audio').forEach(a => { try{ a.pause(); }catch(e){} }); }
 window.addEventListener('hashchange', () => { const prev = route; parseHash(); if(prev !== route && ['audio','mod','ens','guion'].includes(prev)) stopAllAudio(); render(); window.scrollTo(0,0); });
 
-const TITLES = { inicio:'Estudio CAR · CNSC', ruta:'Ruta de aprendizaje', mod:'Módulo', lec:'Microlección', practica:'Practicar', quiz:'Pregunta', res:'Resultados', fichas:'Fichas', mas:'Más herramientas', biblio:'Biblioteca normativa', ley:'Norma', terminos:'Tabla de términos', stats:'Estadísticas', cal:'Calendario', audio:'Escuchar',leer:'Leer y aprender',notas:'Notas clave',nota:'Nota clave',ens:'Lectura',guion:'Guion de la audioclase', ia:'Tutor IA', datos:'Importar y exportar', ajustes:'Ajustes', info:'OPEC y ejes', mapa:'Mapa conceptual', logros:'Logros', banco:'Banco de preguntas', pyr:'Preguntas y respuestas' };
-const TABOF = { inicio:'inicio', ruta:'ruta', mod:'ruta', lec:'ruta', mapa:'ruta', practica:'practica', quiz:'practica', res:'practica', fichas:'practica', banco:'practica', pyr:'practica', leer:'leer', notas:'leer', nota:'leer', ens:'leer', guion:'leer', audio:'leer' };
+const TITLES = { inicio:'Estudio CAR · CNSC', ruta:'Ruta de aprendizaje', mod:'Módulo', lec:'Microlección', practica:'Practicar', quiz:'Pregunta', res:'Resultados', fichas:'Fichas', mas:'Más herramientas', biblio:'Biblioteca normativa', ley:'Norma', terminos:'Tabla de términos', stats:'Estadísticas', cal:'Calendario', audio:'Escuchar',leer:'Leer y aprender',notas:'Notas clave',nota:'Nota clave',ens:'Lectura',guion:'Guion de la audioclase', ia:'Tutor IA', datos:'Importar y exportar', ajustes:'Ajustes', info:'OPEC y ejes', mapa:'Mapa conceptual', logros:'Logros', banco:'Banco de preguntas', pyr:'Preguntas y respuestas', genially:'Presentaciones ANLA' };
+const TABOF = { inicio:'inicio', ruta:'ruta', mod:'ruta', lec:'ruta', mapa:'ruta', practica:'practica', quiz:'practica', res:'practica', fichas:'practica', banco:'practica', pyr:'practica', leer:'leer', notas:'leer', nota:'leer', ens:'leer', guion:'leer', audio:'leer', genially:'leer' };
 
 function render(){
   const tab = TABOF[route] || 'mas';
@@ -365,6 +366,7 @@ VIEWS.mod = id => {
     </ol>
     ${m.audio ? `<div class="grid2" style="margin-top:8px"><button class="btn" data-act="playMod" data-m="${id}">▶ Escuchar audioclase</button><button class="btn" data-go="guion-${id}">Leer el guion</button></div>` : ''}
   </div>
+  ${genHtml(id)}
   <div class="card"><h2>Microlecciones</h2><ul class="list">${m.micro.map((l,i) => `<li><button class="li-btn" data-go="lec-${l.id}"><span class="dot ${S.lessons[l.id]?'done':''}"></span><span><b>${i+1}. ${esc(l.t)}</b>${l.v===false?' <span class="chip pend">verificar</span>':''}</span></button></li>`).join('')}</ul></div>
   ${fun ? `<div class="card"><h3>Funciones de la OPEC que entrena</h3><ul class="small" style="padding-left:1.1em">${fun}</ul></div>` : ''}
   ${podHtml([id])}
@@ -496,7 +498,7 @@ function fundHtml(q){
   </dl>${q.r ? `<div class="recuerda" style="margin-bottom:0">${esc(q.r)}</div>` : ''}</div>`;
 }
 const FAM = { quien:'¿Quién es competente?', quesigue:'¿Qué sigue?', cuando:'¿Cuándo? (plazos)', quepasa:'¿Qué pasa si…?', mejor:'¿Qué es lo mejor?', contrastado:'Caso contrastado', comprension:'Comprensión situada', calculo:'Cálculo aplicado' };
-const SRCN = { 'claude-2026-12':'Banco nuevo (dic. 2026)', 'simulador-car':'Simulador CAR (días 1-4)', 'banco-360':'Banco externo 360', 'import':'Importada', 'banco-2026-12':'Banco ampliado (v2.1 a 2.3)', 'mision-merito':'Banco privado importado', 'estilo-examen':'Estilo examen' };
+const SRCN = { 'claude-2026-12':'Banco nuevo (dic. 2026)', 'simulador-car':'Simulador CAR (días 1-4)', 'banco-360':'Banco externo 360', 'import':'Importada', 'banco-2026-12':'Banco ampliado (v2.1 a 2.5)', 'mision-merito':'Banco privado importado', 'estilo-examen':'Estilo examen' };
 
 AFTER.quiz = () => {
   clearInterval(window.__tm);
@@ -709,10 +711,24 @@ function speakNext(){
 function stopSpeak(){ Audio_.playing = false; try{ speechSynthesis.cancel(); }catch(e){} highlight(-1); updAudioUI(); }
 function highlight(pi){ document.querySelectorAll('.para').forEach((el, i) => el.classList.toggle('on', i === pi)); const el = document.querySelectorAll('.para')[pi]; if(el) el.scrollIntoView({ block:'center', behavior:'smooth' }); }
 function updAudioUI(){ const b = $('#audState'); if(b) b.textContent = Audio_.playing ? 'Reproduciendo' : 'En pausa'; const pb = $('#audBar'); if(pb) pb.style.width = (Audio_.queue.length ? Math.round(100*Audio_.idx/Audio_.queue.length) : 0)+'%'; }
+/* ---------- presentaciones interactivas de la ANLA (Genially públicos, por tema) ---------- */
+function genItem(g){ return `<a class="li-btn gen" href="${esc(g.url)}" target="_blank" rel="noopener" data-gen="${g.id}"><span class="dot ${S.lessons[g.id]?'done':''}"></span><span><b>${esc(g.t)}</b> <span class="tiny muted">· ${g.min} min · se abre en Genially</span></span></a>`; }
+function genHtml(mid){ const L = GEN.filter(g => g.mods.includes(mid)); if(!L.length) return '';
+  return `<div class="card"><h2>Presentaciones interactivas de la ANLA</h2><p class="tiny muted">Material oficial del Aula Virtual de la ANLA, publicado en Genially. Necesita internet. Al abrir una queda marcada.</p><ul class="list">${L.map(g => `<li>${genItem(g)}</li>`).join('')}</ul><button class="btn sm ghost" data-go="genially">Ver todas por tema</button></div>`; }
+VIEWS.genially = () => {
+  const vistas = GEN.filter(g => S.lessons[g.id]).length;
+  return `<div class="card sky tight"><b>Presentaciones interactivas de la ANLA</b><p class="small" style="margin:4px 0 0">Módulos públicos en Genially de los cursos del Aula Virtual de la ANLA, ordenados por tema. Necesitan internet. Llevas ${vistas} de ${GEN.length}.</p></div>
+  ${GTEMAS.map(([id, t, d]) => { const L = GEN.filter(g => g.tema === id); if(!L.length) return ''; const mods = [...new Set(L.flatMap(g => g.mods))].filter(x => MMAP[x]);
+    return `<h2 class="grp">${esc(t)}</h2><div class="card tight"><p class="tiny muted" style="margin:0 0 6px">${esc(d)}</p><ul class="list">${L.map(g => `<li>${genItem(g)}</li>`).join('')}</ul>
+    <div class="row" style="margin-top:6px">${mods.map(x => `<button class="btn sm yel" data-act="startMod" data-m="${x}">Casos: ${esc(MMAP[x].t)}</button>`).join('')}</div></div>`; }).join('')}
+  <p class="tiny muted">Fuente: Aula Virtual de la ANLA (aulavirtual.anla.gov.co). Los contenidos son de la ANLA; la app solo los enlaza.</p>`;
+};
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-gen]'); if(!a) return; const id = a.dataset.gen; if(!S.lessons[id]){ S.lessons[id] = today(); save('lessons'); setTimeout(render, 300); } });
 VIEWS.leer = () => {
   const leidos = ENS.filter(e => S.lessons[e.id]).length;
   return `<div class="card sky tight"><b>Lecturas de estudio</b><p class="small" style="margin:4px 0 0">Ensayos cortos por tema, con casos resueltos paso a paso. Léelos antes de practicar. Llevas ${leidos} de ${ENS.length}.</p></div>
   <div class="card tight read" data-go="notas" style="border-color:var(--ink)"><div class="between"><b>📌 Notas clave para repasar</b><span class="chip">${NOTAS.length} hojas</span></div><div class="tiny muted">Plazos, órdenes de prioridad, Excel y Power BI, límites de calidad del agua, cloro, muestreo, isótopos e información reservada.</div></div>
+  ${GEN.length ? `<div class="card tight read" data-go="genially" style="border-color:var(--ink)"><div class="between"><b>🧭 Presentaciones interactivas de la ANLA</b><span class="chip">${GEN.length}</span></div><div class="tiny muted">Genially públicos por tema: sancionatorio, medidas preventivas, audiencias, participación, Escazú y conflictividad.</div></div>` : ''}
   <div class="grid2"><button class="btn" data-go="audio">Escuchar audioclases y pódcast</button><button class="btn" data-go="biblio">Biblioteca normativa</button></div>
   ${GRUPOS.map(g => { const es = ENS.filter(e => e.g === g.id); if(!es.length) return ''; return `<h2 class="grp">${esc(g.t)}</h2>` + es.map(e => `<div class="card tight read" data-go="ens-${e.id}"><div class="between"><b>${esc(e.t)}</b>${S.lessons[e.id]?'<span class="chip of">leído ✓</span>':`<span class="chip">${e.min} min</span>`}</div><div class="tiny muted">${e.mods.map(x => MMAP[x] ? esc(MMAP[x].n+'. '+MMAP[x].t) : '').join(' · ')}</div></div>`).join(''); }).join('')}
   <h2 class="grp">Guiones de las audioclases</h2>

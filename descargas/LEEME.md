@@ -1,4 +1,4 @@
-# App «Estudio CAR · CNSC» (PWA sin internet) — versión 2.4, 11 dic 2026
+# App «Estudio CAR · CNSC» (PWA sin internet) — versión 2.5, 11 dic 2026
 
 **Qué es:** aplicación web instalable en Android para preparar las OPEC **250015** (Profesional Especializado 2028-13, recurso hídrico; 11 vacantes: Sabana Centro 6, Sumapaz 3, Gualivá 1, Magdalena Centro 1) y **250013** (SAC técnica; 2 vacantes: Bogotá-La Calera 1, Gualivá 1) de la CAR Cundinamarca.
 
@@ -10,7 +10,7 @@
     3. Abrir la app una vez.
     4. Los 6 pódcast (25 MB) se guardan solos la primera vez que la app abre con internet.
 - **Descargas:** https://ingeogeek.github.io/estudio-car-cnsc/descargas/
-- **Respaldo:** `estudio-car-un-solo-archivo.html` (2,7 MB). Funciona abierto directamente en Chrome y no trae los pódcast.
+- **Respaldo:** `estudio-car-un-solo-archivo.html` (3,6 MB). Funciona abierto directamente en Chrome y no trae los pódcast.
 
 ## Estilo de las preguntas
 Todas las preguntas propias siguen el formato de los cuestionarios de práctica tipo Misión Mérito:
@@ -21,6 +21,12 @@ Todas las preguntas propias siguen el formato de los cuestionarios de práctica 
 Se imita el formato; no se copian preguntas de ningún cuestionario. Las opciones se barajan al mostrarlas, y la longitud de la correcta se balancea para que no delate la respuesta.
 
 El banco externo de 360 preguntas sigue con 3 opciones, sin verificar y apagado por defecto.
+
+## Novedades de la versión 2.5 (11 dic 2026)
+- **303 casos nuevos de dificultad 3**; con los 18 de la ANLA, el banco tiene 511 casos de ese nivel y 1555 preguntas en total (1195 propias en estilo examen y 360 del banco externo). La correcta es la más larga en el 22 % de los casos propios.
+- Temas: plazos con festivos calculados día a día, actos que se confunden, competencias de la CAR frente al municipio y la ANLA, Ley 99 de 1993 (arts. 4, 5, 25, 63, 65, 69 a 74 y 107), Ley 1437 (art. 137), acción de cumplimiento (Ley 393 de 1997) y acción popular (Ley 472 de 1998), residuos peligrosos (Decreto 1076, mod. Decreto 766 de 2026) y flora, control interno y transparencia.
+- **Aula Virtual de la ANLA:** 18 casos (sancionatorio, medidas preventivas, audiencias públicas, participación y Escazú), la nota N20 y 25 presentaciones públicas en Genially por tema, en Leer y en los módulos M01, M06, M07, M08, M10, M16 y M22. Necesitan internet y quedan marcadas al abrirlas.
+- Ningún identificador anterior cambió: el progreso guardado se conserva.
 
 ## Novedades de la versión 2.4 (11 dic 2026)
 - Más → Banco de preguntas: cuántas preguntas hay en total, cuántas están activas y cuántas por bloque, tipo de competencia, origen y dificultad.
