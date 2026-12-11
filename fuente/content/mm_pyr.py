@@ -97,9 +97,8 @@ El **Plan de Saneamiento y Manejo de Vertimientos (PSMV)** es el conjunto de pro
 
 - Lo presentan los **prestadores del servicio de alcantarillado** (empresas municipales).
 - Lo **aprueba y hace seguimiento** la autoridad ambiental (la CAR).
-- Debe articularse con los **objetivos y las metas de calidad y uso** que la autoridad ambiental defina para la corriente, tramo o cuerpo de agua.
-- En la tasa retributiva (Decreto 1553 de 2024), el **avance del PSMV** cuenta en la variable económica que solo se aplica a los prestadores de alcantarillado.''',
-  'Resolución 1433 de 2004, arts. 1, 2 y 4; Decreto 1076 de 2015, art. 2.2.9.7.3.3 (Decreto 1553 de 2024)', 'PSMV = plan del municipio para dejar de contaminar el río.'),
+- Se articula con las metas de reducción de carga contaminante y con el ordenamiento del recurso hídrico.''',
+  'Resolución 1433 de 2004', 'PSMV = plan del municipio para dejar de contaminar el río.', v=False),
 P('P012', 'vertimientos', '¿En qué sitios está prohibido verter?', '''
 El Decreto 1076 prohíbe, entre otros, los vertimientos:
 
@@ -118,10 +117,10 @@ Es un **tributo ambiental** (Ley 99, art. 43) que cobra la autoridad ambiental a
 **Cómo se calcula:**
 - **Valor a pagar:** VP = TUA × V × Fop (tarifa × volumen captado × factor de costo de oportunidad).
 - **Tarifa:** TUA = TM × FR (tarifa mínima nacional × factor regional).
-- El **factor regional** tiene tope de **7** para aguas superficiales y **12** para subterráneas hasta el 31 de diciembre de 2026. Desde el **1 de enero de 2027** rige el **Decreto 0700 de 2026**, que sube los topes a **14** y **24** y añade un coeficiente de uso.
+- El **factor regional** tiene tope de **7** para aguas superficiales y **12** para subterráneas.
 
 **Destino:** **protección y recuperación del recurso hídrico**, de acuerdo con el POMCA de la cuenca.''',
-  'Ley 99 de 1993, art. 43 (mod. Ley 1450 de 2011, art. 216); Decreto 1076, Título 9, Cap. 6 (Decreto 1155 de 2017; desde 2027, Decreto 0700 de 2026, arts. 2.2.9.6.1.8 y 2.2.9.6.1.11)', 'TUA = TM × FR; paga quien capta; se invierte en el agua.'),
+  'Ley 99 de 1993, art. 43 (mod. Ley 1450 de 2011, art. 216); Decreto 1076, Título 9, Cap. 6 (Decreto 1155 de 2017)', 'TUA = TM × FR; paga quien capta; se invierte en el agua.'),
 P('P014', 'tasas', '¿Qué es la tasa retributiva por vertimientos?', '''
 Es un **tributo ambiental** (Ley 99, art. 42) que se cobra por la **carga contaminante** que se vierte al recurso hídrico.
 
@@ -145,16 +144,8 @@ Sus componentes incluyen:
 - el **coeficiente de condiciones socioeconómicas (Cs)** del municipio donde está el usuario;
 - la condición de **escasez** del agua.
 
-**Topes:** 7 para aguas superficiales y 12 para subterráneas.
-
-**Desde el 1 de enero de 2027 (Decreto 0700 de 2026, art. 2.2.9.6.1.11)** el factor regional se arma con cuatro coeficientes:
-- **inversión:** costos de protección, recuperación y monitoreo del agua según los instrumentos de planificación (vale 0 si no los hay);
-- **presión hídrica por uso:** el índice de uso del agua en aguas superficiales y el índice de escasez en subterráneas;
-- **condiciones socioeconómicas:** categoría del municipio, NBI y tipo de usuario;
-- **uso:** un valor menor para los usos que lista el decreto y 1 para los demás.
-
-**Topes nuevos:** 14 para aguas superficiales y 24 para subterráneas.''',
-  'Decreto 1076 de 2015, arts. 2.2.9.6.1.9 y 2.2.9.6.1.10 (Decreto 1155 de 2017); desde 2027, art. 2.2.9.6.1.11 (Decreto 0700 de 2026)', 'Más presión sobre el agua y más inversión pendiente = tarifa más alta (hasta 7 o 12; desde 2027, 14 o 24).'),
+**Topes:** 7 para aguas superficiales y 12 para subterráneas.''',
+  'Decreto 1076 de 2015, arts. 2.2.9.6.1.9 y 2.2.9.6.1.10 (Decreto 1155 de 2017)', 'Más escasez y más inversión pendiente en el POMCA = tarifa más alta (hasta 7 o 12).'),
 P('P017', 'tasas', '¿Qué otras rentas ambientales financian a la CAR?', '''
 - **Porcentaje o sobretasa ambiental del impuesto predial** (Ley 99, art. 44): los municipios transfieren a la CAR un porcentaje del recaudo predial, entre **15 % y 25,9 %**, o una sobretasa de **1,5 a 2,5 por mil** sobre el avalúo.
 - **Transferencias del sector eléctrico** (Ley 99, art. 45): un porcentaje de las ventas de energía de las generadoras.

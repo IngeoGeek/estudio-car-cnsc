@@ -418,37 +418,15 @@ VIEWS.practica = () => {
     <button class="btn" data-act="startAdaptive">Sesión adaptativa (15)</button>
     <button class="btn" data-act="startErrors">Repasar mis errores</button>
     <button class="btn" data-act="startDue">Lo que toca hoy</button>
-    <button class="btn" data-go="banco">Ver banco completo <span class="chip">${QS.length}</span></button>
+    <button class="btn" data-go="banco">Ver banco completo</button>
     <button class="btn ok" data-go="pyr">Preguntas y respuestas del sector ambiente <span class="chip">${PYR.length}</span></button></div>
   <div class="card"><h3>Últimos simulacros</h3>${sims.length ? sims.map(s => `<div class="between small" style="padding:6px 0"><span>${esc(s.date)} · ${s.n} preguntas · ${fmtMin(s.sec)}</span><b style="color:${s.ok/s.n>=.8?'var(--ok)':s.ok/s.n>=.65?'var(--warn)':'var(--bad)'}">${pct(s.ok,s.n)}%</b></div>`).join('') : '<p class="muted small">Aún no hay simulacros.</p>'}</div>`;
 };
 
-/* resumen del banco: todo se cuenta a partir de los datos, nada se escribe a mano */
-function bancoResumen(){
-  const all = DATA.qs, ext = all.filter(q => q.src === 'banco-360').length;
-  const impN = S.imports.filter(b => b.on).reduce((a,b) => a + (b.qs||[]).length, 0);
-  const act = id => QS.filter(q => q.m === id).length, tot = id => all.filter(q => q.m === id).length;
-  const fila = (t, a, b) => `<div class="between small" style="padding:4px 0;border-top:2px dashed rgba(0,0,0,.08)"><span>${esc(t)}</span><b>${a}${b !== a ? ` <span class="tiny muted">de ${b}</span>` : ''}</b></div>`;
-  const grupos = GRUPOS.map(g => { const ms = g.mods.filter(id => MMAP[id]); if(!ms.length) return ''; return fila(g.t + ` (${ms.length} ${ms.length===1?'módulo':'módulos'})`, ms.reduce((x,id)=>x+act(id),0), ms.reduce((x,id)=>x+tot(id),0)); }).join('');
-  const sueltos = MODS.filter(m => !GRUPOS.some(g => g.mods.includes(m.id)));
-  const otros = sueltos.length ? fila((sueltos.length===1?'Módulo ':'Módulos ') + sueltos.map(m => m.n).join(', ') + ' (' + sueltos.map(m => m.t).join(', ') + ')', sueltos.reduce((x,m)=>x+act(m.id),0), sueltos.reduce((x,m)=>x+tot(m.id),0)) : '';
-  const src = {}; QS.forEach(q => { const k = SRCN[q.src] || 'Otras'; src[k] = (src[k]||0) + 1; });
-  const fun = QS.filter(q => q.k !== 'comp').length, comp = QS.length - fun;
-  const dif = [1,2,3].map(d => [d, QS.filter(q => Math.min(3, q.d||2) === d).length]);
-  const casos = QS.filter(q => q.est === 'mm').length;
-  const notas = [ext ? (S.settings.banco360 ? `Incluye las ${ext} del banco externo, activadas en Ajustes.` : `Las ${ext} del banco externo están apagadas; se activan en Ajustes.`) : '', impN ? `Incluye ${impN} importadas.` : '', PYR.length ? `Además hay ${PYR.length} preguntas abiertas en «Preguntas y respuestas».` : ''].filter(Boolean).join(' ');
-  return `<div class="card sky"><h2>¿Cuántas preguntas hay?</h2>
-    <div class="grid3"><div class="stat"><b>${all.length + impN}</b><span>en la app</span></div><div class="stat"><b>${QS.length}</b><span>activas ahora</span></div><div class="stat"><b>${casos}</b><span>estilo examen</span></div></div>
-    ${notas ? `<p class="tiny muted" style="margin-top:8px">${notas}</p>` : ''}</div>
-  <div class="card"><h3>Por bloque temático</h3>${grupos}${otros}${QS.length !== all.length + impN ? '<p class="tiny muted" style="margin-top:6px">Primera cifra: activas ahora. «de N»: total con el banco externo.</p>' : ''}</div>
-  <div class="card"><h3>Por tipo, origen y dificultad</h3>${fila('Competencias funcionales', fun, fun)}${fila('Competencias comportamentales', comp, comp)}
-    ${Object.keys(src).length > 1 ? Object.entries(src).sort((a,b)=>b[1]-a[1]).map(([k,v]) => fila(k, v, v)).join('') : ''}
-    <div class="grid3" style="margin-top:10px">${dif.map(([d,n]) => `<div class="stat"><b>${n}</b><span>${'●'.repeat(d)} dif. ${d}</span></div>`).join('')}</div></div>`;
-}
 VIEWS.banco = () => {
-  const mods = MODS.map(m => { const qs = QS.filter(q => q.m === m.id); return `<details class="card tight"><summary><b>${esc(m.n)}. ${esc(m.t)}</b> <span class="chip">${qs.length}${QS===DATA.qs||qs.length===DATA.qs.filter(q=>q.m===m.id).length?'':' de '+DATA.qs.filter(q=>q.m===m.id).length}</span></summary>${qs.map(q => { const s = S.qs[q.id]; return `<div style="padding:8px 0;border-top:2px dashed rgba(0,0,0,.1)" class="small"><div class="row tiny">${s&&s.last?(s.last.ok?'<span class="chip of">acertada</span>':'<span class="chip pend">fallada</span>'):'<span class="chip">nueva</span>'}<span class="diff">${'●'.repeat(Math.min(3,q.d||2))}${'○'.repeat(3-Math.min(3,q.d||2))}</span><span class="muted">${esc(q.n||'')}</span>${q.v===false?'<span class="chip pend">sin verificar</span>':''}</div>${esc((q.p||'').slice(0,140))}<br><button class="btn sm" style="margin-top:6px" data-act="startOne" data-id="${q.id}">Responder</button></div>`; }).join('')}</details>`; }).join('');
+  const mods = MODS.map(m => { const qs = QS.filter(q => q.m === m.id); return `<details class="card tight"><summary><b>${esc(m.n)}. ${esc(m.t)}</b> <span class="chip">${qs.length}</span></summary>${qs.map(q => { const s = S.qs[q.id]; return `<div style="padding:8px 0;border-top:2px dashed rgba(0,0,0,.1)" class="small"><div class="row tiny">${s&&s.last?(s.last.ok?'<span class="chip of">acertada</span>':'<span class="chip pend">fallada</span>'):'<span class="chip">nueva</span>'}<span class="diff">${'●'.repeat(q.d||2)}${'○'.repeat(3-(q.d||2))}</span><span class="muted">${esc(q.n||'')}</span>${q.v===false?'<span class="chip pend">sin verificar</span>':''}</div>${esc((q.p||'').slice(0,140))}<br><button class="btn sm" style="margin-top:6px" data-act="startOne" data-id="${q.id}">Responder</button></div>`; }).join('')}</details>`; }).join('');
   const imp = S.imports.filter(b => b.on).map(b => `<div class="card tight small"><b>${esc(b.name)}</b> · ${b.qs.length} preguntas importadas</div>`).join('');
-  return bancoResumen() + `<h2 class="grp">Por módulo</h2><p class="tiny muted">Toque un módulo para ver sus preguntas.</p>${mods}${imp}`;
+  return `<p class="small muted">${QS.length} preguntas activas. Las del banco externo de 360 se activan en Ajustes.</p>${mods}${imp}`;
 };
 
 /* ---------- motor de preguntas ---------- */
@@ -491,12 +469,12 @@ function fundHtml(q){
   return `${q.ex ? `<div class="lesson exp"><h3>Explicación ampliada</h3>${md(q.ex)}</div>` : ''}<div class="fund"><dl>
     <dt>Fundamento</dt><dd><b>${esc(q.n||'—')}</b>${q.art ? ' · '+esc(q.art) : ''}</dd>
     <dt>Fuente oficial</dt><dd>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(lib ? lib.ent : 'Abrir fuente')}</a>` : esc(lib ? lib.ent : (q.fuente || 'Conocimiento técnico (no normativo)'))}${lib ? ` · <a href="#ley-${lib.id}">en la biblioteca</a>` : ''}</dd>
-    <dt>Dificultad · Bloom · Familia</dt><dd><span class="diff">${'●'.repeat(Math.min(3,q.d||2))}${'○'.repeat(3-Math.min(3,q.d||2))}</span> · nivel ${q.b||3} · ${esc(FAM[q.f]||q.f||'—')}</dd>
+    <dt>Dificultad · Bloom · Familia</dt><dd><span class="diff">${'●'.repeat(q.d||2)}${'○'.repeat(3-(q.d||2))}</span> · nivel ${q.b||3} · ${esc(FAM[q.f]||q.f||'—')}</dd>
     <dt>Estado</dt><dd>${q.v===false ? '<span class="chip pend">Banco externo sin verificar: contrasta con la norma</span>' : '<span class="chip ver">Verificada</span>'} <span class="tiny muted">${esc(SRCN[q.src]||q.src||'')}</span></dd>
   </dl>${q.r ? `<div class="recuerda" style="margin-bottom:0">${esc(q.r)}</div>` : ''}</div>`;
 }
 const FAM = { quien:'¿Quién es competente?', quesigue:'¿Qué sigue?', cuando:'¿Cuándo? (plazos)', quepasa:'¿Qué pasa si…?', mejor:'¿Qué es lo mejor?', contrastado:'Caso contrastado', comprension:'Comprensión situada', calculo:'Cálculo aplicado' };
-const SRCN = { 'claude-2026-12':'Banco nuevo (dic. 2026)', 'simulador-car':'Simulador CAR (días 1-4)', 'banco-360':'Banco externo 360', 'import':'Importada', 'banco-2026-12':'Banco ampliado (v2.1 a 2.3)', 'mision-merito':'Banco privado importado', 'estilo-examen':'Estilo examen' };
+const SRCN = { 'claude-2026-12':'Banco nuevo (dic. 2026)', 'simulador-car':'Simulador CAR (días 1-4)', 'banco-360':'Banco externo 360', 'import':'Importada', 'banco-2026-12':'Banco ampliado (v2.1)', 'mision-merito':'Banco privado importado', 'estilo-examen':'Estilo examen' };
 
 AFTER.quiz = () => {
   clearInterval(window.__tm);
@@ -583,7 +561,7 @@ function pyOrder(arr){ const rep = arr.filter(p => S.pyr[p.id] && !S.pyr[p.id].k
 
 /* ---------- más ---------- */
 VIEWS.mas = () => {
-  const items = [['notas','Notas clave','Plazos, órdenes, Excel, Power BI, calidad del agua y más'],['info','OPEC, ejes y prueba','Qué se evalúa, oficial vs inferido'],['biblio','Biblioteca normativa','Normas con artículos clave y enlaces'],['terminos','Tabla de términos','Todos los plazos en un solo lugar'],['cal','Calendario','Plan por días hasta el examen'],['banco','Banco de preguntas','Cuántas hay en total, por bloque y por módulo'],['stats','Estadísticas','Acierto por eje, dificultad y confianza'],['audio','Audioclases','Guiones con voz del teléfono y tus audios'],['ia','Tutor IA','Dudas puntuales cuando haya señal'],['logros','Logros','Insignias y niveles'],['datos','Importar y exportar','Bancos JSON y copia de seguridad'],['ajustes','Ajustes','Tema oscuro, letra, OPEC, meta']];
+  const items = [['notas','Notas clave','Plazos, órdenes, Excel, Power BI, calidad del agua y más'],['info','OPEC, ejes y prueba','Qué se evalúa, oficial vs inferido'],['biblio','Biblioteca normativa','Normas con artículos clave y enlaces'],['terminos','Tabla de términos','Todos los plazos en un solo lugar'],['cal','Calendario','Plan por días hasta el examen'],['stats','Estadísticas','Acierto por eje, dificultad y confianza'],['audio','Audioclases','Guiones con voz del teléfono y tus audios'],['ia','Tutor IA','Dudas puntuales cuando haya señal'],['logros','Logros','Insignias y niveles'],['datos','Importar y exportar','Bancos JSON y copia de seguridad'],['ajustes','Ajustes','Tema oscuro, letra, OPEC, meta']];
   return items.map(([r,t,d]) => `<div class="card tight" data-go="${r}" style="cursor:pointer"><div class="between"><div><b class="baloo" style="font-size:1.1rem">${t}</b><div class="small muted">${d}</div></div>${svgI('<path d="M9 6l6 6-6 6"/>')}</div></div>`).join('') + `<a class="card tight" href="https://ingeogeek.github.io/estudio-car-cnsc/descargas/" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none"><div class="between"><div><b class="baloo" style="font-size:1.1rem">Descargas y código</b><div class="small muted">Respaldo en un archivo, pódcast, LEEME y código fuente (abre la página web)</div></div>${svgI('<path d="M9 6l6 6-6 6"/>')}</div></a>` + `<p class="tiny muted" style="text-align:center">Versión ${esc(APPV)} · datos guardados en este teléfono (${Store.ok()?'IndexedDB':'almacenamiento local'})</p>`;
 };
 VIEWS.info = () => {

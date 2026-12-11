@@ -81,7 +81,7 @@ import glob, importlib
 BANCO_EX, BANCO_IDS = {}, []
 for _f in sorted(glob.glob(os.path.join(ROOT, 'content', 'banco', 'x_M*.py'))):
     _mod = importlib.import_module('banco.' + os.path.basename(_f)[:-3])
-    _mid = re.match(r'x_(M\d\d)', os.path.basename(_f)).group(1)  # x_M21.py y x_M21_e.py van al mismo módulo
+    _mid = os.path.basename(_f)[2:-3]
     for q in _mod.QS:
         q['m'] = _mid; q['src'] = 'banco-2026-12'; qs.append(q); BANCO_IDS.append(q['id'])
     BANCO_EX.update(_mod.EX)
@@ -112,7 +112,7 @@ for q in qs:
     if sum(o['ok'] for o in q['o']) != 1: err.append('correctas != 1 en ' + q['id'])
     if q['m'] not in MIDS: err.append('módulo inexistente ' + q['id'])
     if q.get('lib') and q['lib'] not in LIBIDS: err.append('lib inexistente ' + q['id'] + ' ' + q['lib'])
-_LOW = re.compile(r'^(?:[a-záéíóúñü¿0-9−]|CAR\b|POT\b|POMCA\b|PAC\b|MIPG\b)')
+_LOW = re.compile(r'^(?:[a-záéíóúñü¿]|CAR\b|POT\b|POMCA\b|PAC\b|MIPG\b)')
 for q in qs:
     if q.get('src') != 'banco-2026-12': continue
     if len(q['o']) != 4: err.append('banco: no tiene 4 opciones ' + q['id'])

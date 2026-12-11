@@ -1,6 +1,6 @@
 # Estudio CAR · CNSC
 
-App de estudio sin internet (PWA) para las OPEC 250015 y 250013 de la CAR Cundinamarca. Versión 2.4 (11 dic 2026): 23 módulos, 1234 preguntas (874 propias en estilo examen y 360 del banco externo, que se activa en Ajustes; 329 casos con explicación ampliada; 300 de ellos en el estilo de los operadores del examen, 200 nuevos en esta versión), 72 preguntas y respuestas del sector ambiente por ejes, 278 fichas, 20 ensayos de casos, 19 notas clave, 6 pódcast y «Mis audios».
+App de estudio sin internet (PWA) para las OPEC 250015 y 250013 de la CAR Cundinamarca. Versión 2.4 (11 dic 2026): 23 módulos, 1234 preguntas (874 propias en estilo examen y 360 del banco externo, que se activa en Ajustes; 329 casos con explicación ampliada; 300 de ellos en el estilo de los operadores del examen, 200 nuevos en esta versión), 72 preguntas y respuestas del sector ambiente por ejes, 278 fichas, 20 ensayos de casos, 20 notas clave, 6 pódcast y «Mis audios».
 
 - **App:** https://ingeogeek.github.io/estudio-car-cnsc/. Ábrala en Chrome del celular y use «Instalar app». La primera vez necesita señal; después funciona sin internet. Los 6 pódcast (25 MB) se guardan solos en el teléfono la primera vez que la app abre con internet.
 - **Descargas:** https://ingeogeek.github.io/estudio-car-cnsc/descargas/ (respaldo en un solo archivo, pódcast, LEEME y guía para hacer una app como esta).

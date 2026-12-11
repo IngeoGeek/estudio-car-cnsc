@@ -20,3 +20,22 @@ SHORT = {
 'X21d02': 'no le corresponde diseñar controles ni aprobar trámites, porque su rol es evaluar con independencia',
 'X22d01': 'presentar la acción ordinaria en máximo cuatro meses desde el fallo, so pena de que cesen sus efectos',
 }
+
+# v2.2 (Aula Virtual ANLA)
+SHORT.update({
+'X06d01': 'tramitarlas juntas en una sola audiencia, con intervención de los firmantes de ambas',
+'X06d02': 'ya no puede inscribirse (cerró 3 días hábiles antes), pero puede asistir y pedir la palabra al final',
+'X06d03': 'evaluar lo aportado y visitar el proyecto con los entes de control, y luego decidir',
+'X06d04': 'el término estuvo suspendido entre el edicto y la audiencia, así que no ha vencido',
+'X07d02': 'no fijó las condiciones para levantarla, con las actividades y el área que comprende',
+'X07d03': 'el principio de precaución: riesgo grave e irreversible, aunque sin certeza absoluta',
+'X08d01': 'además de la forma, debe haber afectación, riesgo u obstrucción del control, como la de no reportar a tiempo',
+'X08d02': 'la CAR debe probar el hecho y quién lo hizo; solo la culpa o el dolo se presumen',
+'X08d03': 'complementarlas con fecha, modo, lugar y autor, idealmente con un testigo métrico',
+'X08d04': 'sus perjuicios patrimoniales los decide un juez, no la CAR',
+'X08d05': 'exonerarlo en la decisión de fondo: la cesación solo cabía antes de los cargos',
+'X08d07': 'la suspensión es de máximo dos años (más la mitad), la ejecuta el infractor y exige garantía',
+'X08d08': 'negarlas por impertinentes, en decisión motivada que admite reposición',
+'X16d02': 'resolverla, porque cabe hasta antes de decidir los recursos y no exige interés',
+'X16d03': 'pueden ejercerlo aun sin constituir veeduría (Leyes 850 de 2003 y 1757 de 2015)',
+})

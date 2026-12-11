@@ -32,18 +32,23 @@ El banco externo de 360 preguntas sigue con 3 opciones, sin verificar y apagado 
 - En total, 1234 preguntas: 874 propias en estilo examen y 360 del banco externo. Los casos que estaban marcados «verificar» se verificaron, se corrigieron o se retiraron.
 - Tasa retributiva ajustada al Decreto 1553 de 2024 y tasa por uso del agua al Decreto 0700 de 2026.
 
-## Contenido (v2.1)
+## Contenido (v2.2)
 - 23 módulos, 73 microlecciones, 278 fichas y 46 normas.
-- 935 preguntas: 575 propias en estilo examen (547 verificadas y 28 marcadas «verificar») y 360 del banco externo.
+- 953 preguntas: 593 propias en estilo examen (565 verificadas y 28 marcadas «verificar») y 360 del banco externo.
 - **72 preguntas y respuestas del sector ambiente** (nuevo en v2.0), en tres ejes y doce subtemas:
   - recurso hídrico: concesiones, vertimientos, tasas ambientales, cuencas;
   - recurso biótico y suelo: fauna, flora, bosques, páramos;
   - recurso aire y residuos: emisiones, calidad del aire, ruido, residuos.
   Se repasan en Practicar → «Preguntas y respuestas del sector ambiente»: pregunta, respuesta, norma y botones «Lo sabía» o «Repasar»; las marcadas para repasar vuelven primero. 54 verificadas y 18 marcadas «verificar».
 - **M23 Preguntas y respuestas del sector ambiente:** 3 lecciones en cifras (una por eje), 12 casos estilo examen y el repaso de las 72 preguntas.
-- Pestaña **Leer** con 20 ensayos de casos, los guiones de las audioclases y 19 notas clave.
+- Pestaña **Leer** con 20 ensayos de casos, los guiones de las audioclases y 20 notas clave.
 - 6 pódcast que se guardan solos sin conexión.
 - Corrección general: el recuadro «Para recordarlo» ya no repite su título.
+
+## Novedades v2.2 (11 dic 2026): Aula Virtual de la ANLA
+- Se revisaron los cursos del Aula Virtual de la ANLA (sancionatorio, audiencias públicas, ruta de la participación y Acuerdo de Escazú) y se llevaron a la CAR.
+- **18 casos nuevos** con explicación ampliada: antijuridicidad formal y material, carga de la prueba, fotografía como prueba, sanción frente a compensación e indemnización, cesación frente a exoneración, atenuantes y suspensión de la Ley 2387, pruebas impertinentes, medidas a prevención, condiciones de levantamiento, precaución, audiencias públicas (solicitudes conjuntas, inscripción, seguimiento, suspensión del término), tercero interviniente, control social y plazos de Escazú frente a la Ley 1755.
+- **Nota N20** «Aula Virtual ANLA: claves y curiosidades para el examen».
 
 ## Novedades v2.1 (8 dic 2026)
 - **Explicación ampliada** al responder (La regla, Interpretación, En este caso y Las trampas) en los casos nuevos y en los bancos importados que la traigan (campo `ex`).

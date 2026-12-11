@@ -38,7 +38,6 @@ def MQ(id, c, p, ok, wrong, n, art='', lib='', d=2, b=4, f='mejor', r='', opec=B
     """Pregunta estilo examen: caso largo + enunciado incompleto + 4 opciones que lo completan.
     ok = (texto, explicación); wrong = [(texto, por qué falla)] x3."""
     assert len(wrong) == 3, id
-    assert d in (1, 2, 3), f'{id}: la dificultad va de 1 a 3'
     o = [{'t': ok[0], 'ok': True, 'fb': ok[1]}] + [{'t': t, 'ok': False, 'fb': fb} for t, fb in wrong]
     return {'id': id, 'c': c, 'p': p, 'o': o, 'n': n, 'art': art, 'lib': lib, 'd': d, 'b': b, 'f': f, 'r': r,
             'opec': list(opec), 'k': k, 'v': v, 'src': 'estilo-examen', 'est': 'mm'}

@@ -424,3 +424,86 @@ El acto sigue existiendo, pero no puede ejecutarse cuando: hay **suspensión pro
 
 > No mezcle los números: 3 años es caducidad del CPACA, 20 años la del sancionatorio ambiental y 5 años la pérdida de ejecutoriedad.
 ''', 'fuentes': ['L1437', 'L2080', 'L99', 'L1333']})
+
+# v2.2 (11 dic 2026): claves del Aula Virtual de la ANLA (sancionatorio, medidas preventivas, APA, ruta de la participación y Escazú).
+NOTAS_J.append({'id': 'N20', 'g': 'juridico', 't': 'Aula Virtual ANLA: claves y curiosidades para el examen', 'd': 'Lo esencial de los cursos de la ANLA sobre sancionatorio, medidas preventivas, audiencias públicas, participación y Escazú, llevado a la CAR.', 'mods': ['M06', 'M07', 'M08', 'M16'], 'md': '''
+## 1. Tres consecuencias que no se deben confundir
+| Figura | Qué busca | Quién la decide |
+|---|---|---|
+| Sanción | Reproche del Estado para disuadir (multa hasta 100.000 SMMLV, cierre, revocatoria, demolición, decomiso, amonestación, entre otras) | La autoridad ambiental, tras el procedimiento |
+| Corrección o compensación | Recuperar el bien ambiental o generar uno equivalente | La autoridad ambiental, en la decisión |
+| Indemnización | Reparar perjuicios patrimoniales de personas | El juez (responsabilidad civil, acción de grupo, reparación directa) |
+
+> Imagen de la ANLA, contada a nuestra manera: si un invitado rompe un jarrón, echarlo es la sanción, exigir otro que cumpla la misma función es la compensación y cobrar su valor sentimental es la indemnización.
+
+## 2. Cuándo hay infracción
+- **Antijuridicidad formal:** contrariar una norma o un acto de la autoridad.
+- **Antijuridicidad material:** afectar o poner en riesgo un bien ambiental, u obstruir materialmente el control y seguimiento. No basta la sola forma, pero tampoco se exige daño.
+- **Elemento objetivo** (hecho y nexo causal): lo prueba la autoridad con certeza. **Elemento subjetivo** (culpa o dolo): se presume y el investigado lo desvirtúa (C-595 de 2010).
+- Infracción por **acción** (hacer lo prohibido o más de lo permitido) o por **omisión** (no cumplir un mandato: monitoreos, informes).
+
+## 3. El cargo es la columna vertebral
+- **Imputación fáctica:** quién, qué hizo u omitió, cuándo, cómo, dónde y con qué consecuencia (afectación, riesgo o incumplimiento).
+- **Imputación jurídica:** qué normas, actos o instrumentos violó, y los agravantes.
+- Contra el auto de cargos **no procede recurso**; se responde con **descargos en 10 días hábiles**.
+- La **cesación** de procedimiento solo cabe **antes de los cargos** (salvo muerte del investigado); después, si prospera la defensa, se **exonera** en la decisión.
+
+## 4. Los números de la Ley 2387 de 2024
+| Regla | Dato |
+|---|---|
+| Indagación preliminar | Máximo 6 meses |
+| Duración del procedimiento iniciado | 5 años, prorrogables por otro tanto (la caducidad para iniciar sigue en 20 años) |
+| Pruebas | 30 días, prorrogables una vez hasta 60 |
+| Decisión de responsabilidad | 80 días desde el vencimiento de descargos o alegatos |
+| Confesión | Multa −30 % antes del inicio; −15 % antes de cargos; nada en flagrancia |
+| Suspensión por corrección o compensación (art. 18A) | Hasta 2 años, prorrogables la mitad; garantía en 5 días hábiles |
+| Medida a prevención | Traslado a la autoridad competente en 5 días hábiles |
+| Acta de flagrancia | Se legaliza en máximo 3 días |
+| Amonestación incumplida | Multa de hasta 5 SMMLV |
+
+Atenuantes vigentes: confesar antes del inicio (no en flagrancia); mitigar o resarcir por iniciativa propia antes del inicio; que no haya daño.
+
+## 5. Pruebas que sí sirven
+- **Conducente:** medio idóneo. **Pertinente:** relacionada con el hecho. **Útil:** el hecho no está ya probado.
+- **Fotografía:** vale si trae **tiempo, modo, lugar y autor** (Consejo de Estado, exp. 28832 de 2014). Ayudan el **testigo métrico**, la toma cenital y la ficha técnica. Las imágenes satelitales cumplen las mismas reglas.
+- **Indicios:** hecho indicador probado + inferencia lógica = hecho indicado. Pueden ser **necesarios** (certeza) o **contingentes** (graves o leves).
+
+## 6. Medidas preventivas en la práctica
+- Pueden imponerlas a prevención municipios, departamentos, Policía, Ejército, Armada y Fuerza Aérea, además de las autoridades ambientales.
+- Todo acto debe decir **cómo se levanta**: condición, actividades y área. «Hasta nueva orden» es un error.
+- **Precaución** (riesgo grave e irreversible sin certeza absoluta) frente a **prevención** (riesgo conocido).
+
+## 7. Audiencia pública ambiental en cifras
+| Paso | Dato |
+|---|---|
+| Decidir si procede | 15 días hábiles desde la solicitud |
+| Edicto | Al menos 30 días hábiles antes de la decisión; fijado 10 días hábiles |
+| Estudios disponibles | Al menos 20 días calendario antes de la audiencia |
+| Reunión informativa | Al menos 10 días hábiles antes |
+| Inscripción para intervenir | Desde el edicto hasta 3 días hábiles antes |
+| Acta | Dentro de los 5 días hábiles siguientes |
+
+- Varias solicitudes para la misma licencia: **una sola audiencia**. Proyectos **lineales**: hasta **dos audiencias**.
+- En seguimiento: antes de decidir, **visita con entes de control**.
+- No se decide ni se debate en la audiencia; se admiten intervenciones **anónimas**, artísticas y en video.
+
+## 8. Ruta de la participación de la ANLA
+| Etapa | Mecanismos |
+|---|---|
+| Antes de evaluar | Participación en los estudios ambientales; consulta previa (la dirige la Dirección de la Autoridad Nacional de Consulta Previa, del Ministerio del Interior) |
+| Evaluación | Participación en la visita técnica |
+| Seguimiento | Participación en la visita; espacio de diálogo territorial |
+| Transversales | Audiencia pública, tercero interviniente, control social y monitoreo participativo comunitario |
+
+- **Tercero interviniente:** sin demostrar interés; se resuelve hasta antes de decidir los recursos; puede aportar pruebas y recurrir.
+- **Control social:** Leyes 850 de 2003 y 1757 de 2015; no exige constituir veeduría.
+
+## 9. Escazú en cinco datos
+1. Se adoptó en **Escazú (Costa Rica) en marzo de 2018**; en Colombia lo aprobó la **Ley 2273 de 2022** y la Corte lo avaló en **agosto de 2024**.
+2. Tiene **cuatro pilares**: acceso a la información, participación, acceso a la justicia y **personas defensoras** (es el primer tratado con normas sobre ellas).
+3. Información: sin expresar motivos; respuesta en máximo **30 días hábiles**, prorrogables **10**; la negativa, por escrito y con el derecho a impugnar. Si la ley colombiana es más favorable (10 o 15 días), **manda la ley colombiana**.
+4. Participación **temprana**, con plazos razonables e información clara; la decisión final se informa con sus motivos y con cómo se valoraron las observaciones.
+5. Principios: no regresión y progresividad, pro persona, precaución, prevención, máxima publicidad, igualdad y no discriminación.
+
+> Curiosidad: la ANLA llama hoy **Gestores Territoriales Ambientales** a los antiguos Inspectores Ambientales Regionales; ellos conducen el espacio de diálogo territorial.
+'''})
