@@ -37,7 +37,7 @@ MQ('X09e08', 'Durante una calamidad pública por avenidas torrenciales en Útica
   [('la licitación pública ordinaria es obligatoria aun en calamidad, porque la ley no prevé ningún régimen especial de contratación', 'La ley prevé un régimen especial para estos contratos.'),
    ('la alcaldía puede contratar sin ningún requisito ni control, porque la calamidad suspende todas las normas de contratación pública', 'Hay régimen especial, pero con requisitos y control fiscal.'),
    ('la contratación debe hacerla la CAR en nombre del municipio, porque la entidad territorial pierde su capacidad de contratar', 'El municipio conserva su capacidad; la ley fija el régimen aplicable.')],
-  'Ley 1523 de 2012, art. 66', lib='L1523', d=4, b=5, f='quepasa',
+  'Ley 1523 de 2012, art. 66', lib='L1523', d=3, b=5, f='quepasa',
   r='Contratos de la emergencia declarada: normas de particulares + control fiscal de urgencia manifiesta.', opec=BOTH),
 
 MQ('X09e09', 'Una constructora está levantando un túnel vial en el occidente de Cundinamarca, una obra civil mayor con voladuras y depósitos de material. En una visita de la CAR, el ingeniero residente dice que la empresa no tiene análisis de riesgo ni plan de contingencia propios, porque «eso lo hace la alcaldía en su plan municipal» y la obra está incluida allí.',
@@ -91,7 +91,7 @@ MQ('X09e14', 'Una avenida torrencial afectó a dos municipios de Cundinamarca el
   [('la declaratoria puede hacerse en cualquier tiempo mientras persistan los daños, de modo que el 20 de julio todavía es posible', 'La ley fija un plazo de dos meses.'),
    ('la declaratoria debía hacerse en el primer mes, como dice el asesor, porque ese es el plazo legal para cualquier declaratoria', 'El plazo legal es de dos meses, no de uno.'),
    ('la declaratoria puede hacerse hasta seis meses después, porque es el mismo plazo que la ley fija para la calamidad pública', 'Los seis meses son el plazo máximo de duración de la calamidad, no de la declaratoria.')],
-  'Ley 1523 de 2012, art. 56, par.', lib='L1523', d=4, b=5, f='calculo',
+  'Ley 1523 de 2012, art. 56, par.', lib='L1523', d=3, b=5, f='calculo',
   r='Desastre: se declara hasta 2 meses después de los hechos.', opec=BOTH),
 ]
 

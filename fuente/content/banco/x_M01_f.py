@@ -64,7 +64,7 @@ MQ('X01e12', 'Por un ajuste de jurisdicciones, dos municipios que estaban en la 
   [('el proyecto debe entregarse el mismo día del cambio, porque desde ese momento la CAR pierde toda competencia en esos municipios', 'La ley da un plazo para terminar los proyectos en ejecución.'),
    ('el proyecto debe terminarse en los cuatro años previstos, sin ningún límite, porque los proyectos siguen su propio cronograma', 'La ley fija un plazo máximo de tres años.'),
    ('el proyecto debe liquidarse y los recursos devolverse al Ministerio, porque ninguna corporación puede continuarlo', 'La ley permite a la CAR terminarlo dentro del plazo.')],
-  'Ley 99 de 1993, art. 31, par. 6', lib='L99', d=4, b=5, f='quepasa',
+  'Ley 99 de 1993, art. 31, par. 6', lib='L99', d=3, b=5, f='quepasa',
   r='Pierde municipios: termina sus proyectos en hasta tres años.', opec=BOTH),
 
 MQ('X01e13', 'En la revisión de un POT, un municipio de la Sabana propone permitir cultivos intensivos y parcelaciones en una zona que los estudios de la CAR identifican como de recarga del acuífero que abastece a tres acueductos veredales. El secretario de planeación sostiene que la norma ambiental «no dice nada especial» sobre esas zonas y que se trata de un suelo como cualquier otro.',

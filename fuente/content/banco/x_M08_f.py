@@ -46,7 +46,7 @@ MQ('X08e05', 'Un consorcio formado por dos empresas, con participación del 70 %
   [('aplicar la reincidencia a todo el consorcio por igual, porque el consorcio responde como un solo infractor sin distinguir integrantes', 'La ley ordena individualizar según la participación.'),
    ('descartar la reincidencia, porque el consorcio es un sujeto distinto de las empresas y nunca ha sido sancionado como tal', 'La ley extiende la reincidencia a los consorcios.'),
    ('aplicar la reincidencia solo si las dos empresas tienen antecedentes, porque la ley exige que todos los integrantes sean reincidentes', 'La ley no exige que todos los integrantes tengan antecedentes.')],
-  'Ley 1333 de 2009, art. 7, par. 2', lib='L1333', d=4, b=5, f='contrastado',
+  'Ley 1333 de 2009, art. 7, par. 2', lib='L1333', d=3, b=5, f='contrastado',
   r='Consorcio: reincidencia individualizada según la participación.', opec=BOTH),
 
 MQ('X08e06', 'La CAR investiga un derrame de combustible desde el tanque de una estación de servicio de Villeta. La Fiscalía certifica que un grupo armado perforó el tanque con explosivos la noche anterior al derrame, y el dueño aporta la denuncia penal y el informe de la Policía. El técnico de la Corporación pregunta si eso tiene algún efecto en el sancionatorio.',
@@ -73,7 +73,7 @@ MQ('X08e08', 'Una empresa de lácteos de Ubaté investigada por la CAR entró en
   [('la liquidación obliga a cesar el procedimiento de inmediato, porque la persona jurídica ya no puede ser sancionada', 'La cesación procede con la liquidación definitiva; antes, la ley impone deberes y responsabilidad solidaria.'),
    ('la CAR debe presentarse como acreedora en la liquidación y aceptar lo que se le asigne, porque no hay otra forma de cobrar', 'La ley prevé además la responsabilidad solidaria por no informar ni garantizar.'),
    ('la omisión no tiene efecto, porque la empresa no tenía obligación de informar a la autoridad ambiental sobre su liquidación', 'La ley sí impone el deber de informar de inmediato.')],
-  'Ley 1333 de 2009, art. 9A', lib='L1333', d=4, b=5, f='quien',
+  'Ley 1333 de 2009, art. 9A', lib='L1333', d=3, b=5, f='quien',
   r='Liquidación: informar y garantizar; si no, responsabilidad solidaria.', opec=BOTH),
 
 MQ('X08e09', 'Al revisar el archivo de la Dirección de Control Ambiental, una profesional encuentra 37 procedimientos sancionatorios iniciados hace más de 15 años que están próximos a cumplir 20. El jefe propone seguir tramitándolos en el orden de llegada, «como todos los demás», porque no hay personal adicional.',
@@ -100,7 +100,7 @@ MQ('X08e11', 'La profesional que proyecta la decisión final de un sancionatorio
   [('reemplazar la multa por una amonestación escrita, porque la ley vigente ya no permite imponer multas como sanción principal', 'La multa sigue siendo una sanción.'),
    ('dejar la multa sola sin ajuste, porque la ley permite imponer cualquier sanción de manera aislada según el criterio de la autoridad', 'La ley exige acompañarla o justificar técnicamente.'),
    ('subir la multa al máximo legal, porque cuando la multa va sola debe imponerse siempre en su cuantía más alta', 'La ley no ordena eso; exige otra sanción o justificación técnica.')],
-  'Ley 1333 de 2009, art. 40, par. 3', lib='L1333', d=4, b=5, f='quepasa',
+  'Ley 1333 de 2009, art. 40, par. 3', lib='L1333', d=3, b=5, f='quepasa',
   r='Multa: acompañada de otra sanción, o sola con justificación técnica.', opec=BOTH),
 
 MQ('X08e12', 'La CAR sancionó con demolición a un particular que construyó una cabaña en la ronda de una quebrada de Guatavita. La resolución está en firme y fijó un plazo, pero el sancionado no demolió. El director regional pregunta si la Corporación debe esperar indefinidamente o qué puede hacer, y quién paga.',

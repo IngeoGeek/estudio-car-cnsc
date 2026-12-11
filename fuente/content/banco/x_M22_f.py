@@ -46,7 +46,7 @@ MQ('X22e09', 'Un juez falló a favor de un usuario de Silvania y ordenó a la CA
   [('debe esperar a que la CAR expida el acto, porque el juez no puede reemplazar a la autoridad en ningún caso', 'La ley le permite disponer que el derecho se ejerza sin más requisitos.'),
    ('debe declarar la nulidad de la omisión y enviar el expediente al Consejo de Estado para que resuelva la concesión', 'La ley no prevé ese trámite; el juez de tutela conserva competencia.'),
    ('debe archivar el expediente, porque su competencia termina cuando profiere el fallo y lo notifica a las partes', 'El juez conserva la competencia hasta que se restablezca el derecho.')],
-  'Decreto 2591 de 1991, arts. 23 y 27', lib='D2591', d=4, b=5, f='quepasa',
+  'Decreto 2591 de 1991, arts. 23 y 27', lib='D2591', d=3, b=5, f='quepasa',
   r='No expide el acto en 48 horas: el juez puede disponer que el derecho se ejerza sin más requisitos.', opec=BOTH),
 
 MQ('X22e10', 'Un ciudadano presentó tutela contra una resolución de la CAR que le suspendió el servicio de recolección de residuos de su predio rural, ejecutada por el operador contratado. Durante el trámite, antes del fallo, la CAR revocó la resolución y el servicio se restableció. El juez debe decidir, y el ciudadano pide que se condene en costas a la entidad.',
@@ -55,7 +55,7 @@ MQ('X22e10', 'Un ciudadano presentó tutela contra una resolución de la CAR que
   [('la tutela debe negarse por completo, porque al revocarse la resolución ya no existe ninguna vulneración que el juez deba proteger', 'La ley la declara fundada para indemnización y costas.'),
    ('la tutela debe concederse con orden de abstención, porque la revocación no impide que el juez dé las órdenes de un fallo normal', 'Revocada la actuación, la ley limita los efectos a indemnización y costas.'),
    ('la tutela debe rechazarse por temeridad, porque el ciudadano no esperó a que la CAR revocara su propia resolución', 'No hay temeridad; la temeridad es presentar la misma tutela ante varios jueces.')],
-  'Decreto 2591 de 1991, art. 26', lib='D2591', d=4, b=5, f='contrastado',
+  'Decreto 2591 de 1991, art. 26', lib='D2591', d=3, b=5, f='contrastado',
   r='Se revoca lo impugnado durante el trámite: fundada solo para indemnización y costas.', opec=BOTH),
 
 MQ('X22e11', 'Un abogado presentó la misma tutela, por los mismos hechos y derechos, contra una sanción de la CAR, ante un juez de Bogotá, otro de Zipaquirá y otro de Facatativá, el mismo día y sin explicar por qué. La oficina jurídica de la CAR lo detecta al recibir las tres notificaciones y pregunta qué consecuencias prevé la ley.',
@@ -73,7 +73,7 @@ MQ('X22e12', 'La CAR impugnó un fallo de tutela de primera instancia dentro del
   [('el juez tenía diez días hábiles para remitir el expediente, y el superior tiene tres meses para fallar la impugnación', 'Los plazos legales son de 2 y 20 días.'),
    ('la ley no fija plazos para la segunda instancia, porque la impugnación se tramita como cualquier recurso ordinario', 'La ley fija plazos perentorios también en segunda instancia.'),
    ('el juez debía remitir el expediente en dos días, y el superior tiene diez días para fallar, igual que en primera instancia', 'El superior tiene 20 días, no 10.')],
-  'Decreto 2591 de 1991, art. 32', lib='D2591', d=4, b=5, f='contrastado',
+  'Decreto 2591 de 1991, art. 32', lib='D2591', d=3, b=5, f='contrastado',
   r='Impugnación: remisión en 2 días; fallo del superior en 20 días.', opec=BOTH),
 ]
 

@@ -19,7 +19,7 @@ MQ('X19e22', 'Un usuario presentó, dentro del término, un recurso de reposici�
   [('el recurso debe rechazarse, porque el recurrente debe cumplir todos los requisitos del artículo 77 o el recurso se tiene por no presentado', 'Solo los numerales 1, 2 y 4 son causal de rechazo.'),
    ('el recurso debe rechazarse, porque sin pruebas la autoridad no tiene cómo revisar la decisión y debe confirmarla de plano', 'La falta de pruebas no es causal de rechazo; la autoridad decide con lo que tiene.'),
    ('el recurso debe inadmitirse y darle al usuario un mes para aportar las pruebas, como ocurre con una petición incompleta', 'Esa regla es de las peticiones; aquí no hay causal de rechazo.')],
-  'Ley 1437 de 2011, arts. 77 y 78', lib='L1437', d=4, b=5, f='contrastado',
+  'Ley 1437 de 2011, arts. 77 y 78', lib='L1437', d=3, b=5, f='contrastado',
   r='Rechazo del recurso: sin plazo, sin sustentación o sin nombre y dirección. Sin pruebas, no.', opec=BOTH),
 
 MQ('X19e23', 'Un usuario apeló una multa por renuencia. Durante el período probatorio del recurso, llega a un acuerdo con la CAR para entregar la información pendiente y presenta un escrito en el que desiste del recurso. La profesional que lleva el trámite duda si puede aceptar el desistimiento porque el recurso ya está en pruebas.',
@@ -37,7 +37,7 @@ MQ('X19e24', 'Un particular afirma que una ley especial prevé silencio positivo
   [('pedir a la CAR un certificado de silencio positivo, porque sin ese certificado la decisión favorable no produce ningún efecto', 'La ley prevé la protocolización, no un certificado de la entidad.'),
    ('presentar una acción de tutela, porque el silencio positivo solo puede declararlo un juez de la República en un fallo', 'El silencio positivo se invoca por protocolización, sin juez.'),
    ('esperar tres meses más, porque el silencio positivo solo opera cuando también ha pasado el término del silencio negativo', 'El silencio positivo opera con el plazo que fije la ley especial.')],
-  'Ley 1437 de 2011, arts. 84 y 85', lib='L1437', d=4, b=5, f='quepasa',
+  'Ley 1437 de 2011, arts. 84 y 85', lib='L1437', d=3, b=5, f='quepasa',
   r='Silencio positivo: se protocoliza la radicación con declaración jurada; la escritura vale como decisión.', opec=BOTH),
 
 MQ('X19e25', 'Una ley especial da a la CAR cuatro meses para resolver cierto tipo de solicitud. Un usuario presentó la suya el 1 de febrero y, el 15 de junio, aún no tiene respuesta. Quiere demandar el acto presunto y pregunta desde cuándo puede entender negada su solicitud, porque cree que bastaban tres meses.',
@@ -46,7 +46,7 @@ MQ('X19e25', 'Una ley especial da a la CAR cuatro meses para resolver cierto tip
   [('el silencio negativo opera siempre a los tres meses de presentada la petición, aunque la ley especial fije un plazo mayor', 'Si la ley fija un plazo mayor, se cuenta un mes desde su vencimiento.'),
    ('el silencio negativo opera el mismo día en que vence el plazo especial de cuatro meses, es decir, desde el 1 de junio', 'La ley añade un mes después del vencimiento del plazo especial.'),
    ('no hay silencio negativo cuando una ley especial fija el plazo, y el usuario debe esperar a que la CAR decida de fondo', 'El artículo 83 regula expresamente ese caso.')],
-  'Ley 1437 de 2011, art. 83', lib='L1437', d=4, b=5, f='calculo',
+  'Ley 1437 de 2011, art. 83', lib='L1437', d=3, b=5, f='calculo',
   r='Plazo legal mayor de 3 meses: silencio negativo un mes después de vencido.', opec=BOTH),
 
 MQ('X19e26', 'Un usuario interpuso apelación contra una decisión de la CAR el 3 de marzo. El 20 de marzo la CAR decretó pruebas, que se practicaron durante 25 días. El 10 de mayo el usuario pregunta si ya puede entender negado su recurso por silencio, porque según él ya pasaron los dos meses desde que apeló.',
@@ -55,7 +55,7 @@ MQ('X19e26', 'Un usuario interpuso apelación contra una decisión de la CAR el 
   [('el silencio negativo en los recursos opera a los tres meses, igual que en las peticiones, y todavía no han pasado', 'En los recursos el plazo es de dos meses, no de tres.'),
    ('el plazo de dos meses corre sin interrupción, de modo que desde el 4 de mayo el recurso se entiende negado', 'La ley suspende el plazo durante la práctica de pruebas.'),
    ('el silencio en los recursos es positivo, de modo que desde el 4 de mayo el recurso se entiende resuelto a su favor', 'El silencio en los recursos es negativo.')],
-  'Ley 1437 de 2011, art. 86', lib='L1437', d=4, b=5, f='calculo',
+  'Ley 1437 de 2011, art. 86', lib='L1437', d=3, b=5, f='calculo',
   r='Silencio en recursos: 2 meses, suspendidos durante las pruebas.', opec=BOTH),
 
 MQ('X19e27', 'Un juez administrativo decretó la suspensión provisional de una resolución de la CAR que ordenaba a una curtiembre trasladar su vertimiento. Al día siguiente, el inspector de la CAR quiere hacer una visita para exigir el traslado, porque la resolución no ha sido anulada y, según él, sigue siendo legal.',

@@ -74,7 +74,7 @@ MQ('X17e16', 'En el comité de planeación de la CAR se discute un proyecto de r
   [('eficiencia, porque el proyecto debe tener una relación beneficio-costo positiva para que la entidad pueda ejecutarlo', 'La relación beneficio-costo ya es positiva; el problema es la capacidad.'),
    ('coherencia, porque el proyecto debe guardar una relación efectiva con las estrategias y los objetivos del plan de acción', 'El caso dice que sí responde a un objetivo del plan.'),
    ('continuidad, porque los proyectos del plan deben culminarse, y este no podría terminarse en el periodo del director', 'La continuidad se refiere a culminar lo iniciado, no a la capacidad para empezar.')],
-  'Ley 152 de 1994, art. 3, lits. f, k, l y m', lib='L152', d=4, b=5, f='contrastado',
+  'Ley 152 de 1994, art. 3, lits. f, k, l y m', lib='L152', d=3, b=5, f='contrastado',
   r='Viabilidad = factible con el tiempo, la capacidad y los recursos. Eficiencia = beneficio-costo. Coherencia = relación con los objetivos.', opec=BOTH),
 
 MQ('X17e17', 'El secretario de ambiente de un municipio elaboró su plan de acción anual con la coordinación de la oficina de planeación. Para agilizar, quiere enviarlo directamente al concejo para que lo apruebe por acuerdo. El profesional de la CAR, que lo asesora en las metas ambientales, revisa quién debe aprobarlo.',

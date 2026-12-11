@@ -55,7 +55,7 @@ MQ('X19e16', 'En una actuación sancionatoria que, por no tener procedimiento es
   [('el recurso de reposición procede contra el acto de cargos, y los descargos se presentan cuando ese recurso se decida', 'Contra el acto de cargos no procede recurso.'),
    ('contra el acto de cargos no procede recurso, y tiene diez días hábiles para presentar sus descargos, como en lo ambiental', 'El CPACA da 15 días; los 10 días son de la Ley 1333.'),
    ('el recurso procede solo si el acto de cargos no señala las posibles sanciones, y los descargos se presentan en cinco días', 'La ley no prevé recurso, y los 5 días son para el procedimiento fiscal.')],
-  'Ley 1437 de 2011, art. 47', lib='L1437', d=4, b=5, f='contrastado',
+  'Ley 1437 de 2011, art. 47', lib='L1437', d=3, b=5, f='contrastado',
   r='CPACA: contra los cargos no hay recurso; descargos en 15 días.', opec=BOTH),
 
 MQ('X19e17', 'En una actuación sancionatoria regida por el CPACA, con un solo investigado, el período probatorio terminó el 2 de octubre. El investigado no ha recibido traslado para alegar y la CAR está proyectando ya la decisión de fondo. El abogado del investigado pide a la CAR que le diga qué etapas siguen y en qué plazos.',
@@ -64,7 +64,7 @@ MQ('X19e17', 'En una actuación sancionatoria regida por el CPACA, con un solo i
   [('no hay etapa de alegatos en el procedimiento sancionatorio, y la decisión debe expedirse en los 30 días siguientes a las pruebas', 'La ley ordena el traslado de 10 días para alegatos.'),
    ('debe darle traslado por 5 días para alegatos, y luego decidir dentro de los 15 días siguientes, como en el procedimiento general', 'Esos plazos son del procedimiento fiscal; el general es 10 y 30.'),
    ('debe darle traslado por 10 días para alegatos, y luego tiene tres años para decidir, porque ese es el término de caducidad', 'El acto definitivo se expide en 30 días; la caducidad es otro límite.')],
-  'Ley 1437 de 2011, arts. 48 y 49', lib='L1437', d=4, b=5, f='contrastado',
+  'Ley 1437 de 2011, arts. 48 y 49', lib='L1437', d=3, b=5, f='contrastado',
   r='CPACA sancionatorio: alegatos 10 días; decisión en 30 días tras los alegatos.', opec=BOTH),
 
 MQ('X19e18', 'La CAR requirió a una empresa la información de sus consumos de agua de los últimos tres años, necesaria para una actuación administrativa. La empresa respondió con datos incompletos y con errores evidentes. El jefe jurídico quiere imponer de inmediato una multa por renuencia y pregunta qué debe hacerse antes.',
@@ -73,7 +73,7 @@ MQ('X19e18', 'La CAR requirió a una empresa la información de sus consumos de 
   [('imponer de inmediato la multa de hasta 100 SMMLV, porque la renuencia se demuestra con la sola respuesta incompleta', 'La ley exige traslado previo para dar explicaciones.'),
    ('abstenerse de multar, porque la ley solo sanciona a quien se niega a entregar la información, no a quien la entrega incompleta', 'La ley también sanciona la información incompleta o con errores significativos.'),
    ('suspender la actuación principal hasta que se resuelva la renuencia, porque ambas no pueden tramitarse al mismo tiempo', 'La actuación por renuencia no suspende el procedimiento principal.')],
-  'Ley 1437 de 2011, art. 51', lib='L1437', d=4, b=5, f='quepasa',
+  'Ley 1437 de 2011, art. 51', lib='L1437', d=3, b=5, f='quepasa',
   r='Renuencia: traslado de 10 días para explicaciones; multa hasta 100 SMMLV.', opec=BOTH),
 
 MQ('X19e19', 'Un profesional de la CAR recibe una denuncia por teléfono sobre una tala, y quiere abrir de oficio una actuación administrativa. Para agilizar, propone iniciarla con una llamada al presunto responsable y dejar la constancia solo si el caso avanza. También propone hacer una reunión con los vecinos sin levantar acta.',
