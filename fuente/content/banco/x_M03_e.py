@@ -27,7 +27,7 @@ MQ('X03e03', 'En un recorrido por el río Bogotá en Villapinzón, el equipo de 
   [('dar un plazo para que tramite el permiso y archivar la visita, porque la intención de legalizarse demuestra que no hay una infracción ambiental', 'La intención de legalizarse no borra el vertimiento sin permiso.'),
    ('iniciar el trámite del permiso de oficio, porque si la autoridad lo otorga de inmediato el vertimiento queda legalizado y no hace falta sancionar', 'El permiso no se otorga de oficio ni sanea hechos pasados.'),
    ('limitarse a cobrar la tasa retributiva por la carga vertida, porque el cobro es la herramienta prevista para los vertimientos que carecen de permiso', 'La tasa no reemplaza el permiso ni las medidas preventivas.')],
-  'Ley 1333 de 2009, arts. 12, 13, 36 y 39; Decreto 1076 de 2015, art. 2.2.3.3.5.1', lib='L1333', d=1, b=3, f='mejor',
+  'Ley 1333 de 2009, arts. 12, 13, 35, 36 (mod. Ley 2387 de 2024, art. 19) y 39; Decreto 1076 de 2015, art. 2.2.3.3.5.1', lib='L1333', d=1, b=3, f='mejor',
   r='Vertimiento sin permiso y sin tratamiento: medida preventiva y sancionatorio.', opec=BOTH),
 
 MQ('X03e04', 'Una empresa de lácteos de Ubaté tiene permiso de vertimientos para un caudal de 2 L/s. Va a duplicar su producción e instalará una nueva línea de yogur, con lo que el caudal y la carga orgánica del vertimiento aumentarán. El gerente pregunta si basta con informar el cambio en el próximo reporte de caracterización.',

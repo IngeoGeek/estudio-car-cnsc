@@ -9,7 +9,7 @@ MQ('X02e01', 'En una visita de seguimiento a una empresa de lácteos de Ubaté, 
   [('aceptar el pago de la tasa sobre el volumen captado, porque al cobrar el uso real la empresa queda autorizada para seguir captando 5 L/s', 'La tasa es un cobro económico; no otorga ni amplía una concesión.'),
    ('ajustar de oficio la resolución de la concesión a 5 L/s, porque el caudal efectivamente usado demuestra que la empresa necesita esa cantidad', 'Una ampliación exige solicitud, evaluación de disponibilidad y nuevo acto.'),
    ('limitarse a dejar constancia en el acta y esperar la renovación de la concesión, porque solo en ese momento puede revisarse el caudal usado', 'El seguimiento permite actuar de inmediato frente a la infracción.')],
-  'Decreto 1076 de 2015, Libro 2, Parte 2, Título 3, Cap. 2 (concesiones); Ley 1333 de 2009, arts. 5, 12 y 18', lib='D1076C', d=2, b=3, f='mejor',
+  'Decreto 1076 de 2015, Libro 2, Parte 2, Título 3, Cap. 2 (concesiones); Ley 1333 de 2009, arts. 5 (mod. Ley 2387 de 2024, art. 6), 12, 18 y 36', lib='D1076C', d=2, b=3, f='mejor',
   r='Captar más de lo otorgado es una infracción; pagar la tasa no lo legaliza.', opec=BOTH),
 
 MQ('X02e02', 'La CAR otorgó a un productor de Cogua una concesión para riego que se capta en una quebrada ubicada en el predio vecino. El vecino impide el paso de la tubería por su finca. El concesionario radica un oficio en el que pide a la CAR que ordene al vecino permitir la obra, porque la concesión ya fue otorgada.',
