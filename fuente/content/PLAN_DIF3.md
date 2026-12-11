@@ -1,0 +1,15 @@
+# Plan: casos de dificultad 3 (pedido del 11 dic. 2026)
+
+Meta del aspirante: PGN al menos 300 casos de dificultad 3; CAR al menos 500.
+
+Qué es dificultad 3 en este banco (criterio para casos nuevos y para subir casos viejos):
+- exige al menos dos de: combinar dos reglas o una regla con su excepción; contar un término o hacer un cálculo de varios pasos; separar el hecho decisivo de datos de relleno o de un caso vecino; distractores de «misma conclusión, razón equivocada» o de regla general aplicada donde rige la excepción; elegir entre actuaciones válidas la más ajustada.
+- caso de 300 a 600 caracteres, enunciado con el marco normativo, cuatro opciones «x, porque…» de longitud pareja, la correcta casi nunca la más larga.
+- explicación de cuatro partes (más «Paso a paso» si hay cálculo); fechas calculadas con el calendario de festivos; norma verificada en fuente oficial o marcada v=False.
+
+Casos viejos subidos a 3: content/dif3.py (24 en cada app; el id no cambia).
+Casos nuevos: archivos content/banco/x_Mnn_h.py.
+
+CAR: 173 de dificultad 3 + 24 subidos = 197; faltan 303 nuevos.
+Reparto: M01 9 · M02 26 · M03 25 · M04 12 · M05 18 · M06 22 · M07 17 · M08 22 · M09 15 · M10 11 · M11 9 · M12 20 · M13 9 · M16 22 · M17 9 · M18 9 · M20 12 · M21 16 · M22 12 · M23 8.
+Estado:
