@@ -13,6 +13,7 @@ Casos nuevos: archivos content/banco/x_Mnn_h.py.
 CAR: 173 de dificultad 3 + 24 subidos = 197; faltan 303 nuevos.
 Reparto: M01 9 · M02 26 · M03 25 · M04 12 · M05 18 · M06 22 · M07 17 · M08 22 · M09 15 · M10 11 · M11 9 · M12 20 · M13 9 · M16 22 · M17 9 · M18 9 · M20 12 · M21 16 · M22 12 · M23 8.
 Estado:
+- M20: 12 casos d3 nuevos (X20e01-X20e12) de inversión forzosa del 1 %; CAR d3 = 455.
 - x_M18_h.py: 9 casos d3 (tasa retributiva, tasa por uso, transferencias, art. 111, pago por servicios ambientales). CAR d3 = 443.
 - x_M17_h.py: 9 casos d3 (Plan de Acción Cuatrienal, Ley 1474 art. 74, Decreto 612). CAR d3 = 434.
 - x_M16_h.py: 22 casos d3 (servicio al ciudadano, Ley 1755, Ley 1712, CPACA). CAR d3 = 425.
