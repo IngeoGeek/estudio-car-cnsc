@@ -405,6 +405,48 @@ VIEWS.mapa = id => {
   <button class="btn full" data-go="mod-${id}">Volver al módulo</button>`;
 };
 
+/* ---------- mezcla de dificultades del simulacro ---------- */
+const MIXP = [['libre','Como venga del banco (sin elegir)',null],['d3','Solo dificultad 3',[0,0,100]],['d23','Dificultad 2 y 3, mitad y mitad',[0,50,50]],['p3','Predomina la 3 (10 % · 30 % · 60 %)',[10,30,60]],['p2','Predomina la 2 (20 % · 60 % · 20 %)',[20,60,20]],['eq','Un tercio de cada nivel',[34,33,33]],['d2','Solo dificultad 2',[0,100,0]],['d1','Solo dificultad 1',[100,0,0]],['custom','Personalizada (escriba los porcentajes)',null]];
+const dlev = q => Math.min(3, Math.max(1, q.d||2));
+function mixSel(){ const m = S.settings.simMix; return m && m.p && Array.isArray(m.w) ? m : { p:'libre', w:[20,50,30] }; }
+function mixCounts(n, w){ const t = w[0]+w[1]+w[2]; if(!t) return null; const raw = w.map(x => n*x/t), c = raw.map(Math.floor); let r = n - c[0]-c[1]-c[2];
+  raw.map((x,i) => [x-c[i], i]).sort((a,b) => b[0]-a[0]).forEach(([,i]) => { if(r > 0 && w[i] > 0){ c[i]++; r--; } }); return c; }
+function simForm(){ return { n: +$('#simN').value, min: +$('#simMin').value, fmt: $('#simFmt').value, mods: [...document.querySelectorAll('#simMods input:checked')].map(i => i.value), p: $('#simMix').value, w: [1,2,3].map(d => Math.max(0, Math.min(100, Math.round(+$('#simW'+d).value || 0)))) }; }
+function simPool(n, fmt, mods, quiet){ let pool = QS.filter(q => mods.includes(q.m) && inFocus(q));
+  if(fmt === 'mm'){ const mm = pool.filter(q => q.est === 'mm'); if(mm.length >= Math.min(n, 20)) pool = mm; else if(!quiet) toast('Hay pocas preguntas estilo examen en esos ejes: se completan con las demás.'); }
+  return pool; }
+// muestreo estratificado por módulo, ponderado por peso
+function stratPick(pool, k, mods){ if(k <= 0) return []; const W = mods.reduce((a,m) => a+((MMAP[m]||{}).peso||1), 0); let ids = [];
+  mods.forEach(m => { const kk = Math.max(1, Math.round(k*((MMAP[m]||{}).peso||1)/W)); ids = ids.concat(shuffle(pool.filter(q => q.m === m).map(q => q.id)).slice(0, kk)); });
+  ids = shuffle(ids).slice(0, k); if(ids.length < k){ const rest = shuffle(pool.map(q => q.id).filter(x => !ids.includes(x))); ids = ids.concat(rest.slice(0, k-ids.length)); } return ids; }
+function runMixSim(f, c, fill){
+  const pool = simPool(f.n, f.fmt, f.mods, true), by = [1,2,3].map(d => pool.filter(q => dlev(q) === d));
+  let ids = []; const short = [0,0,0];
+  [0,1,2].forEach(i => { const got = stratPick(by[i], Math.min(c[i], by[i].length), f.mods); ids = ids.concat(got); short[i] = c[i] - got.length; });
+  if(fill){ const near = [[1,2],[2,0],[1,0]];
+    [0,1,2].forEach(i => { let need = short[i]; near[i].forEach(j => { if(need <= 0) return; const extra = shuffle(by[j].map(q => q.id).filter(x => !ids.includes(x))).slice(0, need); ids = ids.concat(extra); need -= extra.length; }); }); }
+  if(!ids.length) return toast('No hay preguntas para esa selección.');
+  if(ids.length < f.n) toast(`El simulacro quedó de ${ids.length} preguntas: no hay más en esos ejes.`);
+  startSession(shuffle(ids), 'sim', { limit: f.min*60, mix: f.w.slice() });
+}
+function updMix(){
+  const el = $('#simMixInfo'); if(!el) return; const f = simForm(), P = MIXP.find(x => x[0] === f.p);
+  if(P && P[2]){ [1,2,3].forEach((d,i) => { $('#simW'+d).value = P[2][i]; }); f.w = P[2].slice(); }
+  $('#simMixW').style.display = f.p === 'libre' ? 'none' : 'grid';
+  const pool = simPool(f.n, f.fmt, f.mods, true), disp = [1,2,3].map(d => pool.filter(q => dlev(q) === d).length);
+  el.style.color = '';
+  if(f.p === 'libre'){ el.innerHTML = `Disponibles en los ejes elegidos: ${disp[0]} de dif. 1 · ${disp[1]} de dif. 2 · ${disp[2]} de dif. 3. Salen en la proporción del banco.`; return; }
+  const c = mixCounts(f.n, f.w); if(!c){ el.textContent = 'Escriba al menos un porcentaje mayor que cero.'; el.style.color = 'var(--bad)'; return; }
+  const sum = f.w[0]+f.w[1]+f.w[2], falta = [0,1,2].filter(i => c[i] > disp[i]);
+  el.innerHTML = `De ${f.n} preguntas saldrán <b>${c[0]}</b> de dif. 1, <b>${c[1]}</b> de dif. 2 y <b>${c[2]}</b> de dif. 3.` + (sum !== 100 ? ` Los porcentajes suman ${sum} %: se reparten en esa proporción.` : '') + `<br>Disponibles en los ejes elegidos: ${disp[0]} · ${disp[1]} · ${disp[2]}.` + (falta.length ? ` <b>No alcanzan las de dificultad ${falta.map(i => i+1).join(' y ')}</b>: al empezar podrá completar con el nivel más cercano.` : '');
+  if(falta.length) el.style.color = 'var(--warn)';
+}
+AFTER.practica = () => {
+  ['simN','simFmt','simMix'].forEach(id => { const e = $('#'+id); if(e) e.addEventListener('change', updMix); });
+  [1,2,3].forEach(d => { const e = $('#simW'+d); if(e) e.addEventListener('input', () => { $('#simMix').value = 'custom'; updMix(); }); });
+  document.querySelectorAll('#simMods input').forEach(e => e.addEventListener('change', updMix));
+  updMix();
+};
 VIEWS.practica = () => {
   const sims = S.sims.slice(-5).reverse();
   return `<div class="card sky"><h2>Simulacro cronometrado</h2>
@@ -413,6 +455,9 @@ VIEWS.practica = () => {
     <div><label class="f">Minutos</label><select id="simMin">${[20,30,45,60,90,120,180].map(n=>`<option ${n==S.settings.simMin?'selected':''}>${n}</option>`).join('')}</select></div></div>
     <label class="f">Formato de preguntas</label><select id="simFmt"><option value="mm" ${S.settings.simFmt!=='all'?'selected':''}>Estilo examen (caso + 4 opciones que completan el enunciado)</option><option value="all" ${S.settings.simFmt==='all'?'selected':''}>Todas las preguntas</option></select>
     <label class="f">Ejes</label><div class="row small" id="simMods">${MODS.filter(modInFocus).map(m => `<label class="chip"><input type="checkbox" value="${m.id}" checked style="width:auto"> ${esc(m.n)}</label>`).join('')}</div>
+    <label class="f">Dificultad de las preguntas</label><select id="simMix">${MIXP.map(([k,t]) => `<option value="${k}" ${mixSel().p===k?'selected':''}>${t}</option>`).join('')}</select>
+    <div id="simMixW" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px">${[1,2,3].map((d,i) => `<div><label class="tiny" for="simW${d}"><span class="diff">${'●'.repeat(d)}${'○'.repeat(3-d)}</span> dif. ${d} (%)</label><input type="number" min="0" max="100" step="5" inputmode="numeric" id="simW${d}" value="${mixSel().w[i]}"></div>`).join('')}</div>
+    <p class="tiny muted" id="simMixInfo" style="margin:6px 0 0"></p>
     <button class="btn pri full" style="margin-top:12px" data-act="startSim">Empezar simulacro</button></div>
   <div class="grid2">
     <button class="btn yel" data-act="startMM">Ronda estilo examen (20)</button>
@@ -422,7 +467,7 @@ VIEWS.practica = () => {
     <button class="btn" data-act="startDue">Lo que toca hoy</button>
     <button class="btn" data-go="banco">Ver banco completo <span class="chip">${QS.length}</span></button>
     <button class="btn ok" data-go="pyr">Preguntas y respuestas del sector ambiente <span class="chip">${PYR.length}</span></button></div>
-  <div class="card"><h3>Últimos simulacros</h3>${sims.length ? sims.map(s => `<div class="between small" style="padding:6px 0"><span>${esc(s.date)} · ${s.n} preguntas · ${fmtMin(s.sec)}</span><b style="color:${s.ok/s.n>=.8?'var(--ok)':s.ok/s.n>=.65?'var(--warn)':'var(--bad)'}">${pct(s.ok,s.n)}%</b></div>`).join('') : '<p class="muted small">Aún no hay simulacros.</p>'}</div>`;
+  <div class="card"><h3>Últimos simulacros</h3>${sims.length ? sims.map(s => `<div class="between small" style="padding:6px 0"><span>${esc(s.date)} · ${s.n} preguntas · ${fmtMin(s.sec)}${s.mix ? ` · dif. ${s.mix.join('/')} %` : ''}</span><b style="color:${s.ok/s.n>=.8?'var(--ok)':s.ok/s.n>=.65?'var(--warn)':'var(--bad)'}">${pct(s.ok,s.n)}%</b></div>`).join('') : '<p class="muted small">Aún no hay simulacros.</p>'}</div>`;
 };
 
 /* resumen del banco: todo se cuenta a partir de los datos, nada se escribe a mano */
@@ -458,7 +503,7 @@ let SES = null;
 function startSession(ids, mode, opts={}){
   ids = ids.filter(id => QMAP[id]);
   if(!ids.length){ toast('No hay preguntas para esa selección.'); return; }
-  SES = { mode, ids, i:0, ans:{}, perm:{}, start: now(), limit: opts.limit||0, flags:{}, title: opts.title||'', done:false };
+  SES = { mode, ids, i:0, ans:{}, perm:{}, start: now(), limit: opts.limit||0, flags:{}, title: opts.title||'', done:false, mix: opts.mix||null };
   ids.forEach(id => { const q = QMAP[id]; SES.perm[id] = shuffle(q.o.map((_, k) => k)); });
   go('quiz');
   if(route === 'quiz') render();
@@ -515,13 +560,16 @@ function finishSession(){
     // registrar todas las respuestas al final
     let ok = 0, n = 0, xp = 0;
     SES.ids.forEach(id => { const a = SES.ans[id]; const q = QMAP[id]; if(!a || a.sel == null){ return; } n++; const good = !!q.o[a.sel].ok; a.ok = good; if(good){ ok++; xp += 4*(q.d||2); } recordAnswer(q, a.sel, a.conf || 'dudoso', good, 'sim'); });
-    const res = { date: today(), n: SES.ids.length, ok, sec: Math.floor((now()-SES.start)/1000), por:{} };
+    const res = { date: today(), n: SES.ids.length, ok, sec: Math.floor((now()-SES.start)/1000), por:{}, dif:[[0,0],[0,0],[0,0]] }; if(SES.mix) res.mix = SES.mix;
+    SES.ids.forEach(id => { const q = QMAP[id], a = SES.ans[id], b = res.dif[dlev(q)-1]; b[1]++; if(a && a.ok) b[0]++; });
     SES.ids.forEach(id => { const q = QMAP[id]; const a = SES.ans[id]; const p = res.por[q.m] || (res.por[q.m] = [0,0]); p[1]++; if(a && a.ok) p[0]++; });
     S.sims.push(res); save('sims'); addXP(xp + 50 + (res.ok/res.n >= .8 ? 60 : 0), 'simulacro');
   }
   SES.done = true; SES.end = now();
   go('res'); if(route === 'res') render();
 }
+function difCard(){ const b = [[0,0],[0,0],[0,0]]; SES.ids.forEach(id => { const q = QMAP[id], a = SES.ans[id], x = b[dlev(q)-1]; x[1]++; if(a && a.sel != null && q.o[a.sel].ok) x[0]++; });
+  return `<div class="card"><h3>Por dificultad</h3>${b.map((x,i) => x[1] ? `<div class="between small" style="margin:6px 0"><span><span class="diff">${'●'.repeat(i+1)}${'○'.repeat(2-i)}</span> Dificultad ${i+1}</span><b>${x[0]}/${x[1]}</b></div><div class="bar ${x[0]/x[1]>=.8?'g':x[0]/x[1]>=.65?'y':'r'}"><i style="width:${pct(x[0],x[1])}%"></i></div>` : '').join('')}</div>`; }
 VIEWS.res = () => {
   if(!SES) return '<p>Sin resultados.</p>';
   const n = SES.ids.length; let ok = 0, ans = 0; const byM = {};
@@ -530,6 +578,7 @@ VIEWS.res = () => {
   const msg = p >= 90 ? 'Nivel de primer lugar. Sostenlo con simulacros largos.' : p >= 80 ? 'Zona de elegible. Ataca los ejes en rojo.' : p >= 65 ? 'Por encima del mínimo de 65, pero lejos de la meta: refuerza lo fallado.' : 'Por debajo del mínimo aprobatorio de 65: vuelve a la teoría de los módulos en rojo.';
   const wrong = SES.ids.filter(id => { const a = SES.ans[id]; return !a || a.sel == null || !QMAP[id].o[a.sel].ok; });
   return `<div class="card sky"><div class="between"><div><h1>${p}%</h1><div>${ok} de ${n} correctas · ${fmtMin((SES.end-SES.start)/1000)}</div></div><div class="big">${p>=80?'★':p>=65?'◆':'▲'}</div></div><p class="small" style="margin:6px 0 0">${msg}</p></div>
+  ${difCard()}
   <div class="card"><h3>Por módulo</h3>${Object.entries(byM).map(([mid, b]) => `<div class="between small" style="margin:6px 0"><span>${esc((MMAP[mid]||{}).t||mid)}</span><b>${b[0]}/${b[1]}</b></div><div class="bar ${b[0]/b[1]>=.8?'g':b[0]/b[1]>=.65?'y':'r'}"><i style="width:${pct(b[0],b[1])}%"></i></div>`).join('')}</div>
   <div class="card"><h3>Revisión de lo fallado (${wrong.length})</h3>${wrong.map(id => { const q = QMAP[id]; const a = SES.ans[id] || {}; const good = q.o.find(o => o.ok); return `<details style="border-top:2px dashed rgba(0,0,0,.12);padding:8px 0"><summary class="small"><b>${esc(q.est==='mm' ? (q.c||'').slice(0,90)+'…' : q.p)}</b></summary>${q.c?`<div class="caso small">${esc(q.c)}${q.est==='mm'?' '+esc(q.p)+'…':''}</div>`:''}<div class="small"><b>Tu respuesta:</b> ${a.sel!=null?esc(q.o[a.sel].t):'sin responder'}${a.sel!=null&&q.o[a.sel].fb?'<br><i>'+esc(q.o[a.sel].fb)+'</i>':''}</div><div class="small" style="margin-top:6px"><b>Correcta:</b> ${esc(good.t)}<br><i>${esc(good.fb||'')}</i></div>${fundHtml(q)}</details>`; }).join('') || '<p class="muted">Nada que revisar.</p>'}</div>
   <div class="grid2"><button class="btn yel" data-act="retryWrong" ${wrong.length?'':'disabled'}>Repetir falladas</button><button class="btn pri" data-go="practica">Nueva práctica</button></div>`;
@@ -973,16 +1022,16 @@ const ACT = {
   startOne: d => startSession([d.id], 'prac'),
   startMM: () => { const ids = shuffle(QS.filter(q => q.est === 'mm' && inFocus(q)).map(q => q.id)).slice(0, 20); startSession(ids, 'prac'); },
   startSim: () => {
-    const n = +$('#simN').value, min = +$('#simMin').value, fmt = $('#simFmt').value; S.settings.simN = n; S.settings.simMin = min; S.settings.simFmt = fmt; save('settings');
-    const mods = [...document.querySelectorAll('#simMods input:checked')].map(i => i.value);
-    let pool = QS.filter(q => mods.includes(q.m) && inFocus(q));
-    if(fmt === 'mm'){ const mm = pool.filter(q => q.est === 'mm'); if(mm.length >= Math.min(n, 20)) pool = mm; else toast('Hay pocas preguntas estilo examen en esos ejes: se completan con las demás.'); }
-    // muestreo estratificado por módulo, ponderado por peso
-    const W = mods.reduce((a,m)=>a+(MMAP[m].peso||1),0); let ids = [];
-    mods.forEach(m => { const k = Math.max(1, Math.round(n*(MMAP[m].peso||1)/W)); ids = ids.concat(shuffle(pool.filter(q=>q.m===m).map(q=>q.id)).slice(0,k)); });
-    ids = shuffle(ids).slice(0, n); if(ids.length < n){ const rest = shuffle(pool.map(q=>q.id).filter(x=>!ids.includes(x))); ids = ids.concat(rest.slice(0, n-ids.length)); }
-    startSession(ids, 'sim', { limit: min*60 });
+    const f = simForm(); S.settings.simN = f.n; S.settings.simMin = f.min; S.settings.simFmt = f.fmt; S.settings.simMix = { p: f.p, w: f.w }; save('settings');
+    if(!f.mods.length) return toast('Elija al menos un eje.');
+    if(f.p === 'libre'){ const pool = simPool(f.n, f.fmt, f.mods); return startSession(stratPick(pool, f.n, f.mods), 'sim', { limit: f.min*60 }); }
+    const c = mixCounts(f.n, f.w); if(!c) return toast('Escriba al menos un porcentaje mayor que cero.');
+    const pool = simPool(f.n, f.fmt, f.mods), by = [1,2,3].map(d => pool.filter(q => dlev(q) === d).length), falta = [0,1,2].filter(i => c[i] > by[i]);
+    if(falta.length){ window.__simPend = { f, c };
+      modal(`<h3>No alcanzan las preguntas</h3><p class="small">En los ejes elegidos ${falta.map(i => `pidió ${c[i]} de dificultad ${i+1} y hay ${by[i]}`).join('; ')}.</p><p class="small">Puede completar con el nivel más cercano, o cambiar la mezcla: más ejes, menos preguntas u otros porcentajes.</p><div class="grid2"><button class="btn pri" data-act="startSimFill">Completar y empezar</button><button class="btn" data-act="closeM">Cambiar la mezcla</button></div>`); return; }
+    runMixSim(f, c, false);
   },
+  startSimFill: () => { closeModal(); const p = window.__simPend; window.__simPend = null; if(p) runMixSim(p.f, p.c, true); },
   retryWrong: () => { const ids = SES.ids.filter(id => { const a = SES.ans[id]; return !a || a.sel == null || !QMAP[id].o[a.sel].ok; }); startSession(ids, 'prac'); },
   pick: d => { const id = SES.ids[SES.i]; const a = SES.ans[id] || (SES.ans[id] = {}); if(a.revealed) return; a.sel = +d.k; if(SES.mode === 'sim' && !a.conf){} render(); },
   conf: d => { const id = SES.ids[SES.i]; const a = SES.ans[id]; a.conf = d.v; if(SES.mode === 'sim'){ render(); } else ACT.check(); },

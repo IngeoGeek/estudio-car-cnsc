@@ -1,9 +1,13 @@
 # Estudio CAR · CNSC
 
-App de estudio sin internet (PWA) para las OPEC 250015 y 250013 de la CAR Cundinamarca. Versión 2.5 (11 dic 2026): 23 módulos, 1555 preguntas (1195 propias en estilo examen y 360 del banco externo, que se activa en Ajustes; 650 casos con explicación ampliada, 511 de ellos de dificultad 3), 72 preguntas y respuestas del sector ambiente por ejes, 278 fichas, 20 ensayos de casos, 20 notas clave, 25 presentaciones de la ANLA por tema, 6 pódcast y «Mis audios».
+App de estudio sin internet (PWA) para las OPEC 250015 y 250013 de la CAR Cundinamarca. Versión 2.6 (12 dic 2026): 23 módulos, 1555 preguntas (1195 propias en estilo examen y 360 del banco externo, que se activa en Ajustes; 650 casos con explicación ampliada, 511 de ellos de dificultad 3), 72 preguntas y respuestas del sector ambiente por ejes, 278 fichas, 20 ensayos de casos, 20 notas clave, 25 presentaciones de la ANLA por tema, 6 pódcast y «Mis audios».
 
 - **App:** https://ingeogeek.github.io/estudio-car-cnsc/. Ábrala en Chrome del celular y use «Instalar app». La primera vez necesita señal; después funciona sin internet. Los 6 pódcast (25 MB) se guardan solos en el teléfono la primera vez que la app abre con internet.
 - **Descargas:** https://ingeogeek.github.io/estudio-car-cnsc/descargas/ (respaldo en un solo archivo, pódcast, LEEME y guía para hacer una app como esta).
+
+## Novedades de la versión 2.6
+- Simulacro con mezcla de dificultad: en Practicar → Simulacro cronometrado → «Dificultad de las preguntas» se elige solo dificultad 3, 2 y 3 mitad y mitad, que predomine la 3 o la 2, un tercio de cada una, o porcentajes propios. La app muestra cuántas preguntas saldrán de cada nivel y cuántas hay en los ejes elegidos; si no alcanzan, lo dice y ofrece completar con el nivel más cercano.
+- El resultado del simulacro muestra los aciertos por dificultad, y «Últimos simulacros» recuerda la mezcla usada.
 
 ## Novedades de la versión 2.5
 - 303 casos nuevos de dificultad 3 (la más alta) en los 23 módulos; con los de la ANLA, el banco llega a 511 casos de ese nivel. Temas: plazos con festivos, actos que se confunden, competencias de la CAR frente al municipio y la ANLA, Ley 99 de 1993 (intervención de terceros, nulidad, normas de orden público), acción de cumplimiento y acción popular, residuos peligrosos y flora, control interno y transparencia. Cada artículo citado se verificó en el normograma oficial.
