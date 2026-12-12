@@ -1,4 +1,4 @@
-# App «Estudio CAR · CNSC» (PWA sin internet) — versión 2.6, 12 dic 2026
+# App «Estudio CAR · CNSC» (PWA sin internet) — versión 2.7, 12 dic 2026
 
 **Qué es:** aplicación web instalable en Android para preparar las OPEC **250015** (Profesional Especializado 2028-13, recurso hídrico; 11 vacantes: Sabana Centro 6, Sumapaz 3, Gualivá 1, Magdalena Centro 1) y **250013** (SAC técnica; 2 vacantes: Bogotá-La Calera 1, Gualivá 1) de la CAR Cundinamarca.
 
@@ -21,6 +21,11 @@ Todas las preguntas propias siguen el formato de los cuestionarios de práctica 
 Se imita el formato; no se copian preguntas de ningún cuestionario. Las opciones se barajan al mostrarlas, y la longitud de la correcta se balancea para que no delate la respuesta.
 
 El banco externo de 360 preguntas sigue con 3 opciones, sin verificar y apagado por defecto.
+
+## Novedades de la versión 2.7 (12 dic 2026)
+- Simulacros cortos: ahora se pueden hacer de 5, 10 o 15 preguntas, con 5, 10 o 15 minutos.
+- Pausar y retomar: en un simulacro o en una práctica (también la de un solo módulo) está el botón «Pausar y guardar». La sesión queda guardada en el teléfono con sus respuestas, sus marcas, la pregunta en que iba y el tiempo que quedaba, con el cronómetro detenido. Se retoma desde Inicio o Practicar, aun después de cerrar la app. Si sale a otra pestaña en medio de la sesión, también queda en pausa. Si empieza otra sesión con una en pausa, la app avisa antes de descartarla.
+- Para un simulacro por capítulo, deje marcado un solo eje en «Ejes».
 
 ## Novedades de la versión 2.6 (12 dic 2026)
 - Simulacro con mezcla de dificultad: en Practicar → Simulacro cronometrado → «Dificultad de las preguntas» se elige solo dificultad 3, 2 y 3 mitad y mitad, que predomine la 3 o la 2, un tercio de cada una, o porcentajes propios. La app muestra cuántas preguntas saldrán de cada nivel y cuántas hay en los ejes elegidos; si no alcanzan, lo dice y ofrece completar con el nivel más cercano.

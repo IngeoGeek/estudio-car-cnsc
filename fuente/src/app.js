@@ -88,7 +88,7 @@ const dirty = new Set(); let saveT = null;
 function save(k){ dirty.add(k); clearTimeout(saveT); saveT = setTimeout(flush, 400); }
 async function flush(){ const ks = [...dirty]; dirty.clear(); for(const k of ks){ try{ await Store.set(k, S[k]); }catch(e){ console.warn('save', k, e); } } }
 window.addEventListener('pagehide', flush);
-document.addEventListener('visibilitychange', () => { if(document.hidden) flush(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden){ flush(); if(typeof sesStore === 'function' && route === 'quiz') sesStore(); } });
 
 /* ---------- catálogo de preguntas activas ---------- */
 let QS = [], QMAP = {}, CARDS = [], CMAP = {};
@@ -256,7 +256,7 @@ let route = 'inicio', routeArg = '';
 function go(r){ location.hash = r; }
 function parseHash(){ const h = decodeURIComponent(location.hash.replace(/^#/, '')) || 'inicio'; const i = h.indexOf('-'); route = i > 0 ? h.slice(0, i) : h; routeArg = i > 0 ? h.slice(i+1) : ''; }
 function stopAllAudio(){ try{ stopSpeak(); }catch(e){} document.querySelectorAll('audio').forEach(a => { try{ a.pause(); }catch(e){} }); }
-window.addEventListener('hashchange', () => { const prev = route; parseHash(); if(prev !== route && ['audio','mod','ens','guion'].includes(prev)) stopAllAudio(); render(); window.scrollTo(0,0); });
+window.addEventListener('hashchange', () => { const prev = route; parseHash(); if(prev === 'quiz' && route !== 'quiz' && SES && !SES.done) pauseSession(); if(prev !== route && ['audio','mod','ens','guion'].includes(prev)) stopAllAudio(); render(); window.scrollTo(0,0); });
 
 const TITLES = { inicio:'Estudio CAR · CNSC', ruta:'Ruta de aprendizaje', mod:'Módulo', lec:'Microlección', practica:'Practicar', quiz:'Pregunta', res:'Resultados', fichas:'Fichas', mas:'Más herramientas', biblio:'Biblioteca normativa', ley:'Norma', terminos:'Tabla de términos', stats:'Estadísticas', cal:'Calendario', audio:'Escuchar',leer:'Leer y aprender',notas:'Notas clave',nota:'Nota clave',ens:'Lectura',guion:'Guion de la audioclase', ia:'Tutor IA', datos:'Importar y exportar', ajustes:'Ajustes', info:'OPEC y ejes', mapa:'Mapa conceptual', logros:'Logros', banco:'Banco de preguntas', pyr:'Preguntas y respuestas', genially:'Presentaciones ANLA' };
 const TABOF = { inicio:'inicio', ruta:'ruta', mod:'ruta', lec:'ruta', mapa:'ruta', practica:'practica', quiz:'practica', res:'practica', fichas:'practica', banco:'practica', pyr:'practica', leer:'leer', notas:'leer', nota:'leer', ens:'leer', guion:'leer', audio:'leer', genially:'leer' };
@@ -270,6 +270,7 @@ function render(){
   const V = VIEWS[route] || VIEWS.inicio;
   $('#main').innerHTML = '<div class="wrap">'+V(routeArg)+'</div>';
   if(AFTER[route]) AFTER[route](routeArg);
+  if(route === 'quiz' && SES && !SES.done) sesStore();
   if(!['quiz'].includes(route)){ S.last.route = route+(routeArg?'-'+routeArg:''); save('last'); }
 }
 const AFTER = {};
@@ -303,6 +304,7 @@ VIEWS.inicio = () => {
     <div class="stat"><b>${dleft==null?'—':dleft}</b><span>${dleft==null?'fija la fecha':'días al examen'}</span></div>
   </div>
   <div class="bar g" style="margin:10px 0 4px"><i style="width:${Math.round(goalP*100)}%"></i></div>
+  ${pausedCard()}
   ${lastR ? `<button class="btn pri full" style="margin-top:12px" data-go="${esc(lastR)}">${svgI('<path d="M5 12h14M13 6l6 6-6 6"/>')} ${lastLabel}</button>` : ''}
   <div class="card"><h2>Tu sesión de hoy, en 3 pasos</h2>
     <ol class="steps">
@@ -449,10 +451,10 @@ AFTER.practica = () => {
 };
 VIEWS.practica = () => {
   const sims = S.sims.slice(-5).reverse();
-  return `<div class="card sky"><h2>Simulacro cronometrado</h2>
-    <p class="small">Solo casos, ejes mezclados, sin retroalimentación hasta el final. Marca la confianza de cada respuesta.</p>
-    <div class="grid2"><div><label class="f">Preguntas</label><select id="simN">${[20,30,40,60,80,100].map(n=>`<option ${n==S.settings.simN?'selected':''}>${n}</option>`).join('')}</select></div>
-    <div><label class="f">Minutos</label><select id="simMin">${[20,30,45,60,90,120,180].map(n=>`<option ${n==S.settings.simMin?'selected':''}>${n}</option>`).join('')}</select></div></div>
+  return pausedCard() + `<div class="card sky"><h2>Simulacro cronometrado</h2>
+    <p class="small">Solo casos, ejes mezclados, sin retroalimentación hasta el final. Marca la confianza de cada respuesta. Puede pausarlo y retomarlo después; para uno por capítulo, deje marcado un solo eje.</p>
+    <div class="grid2"><div><label class="f">Preguntas</label><select id="simN">${[5,10,15,20,30,40,60,80,100].map(n=>`<option ${n==S.settings.simN?'selected':''}>${n}</option>`).join('')}</select></div>
+    <div><label class="f">Minutos</label><select id="simMin">${[5,10,15,20,30,45,60,90,120,180].map(n=>`<option ${n==S.settings.simMin?'selected':''}>${n}</option>`).join('')}</select></div></div>
     <label class="f">Formato de preguntas</label><select id="simFmt"><option value="mm" ${S.settings.simFmt!=='all'?'selected':''}>Estilo examen (caso + 4 opciones que completan el enunciado)</option><option value="all" ${S.settings.simFmt==='all'?'selected':''}>Todas las preguntas</option></select>
     <label class="f">Ejes</label><div class="row small" id="simMods">${MODS.filter(modInFocus).map(m => `<label class="chip"><input type="checkbox" value="${m.id}" checked style="width:auto"> ${esc(m.n)}</label>`).join('')}</div>
     <label class="f">Dificultad de las preguntas</label><select id="simMix">${MIXP.map(([k,t]) => `<option value="${k}" ${mixSel().p===k?'selected':''}>${t}</option>`).join('')}</select>
@@ -500,16 +502,28 @@ VIEWS.banco = () => {
 
 /* ---------- motor de preguntas ---------- */
 let SES = null;
+/* pausar y retomar: la sesión en curso se guarda sola (cada respuesta, cada 10 s con cronómetro, al salir de la pantalla o cerrar la app) */
+let PAUSED = null; const SESKEY = 'ses';
+function sesStore(){ if(!SES || SES.done || SES.ids.length < 2) return; const o = JSON.parse(JSON.stringify(SES)); o.el = Math.max(0, Math.floor((now()-SES.start)/1000)); o.saved = now(); delete o.start; PAUSED = o; try{ Store.set(SESKEY, o); }catch(e){} }
+function sesClear(){ PAUSED = null; try{ Store.del(SESKEY); }catch(e){} }
+function pauseSession(quiet){ if(!SES || SES.done) return; clearInterval(window.__tm); sesStore(); SES = null; if(!quiet && PAUSED) toast('Quedó en pausa. Lo retoma en Practicar o en Inicio.'); }
+function resumeSession(){ const p = PAUSED; if(!p) return; closeModal(); SES = JSON.parse(JSON.stringify(p)); SES.start = now() - (p.el||0)*1000; delete SES.el; delete SES.saved; SES.done = false; go('quiz'); if(route === 'quiz') render(); }
+function pausedInfo(p){ const r = Object.values(p.ans||{}).filter(a => a && a.sel != null).length; const rest = p.limit ? Math.max(0, p.limit - (p.el||0)) : 0;
+  return `${p.mode === 'sim' ? 'Simulacro' : 'Práctica'}${p.title ? ' «'+esc(p.title)+'»' : ''} de ${p.ids.length} preguntas: ${r} respondidas${p.limit ? `, quedan ${Math.floor(rest/60)}:${pad(rest%60)} de tiempo` : ''}. Va en la pregunta ${(p.i||0)+1}.`; }
+function pausedCard(){ if(!PAUSED || SES) return ''; const d = new Date(PAUSED.saved || now());
+  return `<div class="card" style="border-color:var(--warn)"><h3>Tiene una sesión en pausa</h3><p class="small">${pausedInfo(PAUSED)}</p><p class="tiny muted">Guardada el ${d.getDate()} de ${MESES[d.getMonth()]} a las ${d.getHours()}:${pad(d.getMinutes())}. El cronómetro queda detenido mientras está en pausa.</p><div class="grid2"><button class="btn pri" data-act="resumeSes">Retomar</button><button class="btn ghost" data-act="discardSes">Descartar</button></div></div>`; }
 function startSession(ids, mode, opts={}){
   ids = ids.filter(id => QMAP[id]);
   if(!ids.length){ toast('No hay preguntas para esa selección.'); return; }
+  if(PAUSED && !SES && ids.length > 1 && !opts.force){ window.__pendSes = [ids, mode, Object.assign({}, opts, { force:true })];
+    modal(`<h3>Tiene una sesión en pausa</h3><p class="small">${pausedInfo(PAUSED)}</p><p class="small">Si empieza una nueva, la que está en pausa se pierde.</p><div class="grid2"><button class="btn pri" data-act="resumeSes">Retomar la pausada</button><button class="btn" data-act="discardStart">Descartarla y empezar</button></div>`); return; }
   SES = { mode, ids, i:0, ans:{}, perm:{}, start: now(), limit: opts.limit||0, flags:{}, title: opts.title||'', done:false, mix: opts.mix||null };
   ids.forEach(id => { const q = QMAP[id]; SES.perm[id] = shuffle(q.o.map((_, k) => k)); });
   go('quiz');
   if(route === 'quiz') render();
 }
 VIEWS.quiz = () => {
-  if(!SES) return '<p>No hay sesión activa.</p><button class="btn" data-go="practica">Ir a practicar</button>';
+  if(!SES) return PAUSED ? pausedCard() : '<p>No hay sesión activa.</p><button class="btn" data-go="practica">Ir a practicar</button>';
   const id = SES.ids[SES.i], q = QMAP[id], a = SES.ans[id] || {};
   const sim = SES.mode === 'sim';
   const revealed = !sim && a.revealed;
@@ -527,9 +541,9 @@ VIEWS.quiz = () => {
     <div class="bar" style="margin:6px 0 4px"><i style="width:${Math.round(100*(SES.i)/SES.ids.length)}%"></i></div>`;
   const nav = sim ? `<details class="card tight"><summary class="small"><b>Navegador</b> · ${Object.keys(SES.ans).filter(k=>SES.ans[k].sel!=null).length} respondidas</summary><div class="navq" style="margin-top:8px">${SES.ids.map((x,i)=>`<button class="${SES.ans[x]&&SES.ans[x].sel!=null?'a':''} ${SES.flags[x]?'f':''} ${i===SES.i?'cur':''}" data-act="jump" data-i="${i}">${i+1}</button>`).join('')}</div></details>` : '';
   const btns = sim
-    ? `<div class="grid2"><button class="btn ghost" data-act="prevQ" ${SES.i?'':'disabled'}>← Anterior</button>${SES.i < SES.ids.length-1 ? `<button class="btn pri" data-act="nextQ">Siguiente →</button>` : `<button class="btn red" data-act="finish">Entregar</button>`}</div><div class="grid2" style="margin-top:8px"><button class="btn sm" data-act="flag">${SES.flags[id]?'Quitar marca':'Marcar para revisar'}</button><button class="btn sm red" data-act="finish">Entregar ya</button></div>`
+    ? `<div class="grid2"><button class="btn ghost" data-act="prevQ" ${SES.i?'':'disabled'}>← Anterior</button>${SES.i < SES.ids.length-1 ? `<button class="btn pri" data-act="nextQ">Siguiente →</button>` : `<button class="btn red" data-act="finish">Entregar</button>`}</div><div class="grid2" style="margin-top:8px"><button class="btn sm" data-act="flag">${SES.flags[id]?'Quitar marca':'Marcar para revisar'}</button><button class="btn sm red" data-act="finish">Entregar ya</button></div><button class="btn ghost full" style="margin-top:8px" data-act="pauseSes">Pausar y guardar</button>`
     : revealed ? `<div class="grid2"><button class="btn" data-act="showAll">Ver todas las razones</button><button class="btn" data-act="askAI">Preguntar al tutor</button></div><button class="btn pri full" style="margin-top:10px" data-act="${SES.i < SES.ids.length-1 ? 'nextQ' : 'finish'}">${SES.i < SES.ids.length-1 ? 'Siguiente caso →' : 'Ver resultados'}</button>`
-    : `<button class="btn pri full" data-act="check" ${a.sel!=null && a.conf ? '' : 'disabled'}>Comprobar</button><button class="btn ghost full" style="margin-top:8px" data-act="finish">Terminar sesión</button>`;
+    : `<button class="btn pri full" data-act="check" ${a.sel!=null && a.conf ? '' : 'disabled'}>Comprobar</button><div class="grid2" style="margin-top:8px"><button class="btn ghost" data-act="pauseSes">Pausar y guardar</button><button class="btn ghost" data-act="finish">Terminar sesión</button></div>`;
   return head + nav + `<div class="card">${q.est === 'mm' ? `<div class="qtext stem">${esc(q.c)} ${esc(q.p)}…</div>` : `${q.c ? `<div class="caso">${esc(q.c)}</div>` : ''}<div class="qtext">${esc(q.p)}</div>`}${opts}${conf}${fund}</div>` + btns;
 };
 function fundHtml(q){
@@ -548,7 +562,7 @@ const SRCN = { 'claude-2026-12':'Banco nuevo (dic. 2026)', 'simulador-car':'Simu
 AFTER.quiz = () => {
   clearInterval(window.__tm);
   if(SES && SES.limit){
-    const tick = () => { const el = $('#timer'); if(!el){ clearInterval(window.__tm); return; } const rest = SES.limit - Math.floor((now()-SES.start)/1000); if(rest <= 0){ clearInterval(window.__tm); toast('Se acabó el tiempo.'); finishSession(); return; } el.textContent = Math.floor(rest/60)+':'+pad(rest%60); el.classList.toggle('low', rest < 300); };
+    const tick = () => { const el = $('#timer'); if(!el){ clearInterval(window.__tm); return; } const rest = SES.limit - Math.floor((now()-SES.start)/1000); if(rest <= 0){ clearInterval(window.__tm); toast('Se acabó el tiempo.'); finishSession(); return; } el.textContent = Math.floor(rest/60)+':'+pad(rest%60); el.classList.toggle('low', rest < Math.min(300, Math.ceil(SES.limit/5))); if(rest % 10 === 0) sesStore(); };
     tick(); window.__tm = setInterval(tick, 1000);
   }
 };
@@ -565,7 +579,7 @@ function finishSession(){
     SES.ids.forEach(id => { const q = QMAP[id]; const a = SES.ans[id]; const p = res.por[q.m] || (res.por[q.m] = [0,0]); p[1]++; if(a && a.ok) p[0]++; });
     S.sims.push(res); save('sims'); addXP(xp + 50 + (res.ok/res.n >= .8 ? 60 : 0), 'simulacro');
   }
-  SES.done = true; SES.end = now();
+  SES.done = true; SES.end = now(); sesClear();
   go('res'); if(route === 'res') render();
 }
 function difCard(){ const b = [[0,0],[0,0],[0,0]]; SES.ids.forEach(id => { const q = QMAP[id], a = SES.ans[id], x = b[dlev(q)-1]; x[1]++; if(a && a.sel != null && q.o[a.sel].ok) x[0]++; });
@@ -1048,6 +1062,11 @@ const ACT = {
   flag: () => { const id = SES.ids[SES.i]; SES.flags[id] = !SES.flags[id]; render(); },
   finish: () => { if(SES.mode === 'sim'){ const left = SES.ids.filter(id => !SES.ans[id] || SES.ans[id].sel == null).length; if(left && !confirmSheet(`Quedan ${left} sin responder. ¿Entregar?`, 'finishNow')) return; } finishSession(); },
   finishNow: () => { closeModal(); finishSession(); },
+  pauseSes: () => { pauseSession(); go('practica'); },
+  resumeSes: () => resumeSession(),
+  discardSes: () => confirmSheet('¿Descartar la sesión en pausa? Se pierden sus respuestas.', 'discardNow'),
+  discardNow: () => { closeModal(); sesClear(); render(); toast('Sesión descartada.'); },
+  discardStart: () => { closeModal(); const p = window.__pendSes; window.__pendSes = null; sesClear(); if(p) startSession(...p); },
   askAI: () => { const id = SES.ids[SES.i], q = QMAP[id], a = SES.ans[id]; CHAT.push({ r:'user', t:`Caso: ${q.c}\nPregunta: ${q.p}\nOpciones: ${q.o.map(o=>'- '+o.t).join('\n')}\nYo respondí: ${q.o[a.sel].t}\nLa app dice que la correcta es: ${q.o.find(o=>o.ok).t} (${q.n} ${q.art||''}).\nExplícame la regla y por qué fallan los distractores.` }); go('ia'); },
   lessonDone: d => { if(!S.lessons[d.id]){ S.lessons[d.id] = today(); save('lessons'); day().les++; save('days'); addXP(15,'lección'); } render(); },
   speakEns: d => { const e = ENSMAP[d.id]; speakText(e.t, e.md.replace(/^#+\s*/gm,'').replace(/[|*>`]/g,' ').replace(/^- /gm,'').replace(/^-{3,}.*$/gm,'')); },
@@ -1107,6 +1126,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window
   await Store.open();
   for(const k of KEYS){ const v = await Store.get(k); if(v !== undefined && v !== null) S[k] = (k === 'settings') ? Object.assign({}, DEF_SETTINGS, v, { ai: Object.assign({}, DEF_SETTINGS.ai, v.ai||{}) }) : v; }
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  try{ const ps = await Store.get(SESKEY); if(ps && ps.ids && ps.ids.length) PAUSED = ps; }catch(e){}
   rebuildCatalog(); applyTheme(); parseHash(); render();
   if(PODS.length && PODOK) podCheck().then(() => { if(route === 'audio' || route === 'mod') render(); podAuto(); });
   window.addEventListener('online', () => { if(PODS.length) podAuto(); });

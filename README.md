@@ -1,9 +1,14 @@
 # Estudio CAR · CNSC
 
-App de estudio sin internet (PWA) para las OPEC 250015 y 250013 de la CAR Cundinamarca. Versión 2.6 (12 dic 2026): 23 módulos, 1555 preguntas (1195 propias en estilo examen y 360 del banco externo, que se activa en Ajustes; 650 casos con explicación ampliada, 511 de ellos de dificultad 3), 72 preguntas y respuestas del sector ambiente por ejes, 278 fichas, 20 ensayos de casos, 20 notas clave, 25 presentaciones de la ANLA por tema, 6 pódcast y «Mis audios».
+App de estudio sin internet (PWA) para las OPEC 250015 y 250013 de la CAR Cundinamarca. Versión 2.7 (12 dic 2026): 23 módulos, 1555 preguntas (1195 propias en estilo examen y 360 del banco externo, que se activa en Ajustes; 650 casos con explicación ampliada, 511 de ellos de dificultad 3), 72 preguntas y respuestas del sector ambiente por ejes, 278 fichas, 20 ensayos de casos, 20 notas clave, 25 presentaciones de la ANLA por tema, 6 pódcast y «Mis audios».
 
 - **App:** https://ingeogeek.github.io/estudio-car-cnsc/. Ábrala en Chrome del celular y use «Instalar app». La primera vez necesita señal; después funciona sin internet. Los 6 pódcast (25 MB) se guardan solos en el teléfono la primera vez que la app abre con internet.
 - **Descargas:** https://ingeogeek.github.io/estudio-car-cnsc/descargas/ (respaldo en un solo archivo, pódcast, LEEME y guía para hacer una app como esta).
+
+## Novedades de la versión 2.7
+- Simulacros cortos: ahora se pueden hacer de 5, 10 o 15 preguntas, con 5, 10 o 15 minutos.
+- Pausar y retomar: en un simulacro o en una práctica (también la de un solo módulo) está el botón «Pausar y guardar». La sesión queda guardada en el teléfono con sus respuestas, sus marcas, la pregunta en que iba y el tiempo que quedaba, con el cronómetro detenido. Se retoma desde Inicio o Practicar, aun después de cerrar la app. Si sale a otra pestaña en medio de la sesión, también queda en pausa. Si empieza otra sesión con una en pausa, la app avisa antes de descartarla.
+- Para un simulacro por capítulo, deje marcado un solo eje en «Ejes».
 
 ## Novedades de la versión 2.6
 - Simulacro con mezcla de dificultad: en Practicar → Simulacro cronometrado → «Dificultad de las preguntas» se elige solo dificultad 3, 2 y 3 mitad y mitad, que predomine la 3 o la 2, un tercio de cada una, o porcentajes propios. La app muestra cuántas preguntas saldrán de cada nivel y cuántas hay en los ejes elegidos; si no alcanzan, lo dice y ofrece completar con el nivel más cercano.
