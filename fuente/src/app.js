@@ -606,7 +606,7 @@ VIEWS.rev = arg => {
   const bad = it => it.sel == null || !it.q || !it.q.o[it.sel] || !it.q.o[it.sel].ok;
   const F = { t:['Todas', () => true], f:['Falladas', bad], d:['Acertadas con duda', it => !bad(it) && it.conf && it.conf !== 'seguro'], m:['Marcadas', it => it.flag] };
   const cur = F[fl] ? fl : 't', list = items.filter(F[cur][1]);
-  const tabs = `<div class="row" style="margin:8px 0;gap:6px">${Object.entries(F).map(([k, [t, fn]]) => `<button class="btn sm ${k === cur ? 'pri' : ''}" data-go="rev-${i}-${k}">${t} <span class="chip">${items.filter(fn).length}</span></button>`).join('')}</div>`;
+  const tabs = `<div class="row" style="margin:8px 0;gap:6px">${Object.entries(F).map(([k, [t, fn]]) => `<button class="btn sm ${k === cur ? 'pri' : ''}" data-go="rev-${i}-${k}">${t} (${items.filter(fn).length})</button>`).join('')}</div>`;
   const miss = list.filter(it => !it.q).length;
   const body = list.filter(it => it.q).map(it => revItem(it.q, it.sel, it.conf, it.flag, it.k + 1)).join('') || '<p class="muted small">No hay preguntas en este filtro.</p>';
   const nWrong = items.filter(it => it.q && bad(it)).length;
