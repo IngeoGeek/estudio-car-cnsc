@@ -258,8 +258,8 @@ function parseHash(){ const h = decodeURIComponent(location.hash.replace(/^#/, '
 function stopAllAudio(){ try{ stopSpeak(); }catch(e){} document.querySelectorAll('audio').forEach(a => { try{ a.pause(); }catch(e){} }); }
 window.addEventListener('hashchange', () => { const prev = route; parseHash(); if(prev === 'quiz' && route !== 'quiz' && SES && !SES.done) pauseSession(); if(prev !== route && ['audio','mod','ens','guion'].includes(prev)) stopAllAudio(); render(); window.scrollTo(0,0); });
 
-const TITLES = { inicio:'Estudio CAR · CNSC', ruta:'Ruta de aprendizaje', mod:'Módulo', lec:'Microlección', practica:'Practicar', quiz:'Pregunta', res:'Resultados', fichas:'Fichas', mas:'Más herramientas', biblio:'Biblioteca normativa', ley:'Norma', terminos:'Tabla de términos', stats:'Estadísticas', cal:'Calendario', audio:'Escuchar',leer:'Leer y aprender',notas:'Notas clave',nota:'Nota clave',ens:'Lectura',guion:'Guion de la audioclase', ia:'Tutor IA', datos:'Importar y exportar', ajustes:'Ajustes', info:'OPEC y ejes', mapa:'Mapa conceptual', logros:'Logros', banco:'Banco de preguntas', pyr:'Preguntas y respuestas', genially:'Presentaciones ANLA' };
-const TABOF = { inicio:'inicio', ruta:'ruta', mod:'ruta', lec:'ruta', mapa:'ruta', practica:'practica', quiz:'practica', res:'practica', fichas:'practica', banco:'practica', pyr:'practica', leer:'leer', notas:'leer', nota:'leer', ens:'leer', guion:'leer', audio:'leer', genially:'leer' };
+const TITLES = { sims:'Mis simulacros', rev:'Repaso del simulacro', inicio:'Estudio CAR · CNSC', ruta:'Ruta de aprendizaje', mod:'Módulo', lec:'Microlección', practica:'Practicar', quiz:'Pregunta', res:'Resultados', fichas:'Fichas', mas:'Más herramientas', biblio:'Biblioteca normativa', ley:'Norma', terminos:'Tabla de términos', stats:'Estadísticas', cal:'Calendario', audio:'Escuchar',leer:'Leer y aprender',notas:'Notas clave',nota:'Nota clave',ens:'Lectura',guion:'Guion de la audioclase', ia:'Tutor IA', datos:'Importar y exportar', ajustes:'Ajustes', info:'OPEC y ejes', mapa:'Mapa conceptual', logros:'Logros', banco:'Banco de preguntas', pyr:'Preguntas y respuestas', genially:'Presentaciones ANLA' };
+const TABOF = { sims:'practica', rev:'practica', inicio:'inicio', ruta:'ruta', mod:'ruta', lec:'ruta', mapa:'ruta', practica:'practica', quiz:'practica', res:'practica', fichas:'practica', banco:'practica', pyr:'practica', leer:'leer', notas:'leer', nota:'leer', ens:'leer', guion:'leer', audio:'leer', genially:'leer' };
 
 function render(){
   const tab = TABOF[route] || 'mas';
@@ -413,7 +413,7 @@ const dlev = q => Math.min(3, Math.max(1, q.d||2));
 function mixSel(){ const m = S.settings.simMix; return m && m.p && Array.isArray(m.w) ? m : { p:'libre', w:[20,50,30] }; }
 function mixCounts(n, w){ const t = w[0]+w[1]+w[2]; if(!t) return null; const raw = w.map(x => n*x/t), c = raw.map(Math.floor); let r = n - c[0]-c[1]-c[2];
   raw.map((x,i) => [x-c[i], i]).sort((a,b) => b[0]-a[0]).forEach(([,i]) => { if(r > 0 && w[i] > 0){ c[i]++; r--; } }); return c; }
-function simForm(){ return { n: +$('#simN').value, min: +$('#simMin').value, fmt: $('#simFmt').value, mods: [...document.querySelectorAll('#simMods input:checked')].map(i => i.value), p: $('#simMix').value, w: [1,2,3].map(d => Math.max(0, Math.min(100, Math.round(+$('#simW'+d).value || 0)))) }; }
+function simForm(){ return { n: +$('#simN').value, min: +$('#simMin').value, fb: ($('#simFb')||{}).value === 'inm', fmt: $('#simFmt').value, mods: [...document.querySelectorAll('#simMods input:checked')].map(i => i.value), p: $('#simMix').value, w: [1,2,3].map(d => Math.max(0, Math.min(100, Math.round(+$('#simW'+d).value || 0)))) }; }
 function simPool(n, fmt, mods, quiet){ let pool = QS.filter(q => mods.includes(q.m) && inFocus(q));
   if(fmt === 'mm'){ const mm = pool.filter(q => q.est === 'mm'); if(mm.length >= Math.min(n, 20)) pool = mm; else if(!quiet) toast('Hay pocas preguntas estilo examen en esos ejes: se completan con las demás.'); }
   return pool; }
@@ -429,7 +429,7 @@ function runMixSim(f, c, fill){
     [0,1,2].forEach(i => { let need = short[i]; near[i].forEach(j => { if(need <= 0) return; const extra = shuffle(by[j].map(q => q.id).filter(x => !ids.includes(x))).slice(0, need); ids = ids.concat(extra); need -= extra.length; }); }); }
   if(!ids.length) return toast('No hay preguntas para esa selección.');
   if(ids.length < f.n) toast(`El simulacro quedó de ${ids.length} preguntas: no hay más en esos ejes.`);
-  startSession(shuffle(ids), 'sim', { limit: f.min*60, mix: f.w.slice() });
+  startSession(shuffle(ids), 'sim', { limit: f.min*60, mix: f.w.slice(), fb: f.fb });
 }
 function updMix(){
   const el = $('#simMixInfo'); if(!el) return; const f = simForm(), P = MIXP.find(x => x[0] === f.p);
@@ -450,11 +450,12 @@ AFTER.practica = () => {
   updMix();
 };
 VIEWS.practica = () => {
-  const sims = S.sims.slice(-5).reverse();
+  const sims = S.sims.map((s, i) => [s, i]).slice(-5).reverse();
   return pausedCard() + `<div class="card sky"><h2>Simulacro cronometrado</h2>
-    <p class="small">Solo casos, ejes mezclados, sin retroalimentación hasta el final. Marca la confianza de cada respuesta. Puede pausarlo y retomarlo después; para uno por capítulo, deje marcado un solo eje.</p>
+    <p class="small">Solo casos y ejes mezclados. Elija si quiere la retroalimentación al final, como en el examen, o inmediata, pregunta por pregunta. Marca la confianza de cada respuesta. Puede pausarlo y retomarlo después; para uno por capítulo, deje marcado un solo eje.</p>
     <div class="grid2"><div><label class="f">Preguntas</label><select id="simN">${[5,10,15,20,30,40,60,80,100].map(n=>`<option ${n==S.settings.simN?'selected':''}>${n}</option>`).join('')}</select></div>
-    <div><label class="f">Minutos</label><select id="simMin">${[5,10,15,20,30,45,60,90,120,180].map(n=>`<option ${n==S.settings.simMin?'selected':''}>${n}</option>`).join('')}</select></div></div>
+    <div><label class="f">Minutos</label><select id="simMin">${[5,10,15,20,30,45,60,90,120,180].map(n=>`<option ${n==S.settings.simMin?'selected':''}>${n}</option>`).join('')}<option value="0" ${S.settings.simMin===0?'selected':''}>Sin límite</option></select></div></div>
+    <label class="f">Retroalimentación</label><select id="simFb"><option value="fin" ${S.settings.simFb?'':'selected'}>Al final, como en el examen</option><option value="inm" ${S.settings.simFb?'selected':''}>Inmediata, pregunta por pregunta</option></select>
     <label class="f">Formato de preguntas</label><select id="simFmt"><option value="mm" ${S.settings.simFmt!=='all'?'selected':''}>Estilo examen (caso + 4 opciones que completan el enunciado)</option><option value="all" ${S.settings.simFmt==='all'?'selected':''}>Todas las preguntas</option></select>
     <label class="f">Ejes</label><div class="row small" id="simMods">${MODS.filter(modInFocus).map(m => `<label class="chip"><input type="checkbox" value="${m.id}" checked style="width:auto"> ${esc(m.n)}</label>`).join('')}</div>
     <label class="f">Dificultad de las preguntas</label><select id="simMix">${MIXP.map(([k,t]) => `<option value="${k}" ${mixSel().p===k?'selected':''}>${t}</option>`).join('')}</select>
@@ -469,7 +470,7 @@ VIEWS.practica = () => {
     <button class="btn" data-act="startDue">Lo que toca hoy</button>
     <button class="btn" data-go="banco">Ver banco completo <span class="chip">${QS.length}</span></button>
     <button class="btn ok" data-go="pyr">Preguntas y respuestas del sector ambiente <span class="chip">${PYR.length}</span></button></div>
-  <div class="card"><h3>Últimos simulacros</h3>${sims.length ? sims.map(s => `<div class="between small" style="padding:6px 0"><span>${esc(s.date)} · ${s.n} preguntas · ${fmtMin(s.sec)}${s.mix ? ` · dif. ${s.mix.join('/')} %` : ''}</span><b style="color:${s.ok/s.n>=.8?'var(--ok)':s.ok/s.n>=.65?'var(--warn)':'var(--bad)'}">${pct(s.ok,s.n)}%</b></div>`).join('') : '<p class="muted small">Aún no hay simulacros.</p>'}</div>`;
+  <div class="card"><h3>Últimos simulacros</h3>${sims.length ? sims.map(([s, i]) => simRow(s, i)).join('') + `<button class="btn sm full" style="margin-top:8px" data-go="sims">Ver todos y repasarlos <span class="chip">${S.sims.length}</span></button>` : '<p class="muted small">Aún no hay simulacros.</p>'}</div>`;
 };
 
 /* resumen del banco: todo se cuenta a partir de los datos, nada se escribe a mano */
@@ -509,7 +510,7 @@ function sesClear(){ PAUSED = null; try{ Store.del(SESKEY); }catch(e){} }
 function pauseSession(quiet){ if(!SES || SES.done) return; clearInterval(window.__tm); sesStore(); SES = null; if(!quiet && PAUSED) toast('Quedó en pausa. Lo retoma en Practicar o en Inicio.'); }
 function resumeSession(){ const p = PAUSED; if(!p) return; closeModal(); SES = JSON.parse(JSON.stringify(p)); SES.start = now() - (p.el||0)*1000; delete SES.el; delete SES.saved; SES.done = false; go('quiz'); if(route === 'quiz') render(); }
 function pausedInfo(p){ const r = Object.values(p.ans||{}).filter(a => a && a.sel != null).length; const rest = p.limit ? Math.max(0, p.limit - (p.el||0)) : 0;
-  return `${p.mode === 'sim' ? 'Simulacro' : 'Práctica'}${p.title ? ' «'+esc(p.title)+'»' : ''} de ${p.ids.length} preguntas: ${r} respondidas${p.limit ? `, quedan ${Math.floor(rest/60)}:${pad(rest%60)} de tiempo` : ''}. Va en la pregunta ${(p.i||0)+1}.`; }
+  return `${p.mode === 'sim' ? (p.fb ? 'Simulacro con retroalimentación' : 'Simulacro') : 'Práctica'}${p.title ? ' «'+esc(p.title)+'»' : ''} de ${p.ids.length} preguntas: ${r} respondidas${p.limit ? `, quedan ${Math.floor(rest/60)}:${pad(rest%60)} de tiempo` : ''}. Va en la pregunta ${(p.i||0)+1}.`; }
 function pausedCard(){ if(!PAUSED || SES) return ''; const d = new Date(PAUSED.saved || now());
   return `<div class="card" style="border-color:var(--warn)"><h3>Tiene una sesión en pausa</h3><p class="small">${pausedInfo(PAUSED)}</p><p class="tiny muted">Guardada el ${d.getDate()} de ${MESES[d.getMonth()]} a las ${d.getHours()}:${pad(d.getMinutes())}. El cronómetro queda detenido mientras está en pausa.</p><div class="grid2"><button class="btn pri" data-act="resumeSes">Retomar</button><button class="btn ghost" data-act="discardSes">Descartar</button></div></div>`; }
 function startSession(ids, mode, opts={}){
@@ -517,7 +518,7 @@ function startSession(ids, mode, opts={}){
   if(!ids.length){ toast('No hay preguntas para esa selección.'); return; }
   if(PAUSED && !SES && ids.length > 1 && !opts.force){ window.__pendSes = [ids, mode, Object.assign({}, opts, { force:true })];
     modal(`<h3>Tiene una sesión en pausa</h3><p class="small">${pausedInfo(PAUSED)}</p><p class="small">Si empieza una nueva, la que está en pausa se pierde.</p><div class="grid2"><button class="btn pri" data-act="resumeSes">Retomar la pausada</button><button class="btn" data-act="discardStart">Descartarla y empezar</button></div>`); return; }
-  SES = { mode, ids, i:0, ans:{}, perm:{}, start: now(), limit: opts.limit||0, flags:{}, title: opts.title||'', done:false, mix: opts.mix||null };
+  SES = { mode, ids, i:0, ans:{}, perm:{}, start: now(), limit: opts.limit||0, flags:{}, title: opts.title||'', done:false, mix: opts.mix||null, fb: !!opts.fb };
   ids.forEach(id => { const q = QMAP[id]; SES.perm[id] = shuffle(q.o.map((_, k) => k)); });
   go('quiz');
   if(route === 'quiz') render();
@@ -525,8 +526,8 @@ function startSession(ids, mode, opts={}){
 VIEWS.quiz = () => {
   if(!SES) return PAUSED ? pausedCard() : '<p>No hay sesión activa.</p><button class="btn" data-go="practica">Ir a practicar</button>';
   const id = SES.ids[SES.i], q = QMAP[id], a = SES.ans[id] || {};
-  const sim = SES.mode === 'sim';
-  const revealed = !sim && a.revealed;
+  const sim = SES.mode === 'sim', fbm = sim && SES.fb;
+  const revealed = (!sim || fbm) && a.revealed;
   const perm = SES.perm[id];
   const m = MMAP[q.m] || { n:'?', t:'Importada' };
   const opts = perm.map((k, j) => {
@@ -535,13 +536,14 @@ VIEWS.quiz = () => {
     if(revealed){ if(o.ok) cls += ' right'; else if(a.sel === k) cls += ' wrong'; }
     return `<button class="${cls}" data-act="pick" data-k="${k}" ${revealed?'disabled':''}><span class="sh" style="background:${shp.c}">${shp.s}</span><span>${esc(o.t)}</span>${revealed && (o.ok || a.sel === k || a.showAll) && o.fb ? `<span class="fb">${o.ok?'<b>Correcta.</b> ':'<b>Por qué no.</b> '}${esc(o.fb)}</span>` : ''}</button>`;
   }).join('');
-  const conf = a.sel != null && !revealed && !(sim && a.conf) ? `<div class="small"><b>¿Qué tan seguro estás?</b></div><div class="conf">${[['seguro','Seguro'],['dudoso','Dudoso'],['adivine','Adiviné']].map(([v,t]) => `<button data-act="conf" data-v="${v}" style="${a.conf===v?'background:var(--yellow);color:#111536':''}">${t}</button>`).join('')}</div>` : '';
+  const conf = a.sel != null && !revealed && !(sim && !fbm && a.conf) ? `<div class="small"><b>¿Qué tan seguro estás?</b></div><div class="conf">${[['seguro','Seguro'],['dudoso','Dudoso'],['adivine','Adiviné']].map(([v,t]) => `<button data-act="conf" data-v="${v}" style="${a.conf===v?'background:var(--yellow);color:#111536':''}">${t}</button>`).join('')}</div>` : '';
   const fund = revealed ? fundHtml(q) : '';
-  const head = `<div class="between small"><span><b>${SES.i+1}</b> / ${SES.ids.length} · ${esc(m.n)}. ${esc(m.t)}</span>${SES.limit ? `<span class="timer" id="timer"></span>` : ''}</div>
+  const head = `<div class="between small"><span><b>${SES.i+1}</b> / ${SES.ids.length} · ${esc(m.n)}. ${esc(m.t)}${fbm ? ' · <span class="chip">con retroalimentación</span>' : ''}</span>${SES.limit ? `<span class="timer" id="timer"></span>` : ''}</div>
     <div class="bar" style="margin:6px 0 4px"><i style="width:${Math.round(100*(SES.i)/SES.ids.length)}%"></i></div>`;
-  const nav = sim ? `<details class="card tight"><summary class="small"><b>Navegador</b> · ${Object.keys(SES.ans).filter(k=>SES.ans[k].sel!=null).length} respondidas</summary><div class="navq" style="margin-top:8px">${SES.ids.map((x,i)=>`<button class="${SES.ans[x]&&SES.ans[x].sel!=null?'a':''} ${SES.flags[x]?'f':''} ${i===SES.i?'cur':''}" data-act="jump" data-i="${i}">${i+1}</button>`).join('')}</div></details>` : '';
+  const nav = sim ? `<details class="card tight"><summary class="small"><b>Navegador</b> · ${Object.keys(SES.ans).filter(k=>SES.ans[k].sel!=null).length} respondidas${fbm ? ` · ${SES.ids.filter(x => SES.ans[x] && SES.ans[x].revealed && SES.ans[x].ok).length} correctas` : ''}</summary><div class="navq" style="margin-top:8px">${SES.ids.map((x,i)=>{ const ax = SES.ans[x]; const st = fbm && ax && ax.revealed ? (ax.ok ? 'background:var(--okbg);border-color:var(--ok)' : 'background:var(--badbg);border-color:var(--bad)') : ''; return `<button class="${ax&&ax.sel!=null?'a':''} ${SES.flags[x]?'f':''} ${i===SES.i?'cur':''}" ${st?`style="${st}"`:''} data-act="jump" data-i="${i}">${i+1}</button>`; }).join('')}</div></details>` : '';
+  const fbx = fbm && revealed ? `<div class="grid2" style="margin-bottom:8px"><button class="btn" data-act="showAll">Ver todas las razones</button><button class="btn" data-act="askAI">Preguntar al tutor</button></div>` : fbm && a.sel == null ? '<p class="tiny muted" style="margin:0 0 8px">Elija una opción y diga qué tan seguro está: enseguida verá si acertó y por qué.</p>' : '';
   const btns = sim
-    ? `<div class="grid2"><button class="btn ghost" data-act="prevQ" ${SES.i?'':'disabled'}>← Anterior</button>${SES.i < SES.ids.length-1 ? `<button class="btn pri" data-act="nextQ">Siguiente →</button>` : `<button class="btn red" data-act="finish">Entregar</button>`}</div><div class="grid2" style="margin-top:8px"><button class="btn sm" data-act="flag">${SES.flags[id]?'Quitar marca':'Marcar para revisar'}</button><button class="btn sm red" data-act="finish">Entregar ya</button></div><button class="btn ghost full" style="margin-top:8px" data-act="pauseSes">Pausar y guardar</button>`
+    ? fbx + `<div class="grid2"><button class="btn ghost" data-act="prevQ" ${SES.i?'':'disabled'}>← Anterior</button>${SES.i < SES.ids.length-1 ? `<button class="btn pri" data-act="nextQ">Siguiente →</button>` : `<button class="btn red" data-act="finish">Entregar</button>`}</div><div class="grid2" style="margin-top:8px"><button class="btn sm" data-act="flag">${SES.flags[id]?'Quitar marca':'Marcar para revisar'}</button><button class="btn sm red" data-act="finish">Entregar ya</button></div><button class="btn ghost full" style="margin-top:8px" data-act="pauseSes">Pausar y guardar</button>`
     : revealed ? `<div class="grid2"><button class="btn" data-act="showAll">Ver todas las razones</button><button class="btn" data-act="askAI">Preguntar al tutor</button></div><button class="btn pri full" style="margin-top:10px" data-act="${SES.i < SES.ids.length-1 ? 'nextQ' : 'finish'}">${SES.i < SES.ids.length-1 ? 'Siguiente caso →' : 'Ver resultados'}</button>`
     : `<button class="btn pri full" data-act="check" ${a.sel!=null && a.conf ? '' : 'disabled'}>Comprobar</button><div class="grid2" style="margin-top:8px"><button class="btn ghost" data-act="pauseSes">Pausar y guardar</button><button class="btn ghost" data-act="finish">Terminar sesión</button></div>`;
   return head + nav + `<div class="card">${q.est === 'mm' ? `<div class="qtext stem">${esc(q.c)} ${esc(q.p)}…</div>` : `${q.c ? `<div class="caso">${esc(q.c)}</div>` : ''}<div class="qtext">${esc(q.p)}</div>`}${opts}${conf}${fund}</div>` + btns;
@@ -577,11 +579,40 @@ function finishSession(){
     const res = { date: today(), n: SES.ids.length, ok, sec: Math.floor((now()-SES.start)/1000), por:{}, dif:[[0,0],[0,0],[0,0]] }; if(SES.mix) res.mix = SES.mix;
     SES.ids.forEach(id => { const q = QMAP[id], a = SES.ans[id], b = res.dif[dlev(q)-1]; b[1]++; if(a && a.ok) b[0]++; });
     SES.ids.forEach(id => { const q = QMAP[id]; const a = SES.ans[id]; const p = res.por[q.m] || (res.por[q.m] = [0,0]); p[1]++; if(a && a.ok) p[0]++; });
-    S.sims.push(res); save('sims'); addXP(xp + 50 + (res.ok/res.n >= .8 ? 60 : 0), 'simulacro');
+    res.q = SES.ids.map(id => { const a = SES.ans[id] || {}; return [id, a.sel == null ? -1 : a.sel, a.conf || '', SES.flags[id] ? 1 : 0]; }); if(SES.fb) res.fb = 1;
+    S.sims.push(res); SES.simIdx = S.sims.length - 1; save('sims'); addXP(xp + 50 + (res.ok/res.n >= .8 ? 60 : 0), 'simulacro');
   }
   SES.done = true; SES.end = now(); sesClear();
   go('res'); if(route === 'res') render();
 }
+const CONFN = { seguro:'dijo «seguro»', dudoso:'dijo «dudoso»', adivine:'dijo «adiviné»' };
+function revItem(q, sel, conf, flag, num){
+  if(sel != null && sel < 0) sel = null;
+  const ok = sel != null && q.o[sel] && q.o[sel].ok;
+  const st = sel == null ? '<span class="chip pend">sin responder</span>' : ok ? '<span class="chip of">acertada</span>' : '<span class="chip pend">fallada</span>';
+  const opts = q.o.map((o, k) => { const sh = SHAPES[k % 4]; return `<div class="opt ${o.ok ? 'right' : k === sel ? 'wrong' : ''}" style="cursor:default"><span class="sh" style="background:${sh.c}">${sh.s}</span><span>${k === sel ? '<b>Su respuesta:</b> ' : ''}${esc(o.t)}</span>${o.fb ? `<span class="fb">${o.ok ? '<b>Correcta.</b> ' : '<b>Por qué no.</b> '}${esc(o.fb)}</span>` : ''}</div>`; }).join('');
+  return `<details style="border-top:2px dashed rgba(0,0,0,.12);padding:8px 0"><summary class="small"><b>${num}.</b> ${st}${flag ? ' <span class="chip">marcada</span>' : ''}${conf ? ` <span class="tiny muted">${esc(CONFN[conf] || conf)}</span>` : ''}<br><b>${esc(q.est === 'mm' ? (q.c||'').slice(0,110)+'…' : q.p)}</b></summary><div style="margin-top:8px">${q.est === 'mm' ? `<div class="qtext stem">${esc(q.c)} ${esc(q.p)}…</div>` : `${q.c ? `<div class="caso small">${esc(q.c)}</div>` : ''}<div class="qtext">${esc(q.p)}</div>`}${opts}${fundHtml(q)}</div></details>`;
+}
+function simRow(s, i){ return `<div class="between small" style="padding:6px 0;gap:8px"><span>${esc(s.date)} · ${s.n} preguntas · ${fmtMin(s.sec)}${s.mix ? ` · dif. ${s.mix.join('/')} %` : ''}${s.fb ? ' · con retroalimentación' : ''}</span><span class="row" style="gap:6px;flex-wrap:nowrap;align-items:center"><b style="color:${s.ok/s.n>=.8?'var(--ok)':s.ok/s.n>=.65?'var(--warn)':'var(--bad)'}">${pct(s.ok,s.n)}%</b>${Array.isArray(s.q) ? `<button class="btn sm" data-go="rev-${i}">Repasar</button>` : ''}</span></div>`; }
+VIEWS.sims = () => { const L = S.sims.map((s, i) => [s, i]).reverse();
+  return L.length ? `<p class="small">Toque «Repasar» para ver cada pregunta con su retroalimentación.</p><div class="card">${L.map(([s, i]) => simRow(s, i)).join('')}</div>${L.some(([s]) => !Array.isArray(s.q)) ? '<p class="tiny muted">Los simulacros sin botón se hicieron antes de esta actualización y no guardaron el detalle de cada pregunta.</p>' : ''}` : '<p class="muted">Aún no hay simulacros.</p><button class="btn pri" data-go="practica">Ir a practicar</button>'; };
+VIEWS.rev = arg => {
+  const [si, fl] = String(arg || '').split('-'); const i = +si, s = S.sims[i];
+  if(!s) return '<p>No se encontró ese simulacro.</p><button class="btn" data-go="sims">Ver mis simulacros</button>';
+  const p = pct(s.ok, s.n);
+  const head = `<div class="card sky"><div class="between"><div><h2 style="margin:0">${p}%</h2><div class="small">${s.ok} de ${s.n} correctas · ${esc(s.date)} · ${fmtMin(s.sec)}</div></div><div class="big">${p>=80?'★':p>=65?'◆':'▲'}</div></div><p class="tiny" style="margin:6px 0 0">${s.fb ? 'Hecho con retroalimentación inmediata' : 'Hecho con retroalimentación al final'}${s.mix ? ` · dif. ${s.mix.join('/')} %` : ''}</p></div>`;
+  if(!Array.isArray(s.q)) return head + '<div class="card"><p class="small">Este simulacro se hizo antes de esta actualización y no guardó el detalle de cada pregunta, así que no se puede repasar. Los simulacros que haga desde ahora quedan guardados para repasarlos.</p></div><button class="btn pri full" data-go="practica">Ir a practicar</button>';
+  const items = s.q.map((r, k) => ({ k, id: r[0], sel: r[1] < 0 ? null : r[1], conf: r[2], flag: !!r[3], q: QMAP[r[0]] }));
+  const bad = it => it.sel == null || !it.q || !it.q.o[it.sel] || !it.q.o[it.sel].ok;
+  const F = { t:['Todas', () => true], f:['Falladas', bad], d:['Acertadas con duda', it => !bad(it) && it.conf && it.conf !== 'seguro'], m:['Marcadas', it => it.flag] };
+  const cur = F[fl] ? fl : 't', list = items.filter(F[cur][1]);
+  const tabs = `<div class="row" style="margin:8px 0;gap:6px">${Object.entries(F).map(([k, [t, fn]]) => `<button class="btn sm ${k === cur ? 'pri' : ''}" data-go="rev-${i}-${k}">${t} <span class="chip">${items.filter(fn).length}</span></button>`).join('')}</div>`;
+  const miss = list.filter(it => !it.q).length;
+  const body = list.filter(it => it.q).map(it => revItem(it.q, it.sel, it.conf, it.flag, it.k + 1)).join('') || '<p class="muted small">No hay preguntas en este filtro.</p>';
+  const nWrong = items.filter(it => it.q && bad(it)).length;
+  return head + tabs + `<p class="tiny muted">Toque cada pregunta para ver el caso, las cuatro opciones con la razón de cada una y el fundamento.</p><div class="card">${body}${miss ? `<p class="tiny muted">${miss} de estas preguntas ya no están en el banco (por ejemplo, de un banco importado que se desactivó).</p>` : ''}</div>
+  <div class="grid2"><button class="btn yel" data-act="revRetry" data-i="${i}" ${nWrong ? '' : 'disabled'}>Practicar las falladas</button><button class="btn" data-act="revAgain" data-i="${i}">Repetirlo con retroalimentación</button></div><button class="btn ghost full" style="margin-top:8px" data-go="sims">Todos mis simulacros</button>`;
+};
 function difCard(){ const b = [[0,0],[0,0],[0,0]]; SES.ids.forEach(id => { const q = QMAP[id], a = SES.ans[id], x = b[dlev(q)-1]; x[1]++; if(a && a.sel != null && q.o[a.sel].ok) x[0]++; });
   return `<div class="card"><h3>Por dificultad</h3>${b.map((x,i) => x[1] ? `<div class="between small" style="margin:6px 0"><span><span class="diff">${'●'.repeat(i+1)}${'○'.repeat(2-i)}</span> Dificultad ${i+1}</span><b>${x[0]}/${x[1]}</b></div><div class="bar ${x[0]/x[1]>=.8?'g':x[0]/x[1]>=.65?'y':'r'}"><i style="width:${pct(x[0],x[1])}%"></i></div>` : '').join('')}</div>`; }
 VIEWS.res = () => {
@@ -594,8 +625,8 @@ VIEWS.res = () => {
   return `<div class="card sky"><div class="between"><div><h1>${p}%</h1><div>${ok} de ${n} correctas · ${fmtMin((SES.end-SES.start)/1000)}</div></div><div class="big">${p>=80?'★':p>=65?'◆':'▲'}</div></div><p class="small" style="margin:6px 0 0">${msg}</p></div>
   ${difCard()}
   <div class="card"><h3>Por módulo</h3>${Object.entries(byM).map(([mid, b]) => `<div class="between small" style="margin:6px 0"><span>${esc((MMAP[mid]||{}).t||mid)}</span><b>${b[0]}/${b[1]}</b></div><div class="bar ${b[0]/b[1]>=.8?'g':b[0]/b[1]>=.65?'y':'r'}"><i style="width:${pct(b[0],b[1])}%"></i></div>`).join('')}</div>
-  <div class="card"><h3>Revisión de lo fallado (${wrong.length})</h3>${wrong.map(id => { const q = QMAP[id]; const a = SES.ans[id] || {}; const good = q.o.find(o => o.ok); return `<details style="border-top:2px dashed rgba(0,0,0,.12);padding:8px 0"><summary class="small"><b>${esc(q.est==='mm' ? (q.c||'').slice(0,90)+'…' : q.p)}</b></summary>${q.c?`<div class="caso small">${esc(q.c)}${q.est==='mm'?' '+esc(q.p)+'…':''}</div>`:''}<div class="small"><b>Tu respuesta:</b> ${a.sel!=null?esc(q.o[a.sel].t):'sin responder'}${a.sel!=null&&q.o[a.sel].fb?'<br><i>'+esc(q.o[a.sel].fb)+'</i>':''}</div><div class="small" style="margin-top:6px"><b>Correcta:</b> ${esc(good.t)}<br><i>${esc(good.fb||'')}</i></div>${fundHtml(q)}</details>`; }).join('') || '<p class="muted">Nada que revisar.</p>'}</div>
-  <div class="grid2"><button class="btn yel" data-act="retryWrong" ${wrong.length?'':'disabled'}>Repetir falladas</button><button class="btn pri" data-go="practica">Nueva práctica</button></div>`;
+  <div class="card"><h3>Revisión de lo fallado (${wrong.length})</h3>${wrong.map(id => { const a = SES.ans[id] || {}; return revItem(QMAP[id], a.sel, a.conf, SES.flags[id], SES.ids.indexOf(id)+1); }).join('') || '<p class="muted">Nada que revisar.</p>'}</div>
+  <div class="grid2"><button class="btn yel" data-act="retryWrong" ${wrong.length?'':'disabled'}>Repetir falladas</button><button class="btn pri" data-go="practica">Nueva práctica</button></div>${SES.simIdx != null ? `<button class="btn full" style="margin-top:8px" data-go="rev-${SES.simIdx}">Repasar todas las preguntas con su retroalimentación</button>` : ''}`;
 };
 
 /* ---------- fichas ---------- */
@@ -1036,23 +1067,26 @@ const ACT = {
   startOne: d => startSession([d.id], 'prac'),
   startMM: () => { const ids = shuffle(QS.filter(q => q.est === 'mm' && inFocus(q)).map(q => q.id)).slice(0, 20); startSession(ids, 'prac'); },
   startSim: () => {
-    const f = simForm(); S.settings.simN = f.n; S.settings.simMin = f.min; S.settings.simFmt = f.fmt; S.settings.simMix = { p: f.p, w: f.w }; save('settings');
+    const f = simForm(); S.settings.simN = f.n; S.settings.simMin = f.min; S.settings.simFb = f.fb; S.settings.simFmt = f.fmt; S.settings.simMix = { p: f.p, w: f.w }; save('settings');
     if(!f.mods.length) return toast('Elija al menos un eje.');
-    if(f.p === 'libre'){ const pool = simPool(f.n, f.fmt, f.mods); return startSession(stratPick(pool, f.n, f.mods), 'sim', { limit: f.min*60 }); }
+    if(f.p === 'libre'){ const pool = simPool(f.n, f.fmt, f.mods); return startSession(stratPick(pool, f.n, f.mods), 'sim', { limit: f.min*60, fb: f.fb }); }
     const c = mixCounts(f.n, f.w); if(!c) return toast('Escriba al menos un porcentaje mayor que cero.');
     const pool = simPool(f.n, f.fmt, f.mods), by = [1,2,3].map(d => pool.filter(q => dlev(q) === d).length), falta = [0,1,2].filter(i => c[i] > by[i]);
     if(falta.length){ window.__simPend = { f, c };
       modal(`<h3>No alcanzan las preguntas</h3><p class="small">En los ejes elegidos ${falta.map(i => `pidió ${c[i]} de dificultad ${i+1} y hay ${by[i]}`).join('; ')}.</p><p class="small">Puede completar con el nivel más cercano, o cambiar la mezcla: más ejes, menos preguntas u otros porcentajes.</p><div class="grid2"><button class="btn pri" data-act="startSimFill">Completar y empezar</button><button class="btn" data-act="closeM">Cambiar la mezcla</button></div>`); return; }
     runMixSim(f, c, false);
   },
+  revRetry: d => { const s = S.sims[+d.i]; if(!s || !Array.isArray(s.q)) return; const ids = s.q.filter(r => QMAP[r[0]] && (r[1] < 0 || !QMAP[r[0]].o[r[1]] || !QMAP[r[0]].o[r[1]].ok)).map(r => r[0]); if(!ids.length) return toast('No hay falladas en ese simulacro.'); startSession(ids, 'prac', { title:'Falladas del simulacro del '+s.date }); },
+  revAgain: d => { const s = S.sims[+d.i]; if(!s || !Array.isArray(s.q)) return; const ids = s.q.map(r => r[0]).filter(id => QMAP[id]); startSession(shuffle(ids), 'sim', { fb:true, title:'Repetición del simulacro del '+s.date }); },
   startSimFill: () => { closeModal(); const p = window.__simPend; window.__simPend = null; if(p) runMixSim(p.f, p.c, true); },
   retryWrong: () => { const ids = SES.ids.filter(id => { const a = SES.ans[id]; return !a || a.sel == null || !QMAP[id].o[a.sel].ok; }); startSession(ids, 'prac'); },
   pick: d => { const id = SES.ids[SES.i]; const a = SES.ans[id] || (SES.ans[id] = {}); if(a.revealed) return; a.sel = +d.k; if(SES.mode === 'sim' && !a.conf){} render(); },
-  conf: d => { const id = SES.ids[SES.i]; const a = SES.ans[id]; a.conf = d.v; if(SES.mode === 'sim'){ render(); } else ACT.check(); },
+  conf: d => { const id = SES.ids[SES.i]; const a = SES.ans[id]; a.conf = d.v; if(SES.mode === 'sim' && !SES.fb){ render(); } else ACT.check(); },
   check: () => {
     const id = SES.ids[SES.i], q = QMAP[id], a = SES.ans[id]; if(a.sel == null || !a.conf) return;
-    a.revealed = true; const ok = !!q.o[a.sel].ok; a.ok = ok; recordAnswer(q, a.sel, a.conf, ok, 'prac');
-    addXP(ok ? 4*(q.d||2) : 1, 'pregunta'); render();
+    a.revealed = true; const ok = !!q.o[a.sel].ok; a.ok = ok;
+    if(SES.mode !== 'sim'){ recordAnswer(q, a.sel, a.conf, ok, 'prac'); addXP(ok ? 4*(q.d||2) : 1, 'pregunta'); }
+    render();
     if(S.settings.sound) try{ navigator.vibrate && navigator.vibrate(ok ? 30 : [60,40,60]); }catch(e){}
   },
   showAll: () => { const id = SES.ids[SES.i]; SES.ans[id].showAll = true; render(); },

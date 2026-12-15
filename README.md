@@ -1,9 +1,14 @@
 # Estudio CAR · CNSC
 
-App de estudio sin internet (PWA) para las OPEC 250015 y 250013 de la CAR Cundinamarca. Versión 2.7 (12 dic 2026): 23 módulos, 1555 preguntas (1195 propias en estilo examen y 360 del banco externo, que se activa en Ajustes; 650 casos con explicación ampliada, 511 de ellos de dificultad 3), 72 preguntas y respuestas del sector ambiente por ejes, 278 fichas, 20 ensayos de casos, 20 notas clave, 25 presentaciones de la ANLA por tema, 6 pódcast y «Mis audios».
+App de estudio sin internet (PWA) para las OPEC 250015 y 250013 de la CAR Cundinamarca. Versión 2.8 (15 dic 2026): 23 módulos, 1555 preguntas (1195 propias en estilo examen y 360 del banco externo, que se activa en Ajustes; 650 casos con explicación ampliada, 511 de ellos de dificultad 3), 72 preguntas y respuestas del sector ambiente por ejes, 278 fichas, 20 ensayos de casos, 20 notas clave, 25 presentaciones de la ANLA por tema, 6 pódcast y «Mis audios».
 
 - **App:** https://ingeogeek.github.io/estudio-car-cnsc/. Ábrala en Chrome del celular y use «Instalar app». La primera vez necesita señal; después funciona sin internet. Los 6 pódcast (25 MB) se guardan solos en el teléfono la primera vez que la app abre con internet.
 - **Descargas:** https://ingeogeek.github.io/estudio-car-cnsc/descargas/ (respaldo en un solo archivo, pódcast, LEEME y guía para hacer una app como esta).
+
+## Novedades de la versión 2.8
+- Simulacro con retroalimentación inmediata: en Practicar, «Retroalimentación» → «Inmediata, pregunta por pregunta». Al elegir una opción y marcar qué tan seguro está, la app muestra enseguida si acertó, la razón de cada opción, la explicación ampliada y el fundamento. Conserva el navegador (con la cuenta de correctas), las marcas y «Pausar y guardar». El puntaje se registra al entregar, como en el simulacro normal. «Al final, como en el examen» sigue igual.
+- Repasar simulacros: cada simulacro queda guardado con sus respuestas. En Practicar → «Últimos simulacros» → «Repasar» (o «Ver todos y repasarlos») se ve cada pregunta con su respuesta, la correcta, la razón de cada opción y el fundamento, con filtros Todas, Falladas, Acertadas con duda y Marcadas. Desde ahí puede practicar las falladas o repetir el simulacro con retroalimentación. Los simulacros hechos antes de esta versión no guardaron el detalle y no se pueden repasar.
+- Minutos: nueva opción «Sin límite», para estudiar sin cronómetro.
 
 ## Novedades de la versión 2.7
 - Simulacros cortos: ahora se pueden hacer de 5, 10 o 15 preguntas, con 5, 10 o 15 minutos.
